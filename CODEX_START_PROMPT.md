@@ -1,0 +1,7 @@
+# Paste this into Codex
+
+You are implementing CyberPath Academy in this repository. Read `AGENTS.md`, `README.md`, all `docs/*.md`, and `curriculum/CURRICULUM_MAP.md` before coding. This project uses Next.js App Router + TypeScript + Tailwind + Prisma + Neon PostgreSQL + Auth.js, deployed to Vercel; do not introduce Django or Render.
+
+First summarize the architecture and any ambiguities, then implement M0 and M1 from `docs/DEVELOPMENT_ROADMAP.md` in small verifiable steps. Include a working networking chapter and real seeded records, not empty placeholders. Use secure server-side grading and progression in M2, not before it is tested. Run lint, typecheck, tests and build, fixing issues where possible. Create `.env.example` with placeholder values, never real secrets. Document how to run locally and deploy to Vercel with Neon. Do not claim a milestone is complete without validation. Keep the code modular and free-tier friendly.
+
+Additional non-negotiable requirement: Web Application Security & AI-Assisted Development Security is a dedicated first-class pathway. Read `curriculum/WEB_APP_SECURITY_TRACK.md`; implement its roadmap placement and prerequisites in the curriculum model, but keep M0/M1 focused on a working networking vertical slice. Plan its eight modules, secure-web labs, AI-generated-code audit capstone, and optional certification mapping for later milestones. Never add intentionally vulnerable code to the deployed academy.
