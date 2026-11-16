@@ -1,7 +1,7 @@
 # Architecture — free-tier-first
 
 ## Deployment
-Single Next.js App Router application on Vercel; Next.js Route Handlers and Server Actions replace a separately hosted backend. Prisma accesses Neon PostgreSQL with connection handling appropriate for serverless runtime. Static lesson content is versioned MDX; metadata and progress live in PostgreSQL.
+Single Next.js App Router application on Vercel; Next.js Route Handlers and Server Actions replace a separately hosted backend. Prisma accesses Neon PostgreSQL with connection handling appropriate for serverless runtime. Static lesson content is versioned MDX; metadata and per-learner progress live in PostgreSQL. The MVP supports public learner registration with server-enforced account isolation.
 
 ## Logical modules
 - `app/(auth)`: sign-in, session handling.

@@ -18,6 +18,8 @@ Advanced Penetration Testing; Detection Engineering and Threat Hunting; Advanced
 Objectives -> plain-language explanation -> analogy -> technical detail -> worked examples -> optional diagrams -> curated links/videos -> knowledge checks -> guided practical -> independent exercise -> chapter exam -> feedback -> completion. Practical required only where educationally justified.
 
 ## First content slice
+The learner begins with introductory Fundamental IT Skills and Operating Systems lessons before the first complete Networking Foundations chapter.
+
 Networking chapter: IPv4/subnetting, OSI/TCP-IP, switch/router roles, DNS/DHCP, TCP handshake; 10 original MCQs with explanations; Packet Tracer two-LAN routing exercise, verification commands, grading rubric. Do not treat upload of `.pkt` as proof of correctness without validation.
 
 ## Resource policy

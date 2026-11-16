@@ -16,7 +16,7 @@ Use Prisma migrations. The following are conceptual models, not a claim that sch
 - `ExamAttempt`: id, userId, lessonId, score, passed, submittedAt, examVersion.
 - `ExamResponse`: id, attemptId, questionId, selectedOptionId, correct.
 - `Lab`: id, lessonId, title, rubricJson, required.
-- `LabSubmission`: id, userId, labId, checklistJson, notes, status, reviewedAt; distinguish self-attested from verified.
+- `LabSubmission`: id, userId, labId, checklistJson, notes, status, reviewedAt; record a completed required checklist as learner-confirmed and distinguish it from independent verification.
 - `LessonProgress`: unique(userId,lessonId), status, completedAt; server-computed eligibility.
 - `Certification`: id, slug, provider, name, currentVersion, officialUrl.
 - `CertificationObjective`: id, certificationId, code, title, weight, version.

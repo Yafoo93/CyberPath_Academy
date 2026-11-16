@@ -1,21 +1,24 @@
 # Product requirements — CyberPath Academy
 
 ## Vision
-A self-paced, beginner-to-advanced cybersecurity academy combining the approachable pedagogy of The Odin Project, a roadmap.sh-inspired learning map, guided practical labs, graded exams, and intelligent certification preparation prompts. Initial deployment is personal learning; schema supports multi-user future expansion.
+A self-paced, beginner-to-advanced cybersecurity academy combining the approachable pedagogy of The Odin Project, a roadmap.sh-inspired learning map, guided practical labs, graded exams, and intelligent certification preparation prompts. The MVP allows multiple learners to sign up and maintain separate courses, assessments, labs, and progress.
+
+## Brand and visual direction
+CyberPath Academy uses violet and white as its primary brand colors. Violet should provide the recognizable brand accent, while white should keep learning surfaces clear and readable. The interface must use accessible contrast ratios and may introduce neutral shades and semantic success, warning, error, and information colors where needed; these supporting colors must not replace the violet-and-white identity.
 
 ## Core experience
-1. User signs in and sees dashboard, roadmap, progress and next lesson.
+1. A learner signs up, signs in, and sees their dashboard, roadmap, progress and next lesson.
 2. Course > module > chapter > lesson, with explicit prerequisites and ordered progression.
 3. Lesson contains objectives, original plain-language explanation, analogy, correct technical detail, examples, diagrams, optional video links, reading resources, knowledge checks, and labs where appropriate.
 4. Exam has question bank, randomized selection, server-side grading, explanations and retakes. Default pass 80%.
-5. Completion requires passed exam and any mandatory lab validation; user confirms completion, server verifies conditions and unlocks next lesson.
+5. Completion requires a passed exam and any mandatory lab gate. For MVP Packet Tracer labs, the learner confirms the required observed outputs, and the server records a learner-confirmed checklist before unlocking; this does not independently validate the `.pkt` file.
 6. Progress and attempts persist across devices.
 7. Readiness engine recommends optional certification preparation when evidence supports it. Dismiss/snooze never blocks main path.
 8. Prep tracks offer objective mapping, diagnostic tests, revision plans, mocks, labs, exam guidance, and readiness-to-book evaluation.
 9. Admin authors curriculum and manages external resources. For MVP, content editing may be via repository + seed scripts rather than a full CMS.
 
 ## MVP scope
-Authentication; dashboard; roadmap; course and lesson navigation; one fully written sample networking chapter; links to vetted resources; a 10-question exam; a Packet Tracer lab rubric; persistent attempts and unlock logic; one demonstrative Network+ preparation recommendation using rule-based readiness; responsive UI.
+Authentication and learner registration; dashboard; roadmap; course and lesson navigation; original introductory Fundamental IT Skills and Operating Systems lessons before one fully written networking chapter; links to vetted resources; a 10-question exam; a Packet Tracer lab rubric; persistent attempts and unlock logic; one demonstrative Network+ preparation recommendation using rule-based readiness; responsive UI.
 
 ## Deferred
 Public paid academy, instructor marketplace, live cloud labs, in-browser VMs, automatic grading of Packet Tracer binary files, AI-generated grading, uploaded video storage, certificate accreditation, and automated external exam bookings.

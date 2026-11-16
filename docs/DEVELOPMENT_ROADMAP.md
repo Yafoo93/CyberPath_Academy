@@ -1,10 +1,12 @@
 # Development milestones
 
+For the detailed, tickable implementation order, use [DEVELOPMENT_CHECKLIST.md](DEVELOPMENT_CHECKLIST.md). This file remains the higher-level milestone roadmap.
+
 ## M0 — Decisions and scaffold
 Next.js App Router, TS strict, Tailwind, Prisma, Neon connection, Auth.js, lint/test/build scripts, `.env.example`, README. Record all assumptions and run baseline checks.
 
 ## M1 — Learning vertical slice
-Models + migrations + seeds; authentication; roadmap; dashboard; course/module/chapter/lesson pages; one original networking chapter with MDX and curated resources; responsive navigation. Tests for read authorization and ordering.
+Models + migrations + seeds; learner registration and authentication; roadmap; dashboard; course/module/chapter/lesson pages; original introductory IT and operating-system lessons leading into one complete networking chapter with MDX and curated resources; responsive navigation. Tests for read authorization, user isolation, prerequisites, and ordering.
 
 ## M2 — Exam and progression
 10-question networking exam, question bank, grading on server, feedback, retakes, 80% pass, lab checklist and rubric, server-side unlock; tests for tampering and access isolation.
