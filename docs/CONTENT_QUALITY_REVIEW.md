@@ -67,4 +67,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now explains each field in brief interface output, demonstrates replacing the example interface name with one from the learner's own output, traces local and remote destinations through fictional routes, and separates DNS lookup from route selection. The live commands remain read-only; learners without Linux can use the complete paper example. The exact Ubuntu Configuring networks and Networking key concepts pages were opened on 2026-11-29. The supporting reading is scoped to interface identification and verification output, with an explicit warning that the same page contains configuration commands outside this exercise.
 
-The remaining 40 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Linux Logs and the Journal
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now reads a fictional entry field by field, connects timestamp and PID to their limits, shows expected `cat` and `tail` output for the practice file, and explains how unit, time, and count filters narrow a journal query. It retains the paper route and requires that real logs stay private. The exact Ubuntu Viewing and monitoring log files tutorial and Ubuntu `journalctl` manual were opened on 2026-11-29; the readings are scoped to file locations, viewing commands, and journal filtering.
+
+The remaining 39 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

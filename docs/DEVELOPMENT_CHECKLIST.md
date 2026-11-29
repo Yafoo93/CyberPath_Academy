@@ -601,6 +601,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review Linux Processes and Services as a newcomer; trace process creation and exit, show how to read PID/PPID and service status, and clarify the read-only observation steps.
 - [x] Review Linux Packages and Updates as a newcomer; separate installed and candidate versions, explain each inspection command, and practice reviewing a fictional package proposal.
 - [x] Review Linux Network Observation as a newcomer; walk through interface output, route selection, DNS versus routing, and safe substitution of a real interface name.
+- [x] Review Linux Logs and the Journal as a newcomer; break down a log entry, show expected file output and filter reasoning, and reinforce privacy and evidence limits.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.

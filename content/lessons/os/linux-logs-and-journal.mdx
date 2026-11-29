@@ -21,6 +21,8 @@ Nov 27 09:14:05 practice-host example-service[321]: connection attempt failed
 
 This is **fictional**. The timestamp tells you when the logging system recorded the event. The source identifies the program or service that wrote it. The message describes what that source reported. The `321` is an example process ID, not an error code. One failed connection does not prove an attack; it may be an ordinary network or configuration problem. Time zones and clocks matter when comparing entries from two machines.
 
+Read it left to right: **when** (`Nov 27 09:14:05`), **which host** (`practice-host`), **which source** (`example-service[321]`), and **what it reported** (`connection attempt failed`). The PID can help connect an entry to a process observed at that time, but PIDs can be reused later. To compare this with an entry from another machine, first check both clocks and time zones. A log message is a report from its source, so a second observation may be needed to explain the cause.
+
 ## 2. File logs and the systemd journal
 
 Some applications write text files, often under `/var/log`. Ubuntu's log tutorial describes several examples, but exact files differ by release and installed services. Do not assume `/var/log/auth.log` or `/var/log/syslog` exists everywhere. The **systemd journal** stores structured entries collected by `systemd-journald`; `journalctl` reads the entries you are allowed to see. The journal may be stored only for the current boot or kept across reboots, depending on configuration.
@@ -53,6 +55,8 @@ tail -n 2 practice-events.log
 
 `>` **replaces** file contents, so only use it after checking the name and only in your practice folder. `cat` displays all three lines. `tail -n 2` displays the last two lines. This is a fabricated exercise file, not a real system log. It teaches how to read a sequence without exposing private entries. If your practice directory does not exist, use the fictional output in the guided practice below.
 
+After `cat`, expect the three lines in order: started at 09:00, warning at 09:02, ready at 09:03. After `tail -n 2`, expect only the warning and ready lines. This shows why looking at only the newest line can hide the earlier problem, while looking at only the warning can hide the later recovery. If your chosen filename differs, use it consistently in `printf`, `cat`, and `tail`.
+
 ## 4. Read recent journal entries where available
 
 If your Linux environment runs systemd, you can ask for a small number of accessible journal entries:
@@ -65,6 +69,8 @@ journalctl -n 10 --no-pager
 Run `journalctl` only if the first command prints `systemd` and the command exists. `-n 10` limits the result to ten recent entries; `--no-pager` prints them directly rather than opening a viewer. The command only reads entries your account is permitted to see. A permission message or “no entries” is a valid outcome; **do not add `sudo`** to make this assignment work.
 
 If you have access to a relevant service's logs on an authorized practice machine, `journalctl -u NAME.service -n 10 --no-pager` narrows to that unit. Replace the name with a service visible on **your** machine. Never assume an example service is installed. You can also narrow a query by time with `--since '1 hour ago'`, but your local time and available history affect results. The paper path covers these filters without requiring a service.
+
+Interpret the filters before using them: `-u` asks **which service?**, `--since` asks **from when?**, and `-n 10` asks **how many recent matching entries?**. Filtering changes what you see, not what was recorded. If a filtered query shows nothing, widen the time window or check the unit name on an authorized system; the empty result alone cannot prove that no event occurred.
 
 ## 5. Read severity as a clue
 
@@ -103,7 +109,7 @@ Read the fictional sequence or create the practice file above. Write a two-sente
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu Viewing and monitoring log files** tutorial gives a beginner tour of log locations and file-reading tools. Its named files are examples, not a guarantee for every system. The optional **Ubuntu `journalctl` manual** explains the journal filters used here. The exam tests interpretation and safe reading, not memorization of every log file.
+The linked **Ubuntu Viewing and monitoring log files** tutorial gives a beginner tour of log locations and file-reading tools. Read **Log files locations** and **Viewing and monitoring logs from the command line**; its named files are examples, not a guarantee for every system. The optional **Ubuntu `journalctl` manual** explains the journal filters used here; begin with **Description** and **Filtering options**. The exam tests interpretation and safe reading, not memorization of every log file.
 
 ## Knowledge check
 
