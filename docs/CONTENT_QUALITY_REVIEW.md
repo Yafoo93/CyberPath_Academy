@@ -87,4 +87,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now turns the fictional access diagram into functions that must survive an authorized change, uses a report-reader example to show what separate defensive layers do, distinguishes a running service from a reachable service, and models one complete hardening-plan row. The assessment remains paper based and does not ask learners to change firewall, SSH, accounts, services, or packages. The exact Ubuntu Security suggestions and Introduction to security pages were opened on 2026-11-29; the first page's update, access-control, and network-security sections fit the lesson.
 
-The remaining 35 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: IPv4 Addresses and Subnetting
+
+Reviewed on 2026-11-29 against the IPv4 questions in the original Networking Foundations bank. The lesson already had a chronological `/24` to `/26` explanation; this pass adds a block-start self-check for `.70` and `.130`, traces why `.65` can be a configured gateway for `.70` while `.1` is outside that subnet, and adds a scoped optional-reading section. The exact Cloudflare subnet article was opened on 2026-11-29. Its historical address-class discussion is explicitly marked as background because this lesson uses CIDR. The optional PowerCert YouTube page could not be fetched for direct verification; its resource review date remains unset and the lesson does not depend on it.
+
+The remaining 34 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

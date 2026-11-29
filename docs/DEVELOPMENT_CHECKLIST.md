@@ -606,6 +606,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review Bash Basics as a newcomer; trace pipeline data, show redirection output and quote handling, and explain no-match exit status.
 - [x] Review Linux Troubleshooting as a newcomer; turn a vague symptom into a precise report and work through a hypothesis with two possible outcomes.
 - [x] Review Basic Linux Hardening as a newcomer; connect required functions to verification, separate running from reachable services, and model one plan row.
+- [x] Review IPv4 Addresses and Subnetting as a newcomer; add a `/26` block self-check, clarify the configured gateway decision, and scope optional reading.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.

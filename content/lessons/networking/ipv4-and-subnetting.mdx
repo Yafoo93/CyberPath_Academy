@@ -84,6 +84,8 @@ Block 4: 192.168.10.192 through 192.168.10.255
 
 Each block is its **own network**. Sharing the first three octets is no longer enough to make two `/26` addresses local to one another; the last-octet block must also match.
 
+**Pause and locate an address:** If the last octet is `70`, find the two neighboring block starts: `64` and `128`. The block beginning at `64` contains values `64` through `127`, so `.70` belongs there. If the last octet is `130`, the neighboring starts are `128` and `192`, so `.130` belongs to a different `/26`. You can use this block-start method before learning binary arithmetic in detail.
+
 ## 6. Work through an address step by step
 
 Find the subnet details for `192.168.10.70/26`:
@@ -96,6 +98,8 @@ Find the subnet details for `192.168.10.70/26`:
 6. A gateway for this subnet could be `192.168.10.65`, if the administrator assigns that address to the router. It cannot be `192.168.10.1`, because `.1` is in a different `/26` block.
 
 Now compare `192.168.10.70/26` and `192.168.10.100/26`. Both are in the `64–127` block, so they share `192.168.10.64/26`. `192.168.10.130/26` is in the `128–191` block, so reaching it requires routing.
+
+Check the gateway decision from the point of view of `.70`: its own network is `192.168.10.64/26`. A router interface at `.65` is in that same block and can serve as a next hop if configured. An interface at `.1` is in the `0–63` block, so `.70` cannot treat it as an ordinary directly reachable gateway. A gateway is a configured address, not a number you calculate automatically from the subnet.
 
 ## 7. Common mistakes to catch
 
@@ -155,6 +159,10 @@ Explain these in your own words before moving on:
 3. How many total and usual host addresses are in a `/26` subnet, and why?
 4. For `192.168.10.70/26`, why is `192.168.10.1` a poor gateway choice?
 5. What is the first calculation you make when deciding whether a destination is local?
+
+## Supporting and bonus reading
+
+The optional [Cloudflare explanation of subnets](https://www.cloudflare.com/en-in/learning/network-layer/what-is-a-subnet/) gives a second visual analogy for dividing networks. Read its subnet and mask explanations after working the CyberPath examples. Its discussion of historical address **classes** is background; use the CIDR prefix supplied with an address for the calculations in this lesson. A video may also appear in the resource list as optional enrichment; the complete explanation and exercises here do not depend on it.
 
 If one answer is unclear, revisit the section that introduced it and work through the numbered example again. The upcoming networking lessons will build on this foundation.
 

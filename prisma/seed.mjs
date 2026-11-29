@@ -153,7 +153,7 @@ const courses = [
             title: "Cloudflare: What is a subnet?",
             url: "https://www.cloudflare.com/en-in/learning/network-layer/what-is-a-subnet/",
             kind: "BONUS_READING",
-            lastReviewedAt: resourceReviewedAt,
+            lastReviewedAt: new Date("2026-11-29T00:00:00.000Z"),
           },
           {
             key: "powercert-subnet-video",
