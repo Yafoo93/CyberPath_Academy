@@ -30,6 +30,16 @@ printf 'red\nblue\nred\n' | grep red
 
 The left command produces three lines. `grep red` reads them and prints the two matching lines. The pipe does not save a file. It does not automatically include standard error, so an error from the left command may still appear on the terminal. The second command cannot inspect lines the first never produced.
 
+Trace the data one line at a time:
+
+```text
+printf output:  red | blue | red
+                         pipe sends all three lines
+grep red keeps: red | red
+```
+
+Run the `printf` part by itself first if you are unsure what reaches `grep`. Then run the full pipeline and compare. This uses invented words and creates no file.
+
 **Pause and predict:** What would `printf 'red\nblue\nred\n' | head -n 2` display? `red` then `blue`, because `head` selects the first two lines it receives.
 
 ## 3. Redirection can replace data
@@ -53,6 +63,8 @@ cat bash-colors.txt
 
 After `>`, the file has two lines. After `>>`, it has three. The target path matters more than the command's friendly appearance. Never aim a practice redirection at a system file, someone else's folder, or a file you have not checked.
 
+The first `cat` should show `red` and `blue` on separate lines. The second should show `red`, `blue`, then `green`. The visible difference is the lesson: `>` created or replaced the target, while `>>` added to its end. If `cd` fails because the practice folder is absent, stop and use the paper example; do not create a file in an unknown current directory.
+
 ## 4. Variables and quoting
 
 A shell variable gives a value a name. There are no spaces around `=` in a simple assignment:
@@ -70,6 +82,8 @@ printf '%s\n' "$topic"
 ```
 
 The first prints the literal text `$topic`; the second prints the value. Quoting is especially important when a variable may contain spaces or `*`. Do not store passwords or tokens in an exercise variable: shell history, process environments, and accidental output can expose them.
+
+Here the shell handles quotes **before** `printf` runs. With single quotes, `printf` receives the six literal characters `$topic`. With double quotes, Bash substitutes `network notes` and passes that phrase as one argument. This is why a command can behave differently even when the visible variable name is the same.
 
 ## 5. A tiny script you can inspect
 
@@ -106,6 +120,17 @@ Commands report an **exit status**: `0` usually means success and a nonzero valu
 
 The status of a pipeline normally reflects its last command in Bash unless the shell has been configured differently, such as with `pipefail`. This is why a seemingly successful `grep` or `head` output does not always prove every earlier step succeeded. For a beginner exercise, inspect intermediate results and keep scripts short.
 
+Try a no-file example and read each line in order:
+
+```bash
+printf 'red\n' | grep red
+printf 'status: %s\n' "$?"
+printf 'red\n' | grep blue
+printf 'status: %s\n' "$?"
+```
+
+The first search prints `red` and then `status: 0`. The second prints no matching word and then `status: 1`. For `grep`, status 1 means **no match**, which is a useful result rather than proof that Bash broke. Each status check must come immediately after the pipeline it describes; another command would replace `$?` with its own status.
+
 ## Worked example: a space in a filename
 
 Suppose `report_name='my report.txt'`. Why is `cat $report_name` unreliable? Without quotes, Bash may split the value into two arguments, `my` and `report.txt`. `cat "$report_name"` keeps the filename as one argument. This does not make an arbitrary path safe, so still verify that the variable points to your intended practice file.
@@ -129,7 +154,7 @@ Use the short script above or trace it on paper. Write the expected output, iden
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu command line in depth** tutorial illustrates streams, redirection, pipes, and variables. Read those sections after this lesson; its other examples are optional. The **Ubuntu command-line cheat sheet** is bonus reference for remembering operators. The original CyberPath explanation above contains everything assessed by the chapter exam.
+The linked **Ubuntu command line in depth** tutorial illustrates streams, redirection, pipes, and variables. Read those sections after this lesson; its other examples are optional. The **Ubuntu command-line cheat sheet** is bonus reference for remembering operators and commands, not a script to execute top to bottom. The original CyberPath explanation above contains everything assessed by the chapter exam.
 
 ## Knowledge check
 

@@ -75,4 +75,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now unpacks a fictional `ssh user@host` command without asking learners to run it, gives a three-question decision for verifying a first-connection fingerprint, and explains expected `ssh -V` behavior and the command-not-found paper route. It keeps user keys separate from host keys and requires independent confirmation of a changed host key. The exact Ubuntu OpenSSH server guide and Ubuntu `ssh` client manual were opened on 2026-11-29; reading is scoped to roles, keys, syntax, and host verification.
 
-The remaining 38 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Bash Basics
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now traces a `printf` to `grep` pipeline line by line, states expected output before and after file append, shows how Bash passes single- versus double-quoted arguments, and demonstrates that `grep` status 1 can mean no match. The live exercises use invented data inside the learner's practice folder, with a paper route if that folder is absent. The exact Ubuntu command line in depth tutorial and command-line cheat sheet were opened on 2026-11-29.
+
+The remaining 37 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
