@@ -79,4 +79,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now traces a `printf` to `grep` pipeline line by line, states expected output before and after file append, shows how Bash passes single- versus double-quoted arguments, and demonstrates that `grep` status 1 can mean no match. The live exercises use invented data inside the learner's practice folder, with a paper route if that folder is absent. The exact Ubuntu command line in depth tutorial and command-line cheat sheet were opened on 2026-11-29.
 
-The remaining 37 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Linux Troubleshooting
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now rewrites a vague network report into a time-bounded symptom, traces a missing-file hypothesis through two possible read-only outcomes, and guides learners to choose one relevant check instead of running every diagnostic command. The independent note asks for an alternative explanation and the result that would distinguish it. The exact Serverspace Linux troubleshooting guide and Ubuntu log tutorial were opened on 2026-11-29; the guide is restricted to its method sections because later commands can change state or generate traffic.
+
+The remaining 36 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

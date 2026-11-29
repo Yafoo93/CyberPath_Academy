@@ -23,6 +23,8 @@ Ask four questions before touching a setting:
 
 Record times with a time zone if comparing machines. Avoid posting real logs or account details in a public report. If the issue affects a production or shared system, confirm the scope of your authorization before any test that generates traffic or changes state.
 
+Try rewriting a vague report. Instead of **“the network is broken,”** write: **“At 09:15 in the practice VM, the browser could not open one named site; the interface still shows an IPv4 address.”** This identifies a time, environment, failed action, and one thing that still works. It does not yet say whether DNS, routing, the remote site, or the browser caused the failure.
+
 ## 2. Use a small decision path
 
 The first observation should match the symptom. The flow below is a guide to **where to look**, not a claim that one command proves the cause.
@@ -49,6 +51,17 @@ Suppose a fictional service says `failed` at 09:15, and a fictional log says “
 
 A **hypothesis** is a testable explanation: “The service points to a path that does not exist.” A useful test would inspect the configured path and the file's presence on an authorized system. If the file exists, the hypothesis needs revision; perhaps the service account cannot traverse its parent directory. Good troubleshooting lets evidence change your mind.
 
+Make the next check capable of changing your conclusion:
+
+```text
+Hypothesis: configured file is absent
+Check: inspect that exact configured path on the authorized machine
+If absent: investigate why the service expects it there
+If present: check parent-directory access and whether the service uses another path
+```
+
+Both branches stay open until the observation is made. A log message can report “not found” when the path is wrong or inaccessible from the service's view; the word alone does not identify who made a change.
+
 ## 4. Read-only checks before a fix
 
 Here are examples from earlier chapters. Run only checks relevant to an **authorized** system and problem:
@@ -62,6 +75,8 @@ Here are examples from earlier chapters. Run only checks relevant to an **author
 | Remote destination fails | `ip -brief address`, `ip route show` | Interface address and route clues |
 
 Replace `FILE` and `NAME.service` with a file or service you are authorized to inspect; do not paste those placeholders literally into a critical workflow. A missing or inaccessible journal is not proof that no event happened. Package updates, rebooting, killing a process, changing permissions, changing a route, or restarting a service are **changes**, not initial observations. They need a reason, authorization, and a recovery plan.
+
+For a first attempt, choose **one row** that matches the symptom. If a practice file cannot be opened, start with `pwd`, because a wrong current folder can make the rest of the investigation misleading. Then inspect that file's path and ownership. If a service failed, begin with its status and a small relevant time window of logs. Running every row makes the report longer without necessarily reducing uncertainty.
 
 ## 5. Test one explanation at a time
 
@@ -109,7 +124,7 @@ Now choose one read-only next check for a service that reports “configuration 
 
 ## Independent assignment
 
-Choose one fictional case above. Write a five-line incident note using the template in section 7. Name one possible alternative explanation and one observation that would help distinguish it. The paper path is fully valid. Do not submit real hostnames, logs, private paths, usernames, or credentials.
+Choose one fictional case above. Write a five-line incident note using the template in section 7. Name one possible alternative explanation and one observation that would help distinguish it. For example, a “file not found” message might mean the configured path is wrong **or** the file is absent; checking the configured path separates those possibilities. State what each possible check result would mean. The paper path is fully valid. Do not submit real hostnames, logs, private paths, usernames, or credentials.
 
 ## Supporting and bonus reading
 
