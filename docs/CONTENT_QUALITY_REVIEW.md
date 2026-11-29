@@ -99,4 +99,8 @@ Reviewed on 2026-11-29 against the network-model questions in the original Netwo
 
 Reviewed on 2026-11-29 against the switching and routing questions in the original Networking Foundations bank. The lesson now contrasts a same-LAN frame with a packet sent through a gateway, labels the router's local MAC and Host B's destination IP separately, introduces ARP only as the local-address lookup, and adds a same-switch/different-VLAN prediction. The exact Cloudflare router page was opened on 2026-11-29; its router definition and routing-table explanation are scoped as optional reading.
 
-The remaining 32 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: DNS and DHCP
+
+Reviewed on 2026-11-29 against the DNS and DHCP questions in the original Networking Foundations bank. The lesson now follows a fictional laptop through DHCP offer and acknowledgement, decodes A and AAAA records and a TTL using documentation addresses, and gives a complete paper route for the independent assignment. The exact Cloudflare DNS page and Microsoft DHCP Server overview were opened on 2026-11-29. Both are scoped as optional reading; the Microsoft page's server-management details are later-study material.
+
+The remaining 31 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

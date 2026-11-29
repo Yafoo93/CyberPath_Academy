@@ -27,6 +27,8 @@ When a new client needs configuration, a common four-message sequence is **Disco
 
 This is a simplified first exchange. Renewals and multiple servers add detail, but DORA explains the purpose of the messages. DHCP uses UDP, commonly server port 67 and client port 68 for IPv4. DHCP can reach a server beyond the local network through a configured relay; the client does not need to know that complexity to begin using its lease.
 
+Follow the fictional laptop from the beginning: it joins the office Wi-Fi but does not yet know which IPv4 address to use. It discovers a DHCP server, receives an offer for `192.168.10.34/24`, requests that offer, and receives an acknowledgement. Now it can use the leased address, a gateway such as `192.168.10.1`, and a configured resolver address if the server supplied them. The **offer** is a proposal; the **acknowledgement** confirms the lease. This is why seeing one offer alone is not the same as confirming that the client finished configuration.
+
 If DHCP fails on a network that expects it, a device may have no usable address for that LAN. Some systems assign themselves a `169.254.x.x` link-local address. This can allow limited local communication but is a clue that the expected lease was not received. It is not proof that the DHCP server alone is broken: the link or VLAN might be wrong.
 
 ## 3. Follow a DNS lookup
@@ -34,6 +36,15 @@ If DHCP fails on a network that expects it, a device may have no usable address 
 Suppose the browser needs an address for `example.com`. It asks a configured **resolver**. The resolver may already have a cached answer; otherwise it follows DNS resolution steps to obtain an answer. The result is a record with a time limit for caching, called a **TTL (time to live)**. A cached record can explain why a recent DNS change is not visible everywhere at once.
 
 Two useful record types are **A**, which holds an IPv4 address, and **AAAA**, which holds an IPv6 address. A name may have several records, and DNS answers can vary for legitimate reasons. DNS does not tell the browser that the web service is healthy or that a user is authorized; it supplies name information. After resolution, the browser still needs a network path and a working application service.
+
+For a paper example, imagine a resolver replies:
+
+```text
+example.com.  300  IN  A     192.0.2.80
+example.com.  300  IN  AAAA  2001:db8::80
+```
+
+Both addresses are fictional documentation examples. The `A` line supplies an IPv4 address; the `AAAA` line supplies an IPv6 address. `300` is an example TTL in seconds, so a resolver may keep that answer for a limited time. The reply does not say that a web server at either address is running. A learner does not need to memorize the `IN` field for this chapter.
 
 DNS is commonly carried over UDP port 53 and may also use TCP port 53. More modern encrypted DNS transports exist; for this foundation lesson, focus on the lookup's role rather than memorizing every transport variation.
 
@@ -69,7 +80,7 @@ Read these two observations and name the first service you would investigate:
 
 ## Independent assignment
 
-Use your device's built-in network information to find its assigned IP address, gateway, and DNS resolver. Record them privately. Ask a resolver for the A record of a name you are authorized to query, such as `example.com`. Write three sentences explaining which values likely came from DHCP, what DNS returned, and what remains unproven about the website. Do not publish your private network details.
+If you have an authorized practice network, use your device's built-in network information to find its assigned IP address, gateway, and DNS resolver. Record them privately. Ask a resolver for the A record of a name you are authorized to query, such as `example.com`. Write three sentences explaining which values may have come from DHCP, what DNS returned, and what remains unproven about the website. If you cannot inspect or query a network, use the fictional lease and DNS answer above for the same three sentences. Do not publish your private network details.
 
 ## Knowledge check
 
@@ -78,6 +89,10 @@ Use your device's built-in network information to find its assigned IP address, 
 3. What is the difference between an A and an AAAA record?
 4. Can a DNS lookup succeed while the web server is offline? Why?
 5. Why might a device show a `169.254.x.x` address when it expected an office address?
+
+## Supporting and bonus reading
+
+The optional [Cloudflare DNS explanation](https://www.cloudflare.com/learning/dns/what-is-dns/) illustrates how a resolver finds and caches answers. Read its opening and **How does DNS work?** sections after this lesson. The optional [Microsoft DHCP overview](https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top) explains leases and configuration options; read **In this article** through **Benefits of DHCP Server**. Its Windows Server administration features are later-study material. The original CyberPath examples above contain everything assessed here.
 
 The next lesson follows the browser after DNS: it examines how a TCP connection begins.
 
