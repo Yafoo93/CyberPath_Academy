@@ -63,4 +63,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now follows a package lookup from local records to a proposed change, separates the installed version in `apt list --installed` from a possible candidate version in `apt show`, gives a question-by-question command guide, and asks the learner to review a fictional upgrade that also adds and removes packages. The live practice remains read-only and has a paper route. The exact Ubuntu Managing your software tutorial and optional Install and manage packages guide were opened on 2026-11-29; the supporting reading is scoped to update versus upgrade and `apt show`.
 
-The remaining 41 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Linux Network Observation
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now explains each field in brief interface output, demonstrates replacing the example interface name with one from the learner's own output, traces local and remote destinations through fictional routes, and separates DNS lookup from route selection. The live commands remain read-only; learners without Linux can use the complete paper example. The exact Ubuntu Configuring networks and Networking key concepts pages were opened on 2026-11-29. The supporting reading is scoped to interface identification and verification output, with an explicit warning that the same page contains configuration commands outside this exercise.
+
+The remaining 40 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

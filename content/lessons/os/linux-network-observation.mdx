@@ -30,6 +30,8 @@ ip -brief address
 
 `ip` is the networking tool; `-brief` shortens the output; `address` asks for interface addresses. You might see `lo` and one other interface. A state such as `UP` describes an interface status, but `UP` alone does not prove that the internet works. Do not publish a screenshot of your full configuration.
 
+Read the result one line at a time. In a line beginning with `lo`, the interface is the machine's own loopback path. In another line, the first field is the interface name, the next field is its state, and any address with a slash is an address plus prefix length. An interface can be visible without an IPv4 address. That observation is useful, but it does not explain *why* the address is missing. Write down the interface name exactly as shown before moving to the next command.
+
 ## 2. Read an address and prefix
 
 Imagine this fictional line:
@@ -50,6 +52,8 @@ ip address show dev eth0
 
 The example uses `eth0`; do not assume that name exists on your machine. Find `inet` for IPv4 and `inet6` for IPv6. `ip address show` only displays information. Commands such as `ip address add`, `flush`, or `ip link set` change it; they are **outside this lesson**.
 
+For example, if your first line begins `enp0s25`, type `ip address show dev enp0s25` instead. Do not type the words `dev eth0` unchanged unless your interface really is named `eth0`. A longer view can include hardware addresses and other local details; keep the output private.
+
 ## 3. Find the default route
 
 A device needs a route to decide where to send traffic. A **default route** is used when no more specific route matches a destination. Often it points to a gateway on the local network. Display the route table:
@@ -67,11 +71,22 @@ default via 192.0.2.1 dev eth0
 
 The first line says traffic without a more specific route goes **via** gateway `192.0.2.1` on `eth0`. The second says the example local subnet can be reached directly through `eth0`. The default gateway and the host address must make sense together for that local network. Some setups have multiple routes, VPNs, or no default route at all; the first matching route is more specific than a broad default. A missing default route can explain why a host reaches its local network but not a remote network, but it is not the only possible cause.
 
+Trace two fictional destinations through this table:
+
+```text
+Destination 192.0.2.30 -> matches 192.0.2.0/24 -> use eth0 directly
+Destination 198.51.100.10 -> no local route matches -> use default via 192.0.2.1
+```
+
+This is a route-selection example, not a command to contact either address. A default route is a fallback; its presence does not prove the gateway or destination will answer. In a VM, the gateway may belong to its virtual network rather than your physical router.
+
 The `ip route` output may reveal network details. Keep your real output private.
 
 ## 4. DNS answers a different question
 
 A route tells the OS **where packets can go**. DNS helps turn a name such as `example.com` into an address. Name resolution can fail even while an address-based connection works. Conversely, a correct DNS answer does not prove that packets can reach the destination.
+
+Picture a browser request in two questions: **What address does this name mean?** (name resolution) and **Where should a packet for that address go?** (routing). If the first answer is missing, the browser may never get an address to route to. If the first answer is present but the route is absent, knowing the address is not enough. This is why the two observations belong in separate checks.
 
 On Ubuntu systems using `systemd-resolved`, this read-only command shows resolver status:
 
@@ -117,7 +132,7 @@ If you have Linux, run `ip -brief address` and `ip route show`; optionally run `
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu Configuring networks** guide shows real `ip address show` and `ip route show` output. Read its interface, IP addressing, and name-resolution sections, but skip configuration commands. The optional **Networking key concepts** page connects addresses, gateways, and DNS to the broader network model. The chapter exam checks the observations and reasoning taught here, not Netplan editing.
+The linked **Ubuntu Configuring networks** guide shows real `ip address show` and `ip route show` output. Read **Identify Ethernet interfaces**, then the verification examples in **IP addressing**, and the opening of **Name resolution**. That page also contains commands that add addresses, routes, or DNS settings; do not run those for this chapter. The optional **Networking key concepts** page connects addresses, gateways, and DNS to the broader network model. The chapter exam checks the observations and reasoning taught here, not Netplan editing.
 
 ## Knowledge check
 
