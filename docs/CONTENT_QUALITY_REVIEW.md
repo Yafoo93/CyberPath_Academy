@@ -83,4 +83,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now rewrites a vague network report into a time-bounded symptom, traces a missing-file hypothesis through two possible read-only outcomes, and guides learners to choose one relevant check instead of running every diagnostic command. The independent note asks for an alternative explanation and the result that would distinguish it. The exact Serverspace Linux troubleshooting guide and Ubuntu log tutorial were opened on 2026-11-29; the guide is restricted to its method sections because later commands can change state or generate traffic.
 
-The remaining 36 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Basic Linux Hardening
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now turns the fictional access diagram into functions that must survive an authorized change, uses a report-reader example to show what separate defensive layers do, distinguishes a running service from a reachable service, and models one complete hardening-plan row. The assessment remains paper based and does not ask learners to change firewall, SSH, accounts, services, or packages. The exact Ubuntu Security suggestions and Introduction to security pages were opened on 2026-11-29; the first page's update, access-control, and network-security sections fit the lesson.
+
+The remaining 35 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

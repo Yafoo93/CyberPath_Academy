@@ -605,6 +605,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review SSH: A Safe First Connection as a newcomer; unpack the connection pattern, host-fingerprint decision, and read-only client-version check.
 - [x] Review Bash Basics as a newcomer; trace pipeline data, show redirection output and quote handling, and explain no-match exit status.
 - [x] Review Linux Troubleshooting as a newcomer; turn a vague symptom into a precise report and work through a hypothesis with two possible outcomes.
+- [x] Review Basic Linux Hardening as a newcomer; connect required functions to verification, separate running from reachable services, and model one plan row.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.

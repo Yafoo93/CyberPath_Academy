@@ -25,6 +25,8 @@ Report reader    -> read one report
 
 The arrows describe **necessary access**, not permission for everyone to reach every service. If you remove the web service, the course page stops working. If you block the only SSH route before arranging another way in, you could lock out the owner. A safe plan starts with an inventory and a recovery route.
 
+Before proposing any control, translate the drawing into requirements: learners need the page; the owner needs a verified way to administer the server; the report reader needs only that report. Write down which paths are known to work **now**. These become the checks after an authorized change. A restriction that blocks a required path has failed the plan even if it reduces exposure.
+
 ## 2. Add layers, each with a purpose
 
 **Defense in depth** means using several controls so one failed control does not decide the whole outcome. On our example server:
@@ -39,6 +41,8 @@ The arrows describe **necessary access**, not permission for everyone to reach e
 | Detection | How would we notice trouble? | Review relevant service and login events. |
 
 No layer proves that another can be skipped. A firewall does not fix a vulnerable application, and a backup does not stop an intruder from reading data. The point is to reduce both likelihood and impact.
+
+For example, suppose an unauthorized person obtains the report reader's password. A read-only account limits what that account can change. A protected backup helps recover damaged data if another control also fails. Monitoring can alert the owner to unusual activity. These layers do different jobs; none guarantees that every incident is prevented.
 
 ## 3. Give each account only the access it needs
 
@@ -58,6 +62,8 @@ Neither command changes the system. Do not solve every access problem with `sudo
 An **update** can repair known vulnerabilities, but installing it is a change. The responsible sequence is: identify the system and packages; learn which updates are available; review compatibility and backup/recovery needs; schedule the authorized update; then check the application afterward. An old release outside its support period needs a planned upgrade, not just a belief that it is patched. Adding unknown third-party repositories can also increase risk.
 
 An **attack surface** is the set of reachable services and functions an attacker could try. If the fictional server does not need file sharing, investigate the unexpected service and its owner before removing it. Removing an unused package or disabling a service may reduce exposure, but either can break a dependency. On your own Linux lab, `systemctl list-units --type=service --state=running --no-pager` can show running systemd services; if systemd is unavailable, use the fictional inventory below. A running service is not automatically reachable from the Internet. Network listeners, routes, and filtering also affect exposure.
+
+Keep three questions separate: **Is the service running?** **Is it listening on a network address?** **Can a particular source reach that address through the network and its filters?** A `systemctl` list answers only the first. For this lesson, the other two are planning questions, not instructions to scan a real machine.
 
 ## 5. Protect remote access carefully
 
@@ -83,6 +89,8 @@ The fictional server inventory says: web page works; SSH works from the owner's 
 6. **Observe afterward.** Confirm required access still works and relevant logs look as expected.
 
 The words **review** and **plan** matter. A running file-sharing service is evidence to investigate, not proof of an attack or permission to disable it. A backup file existing is not proof that recovery works.
+
+A first row of the independent table could read: **Asset or access:** report reader's account; **observed fact:** fictional inventory says it has `sudo`; **risk or uncertainty:** broad rights may exceed a read-only task; **proposed change:** review and remove unnecessary admin rights; **owner approval needed:** server owner; **verify and recover:** confirm the reader can still open the required report and the owner retains the documented administrative route. The remaining rows should use the same reasoning for the other areas.
 
 ## Guided practice
 
