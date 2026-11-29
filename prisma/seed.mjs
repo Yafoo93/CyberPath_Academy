@@ -229,7 +229,7 @@ const courses = [
             title: "Wireshark User's Guide",
             url: "https://www.wireshark.org/docs/wsug_html/",
             kind: "BONUS_READING",
-            lastReviewedAt: resourceReviewedAt,
+            lastReviewedAt: new Date("2026-11-29T00:00:00.000Z"),
           },
         ],
       },

@@ -103,4 +103,8 @@ Reviewed on 2026-11-29 against the switching and routing questions in the origin
 
 Reviewed on 2026-11-29 against the DNS and DHCP questions in the original Networking Foundations bank. The lesson now follows a fictional laptop through DHCP offer and acknowledgement, decodes A and AAAA records and a TTL using documentation addresses, and gives a complete paper route for the independent assignment. The exact Cloudflare DNS page and Microsoft DHCP Server overview were opened on 2026-11-29. Both are scoped as optional reading; the Microsoft page's server-management details are later-study material.
 
-The remaining 31 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: The TCP Handshake
+
+Reviewed on 2026-11-29 against the TCP questions in the original Networking Foundations bank. The lesson now labels a fictional source and destination IP:port pair, explains what each handshake message establishes, and compares no reply, RST, and a completed setup without treating any as a full website verdict. It adds a scoped optional Wireshark reference and keeps the paper route for learners without capture software. The exact Wireshark User's Guide was opened on 2026-11-29. The Packet Tracer practice remains a separate guided lab with learner-confirmed observations, not automatic `.pkt` validation.
+
+The remaining 30 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

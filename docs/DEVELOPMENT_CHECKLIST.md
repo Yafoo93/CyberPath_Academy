@@ -610,6 +610,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review OSI and TCP/IP Models as a newcomer; show a named web request from DNS through local delivery and add an end-to-end packet example.
 - [x] Review Switches and Routers as a newcomer; compare local MAC delivery with routed IP delivery, add an ARP bridge, and work a VLAN prediction.
 - [x] Review DNS and DHCP as a newcomer; trace a lease from offer to acknowledgement, decode fictional DNS records, and add a paper assignment route.
+- [x] Review The TCP Handshake as a newcomer; work through a fictional address-and-port pair, the three replies, and the limits of each observation.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.

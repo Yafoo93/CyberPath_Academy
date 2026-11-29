@@ -14,6 +14,14 @@ An IP address identifies a network destination. A **port number** identifies a s
 
 The server has to listen on the destination port. A correct DNS answer and a reachable IP address are not enough if that service is not listening or a network rule blocks traffic.
 
+For a fictional connection, write the two ends side by side:
+
+```text
+Client: 192.0.2.20:53000  ->  Server: 198.51.100.10:443  (TCP)
+```
+
+The addresses come from documentation ranges, and `53000` is just an example temporary source port. Replies travel from the server's `:443` back to the client's `:53000`. The destination port tells the server which listening service the client wants; the source port helps the client distinguish this connection from others.
+
 ## 2. The three opening messages
 
 TCP begins a connection with a three-way handshake:
@@ -34,6 +42,8 @@ The names stand for **synchronize** and **acknowledge**. Sequence and acknowledg
 
 The handshake is about the TCP connection. It is not an account login, an HTTPS certificate check, or proof that the website content is correct.
 
+Read the arrows as a conversation. After the client sends **SYN**, it knows only that it *asked*. After **SYN-ACK**, it has seen a reply from the other end, but the server still needs the client's final **ACK**. Only after the three messages complete do we describe this example TCP connection as established. Packet loss or filtering can interrupt any step, so an absent reply at one observation point does not identify the exact cause.
+
 ## 3. Place the handshake in a website visit
 
 For a typical HTTPS visit, the broad order is:
@@ -53,6 +63,14 @@ Suppose a client sends SYN repeatedly and no SYN-ACK appears in a capture taken 
 Suppose a server answers with **RST** instead of SYN-ACK. That often indicates the connection was refused, perhaps because no service is listening on that port or a device deliberately rejected it. Again, investigate the actual path and policy.
 
 Suppose the three messages complete, but the browser shows an error. TCP connectivity exists, but TLS negotiation, authorization, HTTP processing, or application behavior may still fail. A successful handshake narrows the investigation; it is not proof of a healthy website.
+
+Use this decision table to avoid overclaiming:
+
+| Observation | Supported conclusion | Still unknown |
+| --- | --- | --- |
+| SYN sent, no reply seen | No completed handshake in this view | Where a packet was lost or blocked |
+| SYN followed by RST | The attempt was rejected in this view | Whether a listener or a network rule caused it |
+| SYN, SYN-ACK, ACK seen | This TCP setup completed | Whether TLS, login, or the page works |
 
 ## 5. TCP is not UDP
 
@@ -83,6 +101,10 @@ If you have a permitted local practice service and packet-capture tool, capture 
 4. What might repeated SYN packets without a visible reply suggest, and what do they **not** prove?
 5. Why does a completed TCP handshake not prove that a user may view a web page?
 6. Why would you not expect this handshake in a UDP exchange?
+
+## Supporting and bonus reading
+
+The optional [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html/) explains how to view packets and apply display filters. If you already have an authorized capture, start with **Working With Captured Packets** and **Filtering Packets While Viewing**. The guide is a tool reference; no packet capture is needed to understand or pass this chapter's TCP concepts. Use the paper diagram above when capture software is unavailable.
 
 ## Chapter practice: two connected LANs
 
