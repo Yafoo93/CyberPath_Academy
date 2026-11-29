@@ -71,4 +71,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now reads a fictional entry field by field, connects timestamp and PID to their limits, shows expected `cat` and `tail` output for the practice file, and explains how unit, time, and count filters narrow a journal query. It retains the paper route and requires that real logs stay private. The exact Ubuntu Viewing and monitoring log files tutorial and Ubuntu `journalctl` manual were opened on 2026-11-29; the readings are scoped to file locations, viewing commands, and journal filtering.
 
-The remaining 39 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: SSH: A Safe First Connection
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now unpacks a fictional `ssh user@host` command without asking learners to run it, gives a three-question decision for verifying a first-connection fingerprint, and explains expected `ssh -V` behavior and the command-not-found paper route. It keeps user keys separate from host keys and requires independent confirmation of a changed host key. The exact Ubuntu OpenSSH server guide and Ubuntu `ssh` client manual were opened on 2026-11-29; reading is scoped to roles, keys, syntax, and host verification.
+
+The remaining 38 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

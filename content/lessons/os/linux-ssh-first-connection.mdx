@@ -23,6 +23,8 @@ SSH client ---- encrypted channel ---- SSH server
 
 The general command shape is `ssh user@host`. Here `user` is the account **on the remote machine**, not necessarily your current local account. `host` can be an approved hostname or address. SSH commonly uses TCP port 22, though an administrator may configure another port. This is a **pattern to understand**, not a prompt to connect to a random host.
 
+Read `ssh learner@lab.example.test` in pieces: `ssh` starts the local client, `learner` is the requested remote account, `@` separates the account from the destination, and `lab.example.test` is a fictional host name. The command would make a network connection if run. Keep it on paper for this chapter. The host must be supplied and authorized by the lab owner before any real connection attempt.
+
 ## 2. Two identity questions happen in sequence
 
 First, the client must decide whether it is talking to the intended **server**. SSH servers present a **host key**. A fingerprint is a compact representation of that key. On a first connection, the client may show the fingerprint and ask whether to trust it. The learner should compare it with a fingerprint obtained through a trusted, independent channel from the system owner or administrator. A hostname in the prompt is not enough: DNS or routing could point to the wrong machine.
@@ -46,6 +48,8 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 The fingerprint above is deliberately **not real**. Do not type `yes` just because the host name looks familiar. Ask the lab owner for the expected fingerprint through an independent trusted route and compare it. If it matches and you are authorized, you can accept; the client records a trusted host key in `known_hosts` for later comparison. If you cannot verify it, stop and ask. A changed-host-key warning on a later connection can mean legitimate server replacement, but it can also mean redirection or interference. Do not delete `known_hosts` or disable host-key checking merely to suppress the warning. Confirm the change with the owner first.
 
+Work through the decision before touching a keyboard: (1) Was this exact host and account approved? (2) Did the expected fingerprint come from the owner by a channel other than this same SSH prompt? (3) Does the entire fingerprint match? If any answer is missing or the values differ, stop. A familiar hostname is only the address you *asked* to reach; the fingerprint helps check the machine that actually answered.
+
 ## 4. Public and private keys have different jobs
 
 For **user authentication**, a key pair has a public key and a private key. The public key can be placed on an authorized server account. The private key stays under the user's control and should be protected, usually with a passphrase where appropriate. The server checks that the connecting client can prove possession of the matching private key. It does not need a copy of that private key.
@@ -65,6 +69,8 @@ ssh -V
 ```
 
 The output goes to standard error on some clients, but the displayed version is enough. It proves the client program is present; it does **not** prove an SSH server exists, that you have access to one, or that your keys are configured. If the command is unavailable, continue with the fictional examples. Do not install or start a server for this lesson.
+
+One possible output starts `OpenSSH_9...`; the exact numbers and platform suffix vary. Nothing asks for a password or fingerprint because `ssh -V` has no destination. If your terminal says the command was not found, record that observation and use the paper route. There is no need to install software to pass this chapter.
 
 ## 6. A deliberate connection workflow
 
@@ -95,7 +101,7 @@ Write a short checklist for a fictional lab connection: approved host, remote ac
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu OpenSSH server** guide explains client/server roles and public-key authentication. Its installation and configuration commands are for administrators, **not** this exercise. The optional **Ubuntu `ssh` client manual** describes host-key verification and command syntax in more detail. The exam uses the concepts above; you do not need to memorize the manual's advanced options.
+The linked **Ubuntu OpenSSH server** guide explains client/server roles and public-key authentication. Read the opening explanation and **SSH keys** concepts only; its installation and configuration commands are for administrators, **not** this exercise. The optional **Ubuntu `ssh` client manual** describes command syntax and **Verifying Host Keys** in more detail. The exam uses the concepts above; you do not need to memorize the manual's advanced options.
 
 ## Knowledge check
 
