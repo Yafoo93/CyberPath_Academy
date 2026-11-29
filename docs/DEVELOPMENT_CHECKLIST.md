@@ -599,6 +599,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review Linux First Steps as a newcomer; clarify each command's effect and output, add a safe file precheck and no-match example, and scaffold the independent text-file exercise.
 - [x] Review Linux Users and Permissions as a newcomer; explain category selection and numeric modes, show expected `chmod` output, and confine practice to a new owned file.
 - [x] Review Linux Processes and Services as a newcomer; trace process creation and exit, show how to read PID/PPID and service status, and clarify the read-only observation steps.
+- [x] Review Linux Packages and Updates as a newcomer; separate installed and candidate versions, explain each inspection command, and practice reviewing a fictional package proposal.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.

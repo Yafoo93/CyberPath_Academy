@@ -933,8 +933,8 @@ try {
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: packagesLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: packagesLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-29T00:00:00.000Z") },
+          create: { lessonId: packagesLesson.id, ...resource, lastReviewedAt: new Date("2026-11-29T00:00:00.000Z") },
         });
       }
       const networkObservationChapter = await tx.chapter.upsert({

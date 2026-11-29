@@ -59,4 +59,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now traces a `ps` process from launch to exit, shows how to find its parent using PID and PPID columns, gives a two-refresh `top` observation, and breaks a fictional service status into loaded, active, enabled, and Main PID meanings. It gives a paper route if systemd is absent and keeps all live commands read-only. The exact Ubuntu `ps` and `systemctl` manpages were opened on 2026-11-29. The main reading is scoped to `ps` Description and Examples; the optional reading is scoped to `systemctl` list-units and status.
 
-The remaining 42 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Linux Packages and Updates
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now follows a package lookup from local records to a proposed change, separates the installed version in `apt list --installed` from a possible candidate version in `apt show`, gives a question-by-question command guide, and asks the learner to review a fictional upgrade that also adds and removes packages. The live practice remains read-only and has a paper route. The exact Ubuntu Managing your software tutorial and optional Install and manage packages guide were opened on 2026-11-29; the supporting reading is scoped to update versus upgrade and `apt show`.
+
+The remaining 41 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

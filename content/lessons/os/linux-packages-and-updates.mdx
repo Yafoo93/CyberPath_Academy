@@ -23,6 +23,8 @@ Configured repository -> local package index -> proposed package/download
 
 The arrow from the repository to the index represents fetching current metadata. Looking up a package in an old index does not guarantee the repository still offers the same version.
 
+Follow a concrete example: you want to know whether the shell program `bash` is installed. APT can consult its local records to answer that question. If you later want a newer version, APT checks the available-package information from configured repositories and works out which other packages may need to change. The package name is only the starting point; the proposed list is what an administrator must review.
+
 ## 2. Separate the index from installed software
 
 APT maintains a local **package index**, a list of versions available from configured repositories. `apt update` refreshes that list. It does **not** itself upgrade installed packages. `apt upgrade` compares installed versions with the index and proposes upgrades. These commands are different steps:
@@ -46,9 +48,19 @@ apt list --installed bash
 apt show bash
 ```
 
-`apt --version` checks that APT exists. `apt list --installed bash` asks whether the `bash` package is installed and shows its version if present. `apt show bash` displays metadata such as description and dependencies from package information available locally; its output and version vary by Ubuntu release. If `bash` is absent under that package name, use another familiar installed package shown by `apt list --installed`, or use the paper example below. These commands do not install or upgrade anything.
+`apt --version` checks that APT exists. `apt list --installed bash` asks whether the `bash` package is installed and shows its installed version if present. `apt show bash` displays metadata such as description and dependencies from package information available locally; its Version field can describe an available candidate, so do not assume it is the installed version. The displayed information varies by Ubuntu release and the age of the local index. If `bash` is absent under that package name, use the paper example below. These commands do not install or upgrade anything.
 
 Read the result slowly. In a line like `bash/noble-updates 5.2.x amd64 [installed]`, `bash` is the package name, the release/source label identifies where the listed version came from, `5.2.x` is a **fictional shortened version**, `amd64` is an architecture label, and `[installed]` indicates local installation. Do not expect this exact line or version on your machine.
+
+Read the three commands as three questions:
+
+```text
+apt --version             Is APT available here?
+apt list --installed bash Is bash installed, and which version is listed?
+apt show bash             What does the available package metadata say?
+```
+
+The first command prints an APT version, not the version of `bash`. The second should show an `[installed]` marker when `bash` is installed. In the third, look for fields such as **Package**, **Version**, **Description**, and **Depends**; some fields may be absent. If APT says it cannot locate the package, do not add a repository to make the exercise work. Continue with the fictional output.
 
 An installed package may have a newer version available in a repository. That observation alone does not tell you whether your package index is current or whether an upgrade is safe to perform immediately. In a managed system, follow the owner's update policy and maintenance window.
 
@@ -57,6 +69,8 @@ An installed package may have a newer version available in a repository. That ob
 `apt install NAME` asks APT to install a named package, possibly adding dependencies. `apt remove NAME` asks it to remove a package; related packages or configuration can also be affected. `apt purge NAME` can remove associated configuration. These commands are **concepts for now**, not exercises. A broad `autoremove` or `full-upgrade` may propose removal of packages you still care about. Never approve a change from a command copied without understanding its summary.
 
 When an administrator plans a change, a sensible sequence is: identify the correct package and trusted source, inspect its description and version, review dependencies and proposed additions/removals, check backup and recovery needs, choose a suitable time, then confirm and verify the result. A package name that looks familiar is not proof of provenance or safety.
+
+For example, imagine a proposed change says **1 package upgraded, 2 newly installed, 1 removed**. Do not focus only on the one upgrade you wanted. Ask which two packages would be added, why the removal is proposed, whether another service relies on it, and whether this machine has an approved maintenance window. In this chapter, write down those questions; do not run an install, removal, or upgrade to find out.
 
 ## 5. Why updates matter to security
 
@@ -94,7 +108,7 @@ If you have Ubuntu, run only the three read-only inspection commands above. Priv
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu Managing your software** tutorial provides an illustrated walk-through of package metadata, installation, and updates. Read its APT overview and index-versus-upgrade sections; its installation commands are examples for an authorized practice machine later. The optional **Install and manage packages** guide is a concise command reference. The exam assesses the explanation and safe decision process in this lesson, not memorization of every APT flag.
+The linked **Ubuntu Managing your software** tutorial provides an illustrated walk-through of package metadata, installation, and updates. Read its **Updating the system with APT** section through `apt upgrade`, then the `apt show` explanation under **Searching with APT**. Its installation commands are for an authorized practice machine later. The optional **Install and manage packages** guide is a concise command reference. The exam assesses the explanation and safe decision process in this lesson, not memorization of every APT flag.
 
 ## Knowledge check
 
