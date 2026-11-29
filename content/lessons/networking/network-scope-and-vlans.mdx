@@ -1,0 +1,112 @@
+# LANs, WANs, WLANs, and VLANs: draw the boundaries
+
+## Introduction
+
+You have already sent packets between two LANs in Packet Tracer. Now step back and ask: **what counts as one network, and where does it end?** A home laptop, a school printer, and a remote website may all communicate, but they are not all in the same local network. The words LAN, WAN, WLAN, and VLAN describe different boundaries. Understanding them makes later routing, ports, and security discussions much easier.
+
+This lesson uses a fictional school. No device installation or network configuration is needed. You may draw the diagrams on paper. If you want to revisit the two-LAN Packet Tracer lab, use the [Packet Tracer setup guide](/tool-setup#packet-tracer) first, but the exercise here does not require it.
+
+## Learning goals
+
+Explain LAN, WAN, WLAN, and VLAN in plain language; distinguish a network's geographic scope from its connection method and logical segmentation; trace a packet between two LANs; and explain why a VLAN boundary alone does not grant or deny every kind of access.
+
+## 1. Begin with a local network
+
+A **local area network (LAN)** connects devices in a limited area, such as a home, classroom, or office. In our school, Room A has two PCs and a printer connected to a switch. They can exchange local traffic even if the Internet connection is down. A switch forwards frames within the local network using the destination's link-layer information. An IP address and subnet help a host decide whether a destination is local or whether to send traffic to its default gateway.
+
+```text
+Room A LAN
+PC A ---- switch ---- printer
+             |
+            PC B
+```
+
+Try a prediction: If the school loses its Internet connection, can PC A still reach the printer? **Possibly yes**, if the local switch, addressing, and printer are still working. A LAN does not require the Internet to exist. “Local” describes the network's scope, not a promise that every local service works.
+
+## 2. A WAN connects separated LANs
+
+A **wide area network (WAN)** connects networks over a larger area, often through a provider's infrastructure. Suppose the school has a second campus. Each campus has its own LAN; routers and a WAN connection carry traffic between them.
+
+```text
+Campus A LAN -- router == WAN connection == router -- Campus B LAN
+```
+
+When PC A sends to a Campus B address outside its local subnet, it sends the packet to its default gateway. The gateway router chooses a next hop. The WAN is the connection between the local networks; it is not the name of an individual PC or a Wi-Fi signal. The Internet is a huge network of interconnected networks, but not every WAN is the public Internet. A private provider link can also join distant sites.
+
+The earlier two-LAN lab used one router to move traffic between two local networks. That was an exercise in **routing between LANs**; adding a WAN link would extend the same idea across a wider distance.
+
+## 3. WLAN describes a wireless local connection
+
+A **wireless LAN (WLAN)** is local network access using radio, usually Wi-Fi. In Room A, a laptop can connect through an access point while a desktop uses an Ethernet cable. Both may belong to the same local network, depending on how the school configured it.
+
+```text
+Laptop ))) Wi-Fi ))) access point ---- switch ---- desktop
+```
+
+The access point provides wireless access to a network; it is not automatically the WAN. Wi-Fi is a connection technology, while LAN describes local scope. A home device often combines an access point, switch, and router in one box, which is why the roles can look like one thing. Separate the **device's functions** when drawing a network.
+
+## 4. A VLAN divides a switched network logically
+
+The school wants students and staff to share physical switch hardware but belong to separate groups. A **virtual LAN (VLAN)** is a logical grouping of switch ports or connected devices into separate Layer 2 broadcast domains. A broadcast from a device in the student VLAN is not normally forwarded to ports in the staff VLAN. The groups can use the same physical switch while behaving like separate local networks.
+
+```text
+                    one physical switch
+Student PC ---- [ student VLAN | staff VLAN ] ---- Staff PC
+                     separate local groups
+```
+
+The vertical line is a **logical boundary**, not a physical wall or an automatic security guarantee. To exchange IP traffic between the two VLANs, a router or Layer 3 switch must route between them. An administrator can then apply access rules at that routing point. A VLAN ID identifies a VLAN in a particular configuration; knowing the number alone does not tell you whether traffic is allowed between groups.
+
+Do not confuse a **VLAN** with an **IP subnet**. A VLAN separates Layer 2 traffic; a subnet divides IP address space at Layer 3. Networks commonly align one IP subnet with one VLAN for clarity, but they are different concepts and a design decision is needed to connect them.
+
+## 5. Work through one packet journey
+
+Imagine Student PC has `192.168.10.20/24` and Staff Printer has `192.168.20.40/24`. The school puts students in VLAN 10 and staff in VLAN 20. Student PC wants to print:
+
+1. It compares the destination with its own `/24`. `192.168.20.40` is outside `192.168.10.0/24`.
+2. It sends the packet toward its configured default gateway, if one exists.
+3. A router or Layer 3 switch could route toward the staff network **if** it has the route and a policy permits that traffic.
+4. If the school's rule denies student-to-staff printing, the attempt fails at the policy boundary. If no route exists, it also fails, for a different reason.
+
+The two different failure reasons matter. “Different VLANs” explains why ordinary Layer 2 forwarding does not connect the devices directly; it does **not** prove what the router will permit. Likewise, matching IP subnets on a diagram do not prove the physical or VLAN configuration is correct.
+
+## 6. Read a network diagram without guessing
+
+When a diagram says “Campus A WLAN,” ask whether it means Wi-Fi access inside a campus LAN or a separate network. Ask where the access point connects, where the router sits, what the IP subnets are, and whether there are VLANs or access rules. A diagram can be incomplete. Draw the missing boundary as a question, not as a fact.
+
+| Term | What it describes | Example |
+| --- | --- | --- |
+| LAN | Limited local scope | Devices inside one office network |
+| WAN | Connection across separated networks | Link between two campuses |
+| WLAN | Wireless local access | Laptop joining a school Wi-Fi network |
+| VLAN | Logical Layer 2 grouping | Student and staff ports separated on a switch |
+
+## Guided practice
+
+Label each statement with the best term, then explain your choice:
+
+1. Two school buildings exchange traffic through a provider link.
+2. A laptop joins the classroom network over Wi-Fi.
+3. Student and staff ports on one switch belong to different broadcast groups.
+4. Three desktops and a printer exchange traffic within one classroom.
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>1 is WAN because it joins separated local networks. 2 is WLAN because the local access is wireless. 3 is VLAN because one switch is logically divided into separate Layer 2 groups. 4 is LAN because the devices share a limited local network. A diagram can have several labels at once: a WLAN can be part of a LAN, and a campus LAN can connect to a WAN.</p>
+</details>
+
+## Independent assignment
+
+Draw two fictional campuses. Put one switch, a wired PC, and a printer in Campus A; put an access point and a wireless laptop in Campus B. Add a router at each campus and a WAN link between them. Now divide Campus A's switch into a student VLAN and a staff VLAN. Mark the default gateway used by the student PC and draw its possible path to a staff printer. Under the diagram, explain **one thing the VLAN boundary blocks by itself** and **one thing that depends on routing or policy**. Use fictional addresses only. The diagram may be on paper; no device changes or screenshot are required.
+
+## Supporting and bonus reading
+
+The linked **Cloudflare: What is a LAN?** page is a short supporting explanation of local networks and how they relate to WANs. The linked **Cloudflare: What is a WAN?** page is optional bonus reading for larger networks. The linked **Cisco VLAN configuration guide** is optional advanced reading: use only its opening definition of a VLAN and broadcast domain. Its commands target particular Cisco switches and are **not** steps for this lesson. The original CyberPath explanation above contains everything assessed.
+
+## Knowledge check
+
+1. Can a LAN function without an Internet connection?
+2. What changes when a local laptop uses Wi-Fi rather than Ethernet?
+3. Why is a WAN different from an access point?
+4. What does a VLAN separate, and what component can route between VLANs?
+5. Why is “different VLANs” insufficient to conclude that all communication is forbidden?

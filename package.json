@@ -4,18 +4,41 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "prisma generate",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "format": "prettier --write app package.json tsconfig.json next.config.ts eslint.config.mjs postcss.config.mjs vitest.config.ts",
-    "format:check": "prettier --check app package.json tsconfig.json next.config.ts eslint.config.mjs postcss.config.mjs vitest.config.ts"
+    "db:verify:progression": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run tests/progression.integration.test.ts tests/progression-actions.integration.test.ts",
+    "db:generate": "prisma generate",
+    "db:validate": "node --env-file=.env.example --env-file-if-exists=.env.local node_modules/prisma/build/index.js validate",
+    "db:check": "node --env-file-if-exists=.env.local scripts/check-db.mjs",
+    "db:seed": "node --env-file-if-exists=.env.local prisma/seed.mjs",
+    "db:seed:check": "node prisma/seed.mjs --dry-run",
+    "db:verify": "node --env-file-if-exists=.env.local scripts/verify-seed.mjs",
+    "db:verify:constraints": "node --env-file-if-exists=.env.local scripts/verify-seed.mjs --constraints",
+    "db:verify:auth": "node --env-file-if-exists=.env.local scripts/verify-auth-db.mjs",
+    "db:verify:auth-throttle": "node --env-file-if-exists=.env.local scripts/verify-auth-throttle.mjs",
+    "db:verify:progress-isolation": "node --env-file-if-exists=.env.local scripts/verify-progress-isolation.mjs",
+    "db:verify:exam-seed": "node --env-file-if-exists=.env.local scripts/verify-exam-seed.mjs",
+    "db:verify:exam-write": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run tests/exam-write.integration.test.ts",
+    "db:verify:lab-seed": "node --env-file-if-exists=.env.local scripts/verify-lab-seed.mjs",
+    "db:verify:certification-seed": "node --env-file-if-exists=.env.local scripts/verify-certification-seed.mjs",
+    "db:verify:readiness": "node --env-file-if-exists=.env.local node_modules/vitest/vitest.mjs run tests/readiness.integration.test.ts",
+    "format": "prettier --write app components auth.ts lib package.json tsconfig.json next.config.ts eslint.config.mjs postcss.config.mjs vitest.config.ts",
+    "format:check": "prettier --check app components auth.ts lib package.json tsconfig.json next.config.ts eslint.config.mjs postcss.config.mjs vitest.config.ts"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
     "next": "^16.0.0",
+    "next-auth": "^5.0.0-beta.32",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -28,6 +51,7 @@
     "eslint-config-next": "^16.0.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vitest": "^5.1.0"

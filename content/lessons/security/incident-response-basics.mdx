@@ -1,0 +1,103 @@
+# Incident response basics: from signal to learning
+
+## Why this matters
+
+The previous chapter ended with an alert. A school now sees repeated failed sign-ins and one denied attempt to read another learner's result. What should happen next? A hurried responder could erase logs, disable the wrong account, or announce a breach without enough evidence. A calm response records the facts, gets the right people involved, limits harm, restores service, and learns from the event.
+
+This is a **fictional tabletop exercise**. You will not touch a live account, collect real evidence, or make changes to a device.
+
+## Learning goals
+
+Explain the difference between an alert and an incident; describe preparation, analysis, containment, eradication, recovery, and lessons learned; write a cautious initial report; and identify why authority, privacy, and evidence handling matter.
+
+## 1. Prepare before an alert
+
+An **incident response plan** tells people how to report concerns, who makes decisions, where to record actions, and how to coordinate technical, legal, and communications work. It also identifies critical assets, contact routes, backup and recovery procedures, and what evidence may be collected. The plan should be practiced with harmless scenarios before an emergency.
+
+For the school, the learner-support team may receive a report, while a security or IT team reviews logs and decides whether to contain an account. A learner should not be expected to investigate another learner's data. Clear roles prevent a well-meaning person from exceeding their authority.
+
+## 2. Treat an alert as a signal
+
+An **event** is a recorded occurrence. An **alert** is a rule or person drawing attention to an event. An **incident** is an occurrence that actually or potentially harms security and warrants a coordinated response under the organization's criteria. An alert can be a false positive; an incident can occur without an alert.
+
+```text
+09:00  two failed sign-ins for learner-A
+09:03  successful sign-in for learner-A
+09:05  request for learner-B's result denied
+```
+
+This fictional timeline supports a narrow statement: the system recorded a sign-in sequence and denied a cross-user read. It does **not** prove who was at the keyboard or whether learner B's data was viewed elsewhere. Record the source, time zone, and any clock uncertainty before making a stronger claim.
+
+### Predict the next step
+
+Should a trainee announce “learner A attacked learner B” from these three lines?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. The events deserve review, but intent and identity are unknown. A trainee should report the observation through the trusted route and let authorized responders investigate.</p>
+</details>
+
+## 3. Analyze and escalate
+
+An initial note separates **observed facts**, **hypotheses**, and **unknowns**. For example:
+
+```text
+Observed: the portal denied one request by learner-A's session for learner-B's result.
+Possible explanations: an accidental link, a mistaken session, or deliberate probing.
+Unknown: who initiated the request and whether related access occurred elsewhere.
+Action: report to the designated response contact with the event time and source.
+```
+
+The responder can examine related records under the organization's rules. They should preserve a reliable timeline of what was checked, who did it, and when. They also need to limit access to logs because account names, addresses, and activity can be private. Do not copy real logs into a classroom assignment or public issue.
+
+## 4. Contain harm without destroying context
+
+**Containment** limits ongoing harm while the team learns more. If an account appears compromised, an authorized team might revoke a session, require a credential reset, or temporarily restrict access. The choice depends on evidence and service impact. Abruptly wiping a device or deleting logs may destroy useful information. A responder should follow the plan and document the reason for each action.
+
+Containment is not the same as **eradication**. Eradication removes the cause or remaining unauthorized access after scope is understood. For example, a team may fix an overly broad authorization rule and revoke an unauthorized session. A patch that closes a software flaw can be part of eradication, but only if that flaw is actually relevant to the incident.
+
+## 5. Recover and watch
+
+**Recovery** restores normal, authorized service. The team should verify that learners can sign in and see only their own results, that the denied access remains denied, and that monitoring shows no continuing suspicious pattern. A backup may help restore lost data, but recovery also requires checking integrity and access rules. Reopening too early can repeat the harm; waiting too long can needlessly disrupt learning.
+
+```text
+Prepare → detect/analyze → contain → eradicate → recover → review
+             ↑                                           |
+             └──────── new evidence may change the plan ┘
+```
+
+The diagram is a beginner workflow, not a rigid one-way sequence. Teams may repeat analysis or containment as new evidence appears. NIST's current incident response guidance places this work within broader risk management rather than treating it as an isolated checklist.
+
+## 6. Learn and improve
+
+After the event, a **lessons-learned review** asks what happened, what worked, what failed, and which improvements have owners and due dates. The goal is better systems and practice, not blame. A useful follow-up might be a clearer reporting route, a better access-control test, a log retention change, or a rehearsed recovery step. Record remaining uncertainty; do not turn a tentative hypothesis into a fact in the final report.
+
+## Guided practice: fictional tabletop
+
+Fictional school case: the alert above is followed by a confirmed report that learner A accidentally clicked an old class link. The portal denied the cross-user read; no evidence of a successful read appears in the available logs. The team cannot yet rule out activity outside those logs.
+
+1. Write one observed fact and one remaining uncertainty.
+2. Who should receive the report, and who should decide whether to restrict the account?
+3. Name one containment action that might be considered, and one risk of doing it too quickly.
+4. What would you verify before closing the case?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>Observed: the portal denied the cross-user request. Unknown: whether related activity occurred outside the retained logs. Report through the school's designated route; an authorized response lead decides on account restrictions. Temporarily revoking a session could reduce risk but may interrupt a legitimate learner. Before closure, verify the access rule still denies cross-user reads, review available related records, and document the evidence limits.</p>
+</details>
+
+## Independent assignment
+
+Write a one-page **fictional** incident note with sections for observed facts, hypotheses, unknowns, escalation, containment options, recovery checks, and two improvements. Use invented names and timestamps. Do not investigate another person's account, wipe a device, scan a real system, or upload private logs.
+
+## Supporting and bonus reading
+
+The linked **NIST SP 800-61 Rev. 3** is the current incident response guidance. Read its overview of response in risk management; the formal document is more advanced than this lesson. The linked **CISA federal incident and vulnerability response playbooks** are optional bonus reading for a detailed organizational example. CyberPath's fictional case contains everything assessed.
+
+## Knowledge check
+
+1. Why does an alert not prove an incident or an attacker identity?
+2. What belongs in an initial note besides a guess about cause?
+3. How do containment, eradication, and recovery differ?
+4. Why should a responder avoid erasing logs or wiping a device without direction?
+5. What makes a lessons-learned review useful?

@@ -1,0 +1,106 @@
+# Virtualization basics: one computer, several environments
+
+## Introduction
+
+Later cybersecurity labs often ask you to use a virtual machine, or **VM**. Before installing any VM tool, you should understand where the VM runs, what it borrows from your computer, and what it does and does not isolate. This lesson builds that mental picture first. A diagram and paper exercise are enough; there is no required download.
+
+## Learning goals
+
+By the end, you should be able to identify a host, guest, hypervisor, and virtual disk; explain how a VM shares physical resources; compare a VM with a normal application; and plan a safe beginner lab without assuming a VM is perfectly isolated.
+
+## 1. Start with the computer you already have
+
+Your **physical computer** has a real CPU, RAM, storage, and network adapter. Its ordinary operating system is the **host operating system** in a desktop VM setup. A **hypervisor** creates and manages a virtual computer. The operating system installed in that virtual computer is the **guest**. The VM is the whole virtual environment, not merely its guest OS.
+
+```text
+Physical computer: CPU, RAM, storage, network adapter
+└── Host operating system
+    └── Hypervisor application
+        └── Virtual machine: virtual CPU, RAM, disk, network adapter
+            └── Guest operating system and its apps
+```
+
+This is a common desktop arrangement. Some server hypervisors run directly on hardware rather than as an ordinary host application. You do not need to memorize product categories yet; remember the shared physical machine underneath.
+
+**Analogy:** A host computer is a building, and each VM is a separately furnished room. Rooms can have different occupants and rules, but they still share the building's electricity and structure. The analogy helps with resource sharing; it does not promise that a room is an impenetrable security boundary.
+
+## 2. Follow a guest's request
+
+Imagine opening a file inside a Linux guest. The guest OS sees a **virtual disk** and reads from it. The hypervisor translates that work into access to a file or other storage on the host. The guest believes it has its own CPU and memory, but those resources come from the same physical computer. If the host has too little free RAM or disk space, the guest may become slow or fail to start. Allocating more to the guest leaves less for the host while the VM runs.
+
+**Worked memory example:** A fictional laptop has 8 GB of physical RAM. One running guest is configured to use 4 GB. That leaves at most about 4 GB for the host operating system, the hypervisor, and every other host app. If a second 4 GB guest starts, the simple total is already 8 GB before the host has any room. This is a warning sign, not a recommended VM setting: actual requirements and memory behavior depend on the host, guest, and hypervisor. Look up the guest's requirements and available host memory before choosing values.
+
+The guest OS is a real operating system running in a virtual environment. It still needs updates, accounts, permissions, and careful use. A VM is more than an application window because it has its own operating system and virtual hardware. A browser tab or document does not become a VM simply because it appears inside a separate window.
+
+## 3. Why learners use VMs
+
+- **Practice another operating system:** A Windows host can run a supported Linux guest without replacing Windows.
+- **Repeat a lab:** A VM configuration can be recreated or reset more easily than a whole physical computer.
+- **Separate study environments:** Different guests can hold different tools and files.
+
+These benefits have costs. VMs consume host RAM, CPU time, and disk space. They can also have network access, shared folders, clipboard sharing, or passed-through devices depending on configuration. Those connections can move data between the guest, host, and other systems. Do not describe a VM as automatically “safe for anything.” Only use software and targets you are authorized to test, even inside a VM.
+
+## 4. Virtual disk, installation image, and snapshot
+
+An **installation image**, often an ISO file, contains files used to install an operating system. A **virtual disk** is storage that the guest OS uses after or during installation. The virtual disk is usually represented by one or more files on the host. An ISO is not a running VM, and a virtual disk is not the same thing as the host's physical drive.
+
+Imagine preparing a new Linux guest: the ISO is like the installation media you start from; the virtual disk is where the installed guest system and later practice files live. The hypervisor connects both to the virtual computer. After installation, the guest normally starts from its virtual disk, not by repeating the installer each time. Both files still consume real host storage, so free host disk space matters.
+
+A **snapshot** records a VM state so you may return to that state later, if the hypervisor supports it. The exact state captured depends on the product and whether the VM is running or shut down. Snapshots are useful for repeatable practice, but they are not a full backup strategy. A broken host drive can destroy the VM and its snapshots together. Important files need a separate backup plan stored separately from that host drive.
+
+**Predict:** If a host has 8 GB of RAM and two guests each request 4 GB, what else needs RAM? The host OS and hypervisor do. Starting both guests may leave too little memory. You should check the host's available resources and the guest OS requirements before choosing allocations.
+
+## 5. Virtual networking is a choice
+
+A VM's virtual network adapter can be configured in different ways. A common **NAT** setup lets the guest initiate connections through the host's network path. A **bridged** setup may place the guest more directly on the local network, depending on the hypervisor and network. A **host-only** or isolated setup can limit who can communicate with the guest. Exact behavior depends on the product and settings.
+
+```text
+NAT:       guest -> hypervisor/host network path -> other networks
+Bridged:   guest -> local network (more directly, if supported)
+Host-only: guest <-> host or permitted local virtual network
+```
+
+The arrows describe typical reachability, not a security guarantee. In particular, host-only does not mean “no connection to the host,” and NAT does not mean “no possible inbound path” under every configuration. Shared folders, clipboard features, and extra adapters can also connect environments. This lesson asks you to **identify** a mode, not change one.
+
+For a first lab, do not change network modes by guesswork. Read the lab's setup guide and use the specified mode. Never assume that a “private” VM is unreachable from other devices or that every suspicious action stays inside it. The later Linux and security labs will show exact settings before asking you to run a guest.
+
+## 6. Plan a first VM without installing one
+
+Suppose you want to practice Linux on a laptop. Write down:
+
+1. The host OS and approximate available RAM and storage.
+2. The guest OS you want to learn and its published minimum requirements.
+3. A trusted source for the hypervisor and guest installation image.
+4. The intended network mode and whether shared folders or clipboard access are needed.
+5. How you would shut down the guest, preserve work, and back up important files.
+
+Do not invent RAM or disk settings from a tutorial written for another computer. Do not download a random prebuilt VM image. After passing the Fundamental IT Skills final, the [Linux First Steps lesson](/courses/operating-systems/lessons/linux-first-steps) links to the step-by-step VM setup and first-run check. This introductory lesson only asks you to plan; no VM installation is needed for its exam.
+
+## Guided practice: label the diagram
+
+Imagine a learner using a Windows laptop to study Linux in a VM. Label Windows, Linux, the physical laptop, and the hypervisor as **host OS**, **guest OS**, **host machine**, or **VM manager**. Then explain which system owns the real RAM.
+
+Add a second line to your diagram: the guest opens a saved note. Draw the journey from the guest's virtual disk through the hypervisor to the host's real storage. If the guest is configured with 4 GB of RAM on an 8 GB laptop, write who still needs the remaining memory. This is a paper trace, so your own computer's specifications do not matter.
+
+<details>
+  <summary>Show a sample answer</summary>
+  <p>The physical laptop is the host machine. Windows is the host OS. The hypervisor manages the VM. Linux is the guest OS. The laptop owns the real RAM; the guest receives an allocation from it while the VM runs.</p>
+</details>
+
+## Independent assignment
+
+Draw your own host-and-guest diagram for a fictional learner with a Windows or macOS laptop and a Linux guest. Add arrows for RAM, disk, and network use. Label an ISO and a virtual disk separately, and choose one network mode from section 5 with a sentence explaining its typical path. Write two benefits, two resource limits, one reason the guest should still be updated, and one reason a snapshot is not a separate backup. If you do not own a computer capable of running VMs, use the fictional case; that does not block the course.
+
+## Supporting and bonus resources
+
+The reviewed IBM explanation linked below introduces host, guest, and hypervisor with examples. Oracle's VirtualBox guide is optional further reading for learners curious about the eventual setup: it shows that a separate OS image and sufficient host resources are needed. **Do not follow installation steps yet**; the later tool setup lesson will choose a supported path for your device.
+
+## Knowledge check
+
+1. What is the difference between the host machine and guest OS?
+2. Where do a VM's CPU time and RAM ultimately come from?
+3. Why is an ISO image different from a virtual disk?
+4. Why is a snapshot not a complete backup?
+5. What could make a guest visible to other systems despite running in a VM?
+
+Answer these in your own words before taking the chapter exam. The exam uses original CyberPath questions about this lesson, not questions copied from the linked resources.

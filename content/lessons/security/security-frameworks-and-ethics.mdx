@@ -1,0 +1,93 @@
+# Security frameworks and ethics: organize work, respect boundaries
+
+## Why this matters
+
+After many lessons, you know individual security actions: inventory systems, protect accounts, review alerts, respond to incidents, and recover. An organization still needs a shared way to decide **who owns each action**, what outcome it wants, and how to see gaps. A security framework helps organize that conversation. Ethics and authorization set boundaries for how the work is done.
+
+This chapter uses a fictional school plan. It does not require running a scanner, contacting a third-party site, or collecting real student information.
+
+## Learning goals
+
+Explain what a framework does; place simple activities under the six NIST Cybersecurity Framework (CSF) 2.0 functions; distinguish an outcome from a tool; and apply authorization, scope, data minimization, and honest reporting to a learning exercise.
+
+## 1. A framework is a map for decisions
+
+A **framework** is an organized set of concepts and desired outcomes. It helps people with different jobs discuss security using common language. It does not automatically configure software or guarantee safety. A school could use a framework to ask whether it knows its assets, protects records, notices unusual activity, has an incident plan, and can restore learning services.
+
+NIST CSF 2.0 names six functions: **Govern, Identify, Protect, Detect, Respond, Recover**. They are ongoing areas of work, not six steps that happen only once in a fixed order.
+
+```text
+Govern:  Who owns risk decisions and the rules?
+Identify: What assets and risks do we have?
+Protect: Which safeguards reduce harm?
+Detect:  How do we notice possible trouble?
+Respond: What do we do when an incident is found?
+Recover: How do we restore affected operations?
+```
+
+Read the diagram as six questions a team revisits. The functions overlap in practice. For example, a tested backup supports recovery, while the decision to require and fund backups also involves governance.
+
+## 2. Walk through a fictional school
+
+The school runs a course portal with private results. First, its leaders assign a portal owner, decide how risk is reported, and approve a privacy rule (**Govern**). The owner lists the portal, database, accounts, and result data (**Identify**). The team applies account-specific access checks and MFA for administrators (**Protect**). It reviews alerts about unusual sign-ins and denied result reads (**Detect**). If an account is compromised, the response lead contains it and coordinates investigation (**Respond**). Finally, the team restores any affected service and verifies learners can use it safely (**Recover**).
+
+This example is a simplified map. It does not claim that doing one item under every function completes CSF 2.0. A real organization would choose relevant outcomes, measure gaps, assign owners, and improve over time.
+
+### Make a prediction
+
+If the school buys an alerting tool but has no one assigned to review alerts, which functions need attention?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>Detect needs a usable review process, and Govern needs clear ownership and expectations. A tool alone does not create a working security outcome.</p>
+</details>
+
+## 3. Contrast outcomes and controls
+
+An **outcome** describes what the organization wants to achieve, such as “only authorized learners can read their results.” A **control** is a particular measure, such as a server-side ownership check. A **tool** may help implement or observe a control. Start with the outcome and risk; choosing a product first can leave the real problem untouched.
+
+Other frameworks and control sets serve related purposes. For example, the CIS Critical Security Controls list gives prioritized practical safeguards. It can complement a broad outcome framework. You do not need to memorize a control catalog for this chapter. The useful habit is to ask which asset, risk, owner, and evidence of effectiveness a proposed control addresses.
+
+## 4. Establish the testing boundary
+
+Security learning can involve testing, but **public access is not permission**. Before scanning, probing, or attempting to exploit a system, establish ownership or explicit authorization, the systems and dates in scope, permitted methods, contact and reporting route, and any data-handling limits. This is often written in **rules of engagement** or a vulnerability disclosure policy.
+
+If a school gives a learner a local practice app to inspect, the learner may work within that stated scope. That permission does not extend to a real school portal, a classmate's account, or a vendor's site. If the scope is unclear, stop the active testing and ask the owner. A fictional paper exercise needs no live target at all.
+
+## 5. Protect people and report honestly
+
+**Data minimization** means collecting and sharing only what is needed. A training report can use invented account names, redacted screenshots, and a short reproduction description. Do not upload passwords, session tokens, raw workplace logs, or real learner results.
+
+Honest reporting separates observation, interpretation, and uncertainty. A scanner flag is a **possible finding** until authorized validation establishes the behavior. A denied request does not prove a breach. A certificate or framework alignment statement does not promise a system is perfectly safe. When a finding is real, explain its impact, the conditions required, a practical fix, and how to verify the fix.
+
+Ethical security work also considers service impact. A scan can consume resources; a test can alter data; a poorly handled disclosure can expose users. Stay within the agreed scope, stop when you encounter sensitive information beyond what is necessary, and use the approved reporting route.
+
+## Guided practice
+
+A fictional community school wants to reduce the risk of learners reading one another's private results. It already has sign-in but has not documented who owns the portal. It has a log of denied requests and a backup that has never been restored in a test.
+
+1. Give one relevant activity for each of the six CSF functions.
+2. State the desired access outcome and one server-side control.
+3. A learner proposes scanning the public portal. What authorization and scope information is missing?
+4. Which evidence could be used in a classroom report without exposing real learners?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>Govern: assign an owner and privacy rule. Identify: list result data and systems. Protect: enforce record ownership on the server. Detect: review denied reads. Respond: define who investigates and contains an account. Recover: test restoring a backup and access. The outcome is that learners read only their own results. A public URL alone does not authorize scanning; written scope, permitted methods, timing, and reporting are needed. Use fictional accounts and results in class.</p>
+</details>
+
+## Independent assignment
+
+Create a one-page **fictional** school security map with six rows, one per CSF function. Give each row an outcome, owner, and one piece of evidence that would show progress. Add a three-sentence rules-of-engagement note for a local practice app. Use invented names and systems. Do not scan any live target or collect real student data.
+
+## Supporting and bonus reading
+
+The linked **NIST CSF frequently asked questions** explain the six current functions and why the framework describes outcomes rather than prescribing one process. Read the “Framework Components” answer. The linked **CIS Critical Security Controls list** is optional bonus reading for a practical control set. The original school example contains everything assessed.
+
+## Knowledge check
+
+1. What does a framework organize, and what does it not guarantee?
+2. Name the six NIST CSF 2.0 functions and give one school example for each.
+3. How is an outcome different from a control or a tool?
+4. Why is a public website not automatically in scope for security testing?
+5. How should a learner report a possible finding without exposing private data or overstating certainty?

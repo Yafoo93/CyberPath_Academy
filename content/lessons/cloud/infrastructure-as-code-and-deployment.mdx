@@ -1,0 +1,89 @@
+# Infrastructure as Code and Deployment Flow
+
+## What you will learn
+
+You will explain Infrastructure as Code (IaC), read a small fictional change plan, spot a risky permission change, and describe a safe deployment sequence. This is a paper exercise. No cloud account, Terraform installation, or paid resource is needed.
+
+## 1. The problem with clicking settings by memory
+
+The fictional school needs a private storage area and a photo-preview function. One administrator sets them up by clicking through a console. Months later, another administrator cannot tell which settings were chosen or why. A second environment may be configured differently by mistake.
+
+IaC records the intended resources and settings in text files. The files can be reviewed, versioned, and used to create similar environments repeatedly. The file is a **description of desired state**; it is not proof that the real cloud environment currently matches it.
+
+```text
+Written desired state → preview changes → human review → apply → verify reality
+          ↑                                                   │
+          └──────────── record and review later changes ─────┘
+```
+
+The arrows show a workflow. The preview and review happen before a real change; verification happens afterward.
+
+## 2. What a resource description says
+
+Consider this teaching example. It is pseudocode, not deployable Terraform or a provider template:
+
+```text
+resource "school_photos" {
+  kind = "object_storage"
+  public_read = false
+  allowed_writer = "photo_app"
+}
+```
+
+The description names one storage resource, says public reading is disabled, and gives one application write access. It leaves many real decisions out: region, encryption settings, retention, cost limits, and exact identity permissions. A production plan would need those details and provider-specific syntax.
+
+**Declarative** means the file mainly says *what state should exist*. A tool works out changes needed to move reality toward that state. This differs from a list of manual clicks, though both still require careful design.
+
+## 3. Plan is a preview; apply changes reality
+
+An IaC tool can compare the configuration with the resources it knows about and produce a **plan**. A plan may show create, update, or delete actions. The team reads it before applying. **Apply** then makes changes to real resources. A plan can contain surprising changes, and applying it can affect access, availability, cost, or data.
+
+```text
+Proposed change: school_photos.public_read
+  before: false
+  after:  true
+```
+
+For school photos, public reading might be intended for selected event images, but changing the entire storage area could expose photos that were meant to stay private. The reviewer should ask who requested the change, what exact items need public access, and whether a narrower design works. Do not approve a plan merely because the tool produced it.
+
+## 4. Version control and secrets
+
+Store IaC files in version control so changes have a history and can be reviewed. A useful review asks: What resource is affected? What permissions change? Does the change create or delete data? What could it cost? How will we verify it and recover if it goes wrong?
+
+Do **not** put real passwords, API keys, private evidence, or learner records in a repository or a sample plan. Use the organization's approved secrets mechanism for credentials. A configuration file can still be sensitive if it reveals architecture or private identifiers, so share it only with the intended reviewers.
+
+## 5. Drift and verification
+
+**Drift** happens when actual cloud resources differ from the reviewed configuration, perhaps because someone changed a setting manually. A later plan may reveal the mismatch. Before accepting the proposed correction, the team should learn why the manual change happened and whether the file or real resource is the right state.
+
+After an approved apply, verify the outcome: Can the photo app upload only where intended? Is the storage area private? Does the preview function work? Are costs and logs within expectations? An “apply succeeded” message does not answer all of these questions.
+
+## Guided exercise: review a fictional plan
+
+Write a short review of the following proposed changes:
+
+```text
+1. Create photo-preview function.
+2. Give photo-preview function read access to event photos.
+3. Give photo-preview function administrator access to all school storage.
+4. Change private learner-report storage to public read.
+```
+
+For each line, mark **reasonable to investigate** or **stop and correct**. Explain which identity, action, and resource matter. Then add one verification step and one cost question.
+
+**Check your reasoning:** Lines 1 and 2 might fit the photo task if their settings are correct. Lines 3 and 4 are excessive or dangerous for that task. Verify that previews are produced while private reports remain inaccessible to the function and public. Ask what compute requests and storage will cost. Do not run this plan.
+
+## Assignment: deployment checklist
+
+For the same fictional photo-preview feature, write six numbered steps: define need, write desired state, preview, review, apply only with authorization, and verify. Add a line for how you would detect drift and a line for where credentials belong. Use invented names and no real account details.
+
+You have finished when you can explain the difference between a file, a plan, an apply, and the real result. Take the ten-question chapter exam, pass with at least 80%, and mark the lesson complete before the current Cloud Skills final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [HashiCorp: What is Infrastructure as Code with Terraform?](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code) gives a short explanation of configuration, plan, and apply. Read the explanation; the interactive terminal is optional and unnecessary for this lesson.
+- **Bonus:** [Microsoft Learn: Fundamentals of Bicep](https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/) shows another IaC approach. It is Azure-specific and longer than this chapter requires.
+
+## Knowledge check
+
+If a plan says it will make a private report area public, what should you do before apply? If apply finishes successfully, what must you still verify?

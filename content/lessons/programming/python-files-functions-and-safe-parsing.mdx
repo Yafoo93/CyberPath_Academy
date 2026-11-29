@@ -1,0 +1,128 @@
+# Python Files, Functions, and Safe Parsing
+
+## What you will learn
+
+You will read a small local text file, turn repeated work into a function, handle a missing file, and count unexpected lines without running them. This lesson builds on the previous Python chapter. Work only with the invented `sample_events.txt` file you create below.
+
+## 1. Why move from a list to a file?
+
+Last time, the program kept `ALLOW` and `DENY` labels directly in a Python list. Real programs often read text from a file. A file is useful because the data can change without rewriting the program. It also creates a boundary: the file might be missing, incorrectly encoded, or contain unexpected text. The program must handle those cases deliberately.
+
+```text
+Invented text file → read one line → clean line ending → validate label
+                                                   ↓
+                                     count DENY or invalid
+```
+
+The arrows show data flow. Reading a line is not permission to execute it. This lesson opens one fixed local filename in read-only mode; it does not contact the internet or modify the file.
+
+## 2. Create the practice file
+
+In the same practice folder as your Python script, create a plain-text file named `sample_events.txt`. Put exactly these four lines in it and save it as UTF-8 text:
+
+```text
+ALLOW
+DENY
+UNKNOWN
+DENY
+```
+
+Do not use a real system log, private student record, or credential. The exact filename matters because the script will ask for it. On Windows, check that your editor did not save it as `sample_events.txt.txt`.
+
+## 3. Open a file for reading
+
+Create a new script named `summarize_events.py` in the same folder. Start with:
+
+```python
+with open("sample_events.txt", "r", encoding="utf-8") as source:
+    for raw_line in source:
+        print(raw_line.strip())
+```
+
+`open` asks Python to open the named file. The mode `"r"` means **read**; mode `"w"` would write and could erase an existing file, so do not use it here. `encoding="utf-8"` tells Python how to interpret the text. The `with` block closes the file when the block ends, even if an error occurs while it is open. The `for` loop visits one line at a time. `strip()` removes whitespace at both ends, including the line ending, so each label prints neatly.
+
+Run `py summarize_events.py` on Windows or `python3 summarize_events.py` on Linux/macOS. You should see the four labels on separate lines. If Python says the file was not found, check the terminal's current folder and the exact filename before changing any code.
+
+## 4. Define a function
+
+A **function** groups work under a name so you can call it again. `def` defines it; the indented body runs when the function is called. A parameter is an input given to the function, and `return` sends a result back.
+
+```python
+def describe_status(status):
+    if status == "DENY":
+        return "Access was denied"
+    return "Another status"
+
+print(describe_status("DENY"))
+```
+
+This prints `Access was denied`. The second `return` is used when the first condition is false. The example is intentionally small; it does not read a file yet.
+
+## 5. Validate every line before counting
+
+Our accepted labels are exactly `ALLOW` and `DENY`. `UNKNOWN` is a third value in the sample file that the counting program should report as invalid. Do not silently treat it as an allow or deny event.
+
+Replace the script with this complete version:
+
+```python
+def count_events(path):
+    denied_count = 0
+    invalid_count = 0
+
+    with open(path, "r", encoding="utf-8") as source:
+        for raw_line in source:
+            status = raw_line.strip()
+            if status == "DENY":
+                denied_count += 1
+            elif status != "ALLOW":
+                invalid_count += 1
+
+    return denied_count, invalid_count
+
+
+try:
+    denied, invalid = count_events("sample_events.txt")
+except FileNotFoundError:
+    print("sample_events.txt was not found in this folder")
+except UnicodeDecodeError:
+    print("sample_events.txt is not valid UTF-8 text")
+else:
+    print(f"Denied: {denied}")
+    print(f"Invalid: {invalid}")
+```
+
+Read it in order. The function starts two counters at zero. It opens only the path passed to it in read mode. Each line becomes a `status` string after `strip()`. `if` counts `DENY`; `elif` counts a value that is neither `DENY` nor `ALLOW`. The function returns both counts. The caller places them in `denied` and `invalid`.
+
+The `try` block attempts the call. `except FileNotFoundError` gives a useful message if the file is missing. `except UnicodeDecodeError` explains a text-encoding problem. `else` runs only when no handled error occurred. This does not catch every possible file error; the goal is to handle two common beginner cases clearly.
+
+With the four sample lines, you should see:
+
+```text
+Denied: 2
+Invalid: 1
+```
+
+If you see different counts, compare the sample file character by character. `deny` in lowercase is deliberately invalid under this exact-label rule. Do not change the rule without deciding what alternate spellings should mean.
+
+## 6. Test one safe failure
+
+Temporarily rename your invented file to `sample_events_backup.txt`, then run the script again. It should print the missing-file message and stop without a traceback. Rename it back afterward. Do **not** rename or edit any real system log. The program does not create the missing file for you.
+
+## Guided practice
+
+Add one `ALLOW` and one `SURPRISE` line to the invented file. Predict the result before running. The answer should be `Denied: 2` and `Invalid: 2`. The new allow line changes neither count; the unfamiliar line increases the invalid count. Then remove those two lines to restore the original sample.
+
+## Assignment
+
+Create a second invented file with at least six lines using `ALLOW`, `DENY`, and one unexpected label. Change only the fixed filename in the function call, predict both counts, and run the script. Write two sentences explaining why unexpected text is counted instead of executed. Keep the file local and fictional.
+
+Take the ten-question chapter exam after you can explain the read mode, `with`, the function, the returned values, and both error messages. Pass with at least 80% and mark this lesson complete before the current Programming for Security final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Python tutorial: Reading and Writing Files](https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files) explains file modes, UTF-8, and `with`. Focus on reading; writing modes are outside this exercise.
+- **Bonus:** [Python tutorial: Errors and Exceptions](https://docs.python.org/3/tutorial/errors.html) explains `try` and `except` in more detail. Only the two errors shown above are assessed here.
+
+## Knowledge check
+
+Why does this script use `"r"` rather than `"w"`? What happens to `UNKNOWN`? Which line closes the file, and what message appears when the file does not exist?

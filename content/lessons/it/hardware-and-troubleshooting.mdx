@@ -1,0 +1,98 @@
+# Hardware and troubleshooting
+
+## Introduction
+
+Before studying networks or security tools, learn what the main parts of a computer do and how to investigate a problem without guessing. You do not need to build a computer. You need to recognize which part could explain an observation and collect evidence before changing anything.
+
+## Lesson goals
+
+By the end, you should be able to explain the roles of the CPU, RAM, storage, operating system, and network adapter; distinguish a symptom from a cause; and use a repeatable troubleshooting process.
+
+## 1. Follow one task through the computer
+
+Imagine opening a document stored on your laptop. The **storage device** keeps the document when power is off. The operating system reads it into **RAM**, which holds the data and instructions currently being used. The **CPU** executes instructions that process the document. The screen shows the result. If the document comes from a website, the **network adapter** also sends and receives data over Wi-Fi or Ethernet.
+
+```text
+Saved document on storage
+          ↓ opened by the operating system
+Working copy in RAM ←→ CPU follows the application's instructions
+          ↓
+Result appears on screen
+
+For an online document: network adapter ←→ local network ←→ service
+```
+
+The arrows show a simplified journey, not a claim that a document exists in only one place at a time. **An application** is a program you use, such as a document editor. The **operating system** coordinates its access to files, memory, and hardware. When you save your changes, the application asks the operating system to write them to persistent storage. Closing the application frees working memory; it does not erase a properly saved document. A power loss can still discard changes that were never saved.
+
+These parts work together. A slow document opening might involve a busy CPU, insufficient RAM, a slow or failing storage device, a slow network, or the application itself. The symptom alone does not identify the cause.
+
+## 2. Know what each part can and cannot do
+
+- **CPU (central processing unit):** Executes instructions. High CPU use can make the device feel slow while a demanding program runs. A faster CPU does not fix a missing network connection.
+- **RAM (random-access memory):** Fast working space for open programs and data. It is **volatile**: its contents are lost when power is removed. When too little RAM is available, the operating system may move some data to slower storage, reducing performance.
+- **Storage:** Keeps files and the operating system after shutdown. SSDs and hard drives are persistent storage. Free disk space is different from available RAM; adding storage capacity does not automatically give programs more working memory.
+- **Operating system:** Manages hardware, files, accounts, and applications. Windows, Linux, and macOS are examples. A configuration or software fault can look like a hardware fault.
+- **Network adapter:** Provides a connection to a local network. It may be wired Ethernet or wireless Wi-Fi. A visible Wi-Fi connection only proves some link to an access point; it does not prove that DNS, the gateway, or an internet service works.
+
+**Pause and predict:** If your browser is slow but a document already on your computer opens instantly, which parts would you check first? There is no single certain answer yet. The useful next step is to gather more observations.
+
+## 3. Separate observations from explanations
+
+An **observation** is something you can check: “The Wi-Fi icon shows connected,” “two websites fail,” or “another device on the same network works.” A **hypothesis** is a possible explanation: “The DNS resolver is unavailable.” A hypothesis needs evidence before you treat it as the cause.
+
+Write down the exact symptom and its scope. Does it affect one app or every app? One site or every site? One device or every device? Did it begin after an update or a cable change? Scope often narrows the problem faster than a long list of random fixes.
+
+For example, “The page did not load at 10:00, while a saved document opened normally” is an observation. “The network adapter is broken” is a hypothesis. The first statement tells us what happened; the second still needs a check. You can draw a small table with columns **What I saw**, **Possible cause**, and **Safe next check**. Keep guesses out of the first column.
+
+## 4. Use a safe troubleshooting sequence
+
+1. **Describe the problem.** Record the exact error, when it began, and what still works.
+2. **Establish the scope.** Compare another app, site, device, or network if one is available.
+3. **Check simple, low-risk causes.** Power, cable seating, Wi-Fi connection, available storage, and whether the intended service is running are examples.
+4. **Choose one hypothesis and one check.** Say what result would support or weaken that hypothesis.
+5. **Change one thing at a time**, only when you understand the likely effect. Keep a note so you can reverse it.
+6. **Confirm the result.** Repeat the original task and check for a new problem. If it still fails, revise the hypothesis.
+
+Avoid factory resets, deleting files, disabling security settings, or changing router configuration just to “see what happens.” Ask for help when the next step might remove data or affect other users.
+
+## 5. Worked example: a website will not open
+
+Suppose your laptop can open a saved document, but the browser cannot open a website. A **gateway** is the device that forwards traffic beyond your local network, often your home router. **DNS** is a name-lookup service that helps your device find a network address for a name such as `example.com`. You will learn their details in Networking Foundations; for now, know that a Wi-Fi connection does not prove either step works.
+
+1. Try another website. If only one site fails, the whole computer is unlikely to be offline.
+2. Check another device on the same Wi-Fi. If both fail, the shared network or service becomes more likely than a single laptop setting.
+3. If another device and other sites fail too, record that wider scope. If the problem is only on your laptop, check its Wi-Fi connection and whether it received a network address. The later networking course will show you how to inspect the address and gateway. A connected Wi-Fi icon does not answer those questions.
+4. If the connection appears normal but only website names fail, an authorized helper can compare a DNS lookup with another connection check. This points to what to investigate next; it does not prove the DNS service is the cause.
+
+At every step, the observation narrows the possibilities. None of these checks alone proves a particular root cause.
+
+## Guided practice
+
+Consider: “My computer feels slow when I have many browser tabs open, but it feels normal after closing them.” Write two observations and two possible hypotheses. Which built-in performance view could help you compare CPU and memory use? Windows Task Manager, macOS Activity Monitor, and Linux system monitors are examples.
+
+Try this with invented observations first. Write “ten tabs open; typing is delayed” and “two tabs open; typing feels normal” under **What I saw**. Under **Possible cause**, write “one tab uses much CPU” and “the open tabs use most available RAM.” Under **Safe next check**, write “compare CPU and memory while the delay occurs.” A high number in one view is a clue, not proof of the final cause. Do not end another user's process or change settings for this exercise.
+
+<details>
+  <summary>Show a sample reasoning path</summary>
+  <p>Observations: the slowdown appears with many tabs and improves after closing them. Possible hypotheses: RAM pressure or a tab consuming CPU. Open a performance monitor while the slowdown happens and compare memory and CPU use. The observation suggests where to look; it does not prove that buying more RAM is the right fix.</p>
+</details>
+
+## Independent assignment
+
+On your own device, find your CPU model or processor name, installed RAM amount, operating system, storage capacity, and whether your current connection is Wi-Fi, Ethernet, or disconnected. Storage **type** (SSD or hard drive) may not appear in a basic About screen; record “not shown” rather than guessing. Use one of these built-in routes—no download or administrator access is needed:
+
+1. **Windows:** Open **Settings → System → About**. Read **Processor**, **Installed RAM**, and the Windows version. Open **Settings → System → Storage** for capacity. Check the network icon or **Settings → Network & internet** for the connection type. Do not copy the device name or ID into your answer.
+2. **macOS:** Open **Apple menu → System Settings → General → About** for the chip or processor, memory, and macOS version. Open **System Settings → General → Storage** for capacity. Check **Network** for Wi-Fi or Ethernet status. If your Mac's layout differs, use Settings search for **About**, **Storage**, and **Network**.
+3. **Ubuntu desktop:** Open **Settings → System → About** for processor, memory, and Ubuntu version. Use **Settings** search for storage or disks, and the network menu for Wi-Fi or wired status. Other Linux desktops use different labels; use their built-in About and network views.
+
+Write only the non-sensitive values in a private table. Then write a six-step plan for investigating a slow connection using the sequence in section 4. For each step, say what you would observe and how it would narrow the possibilities. If you cannot use a device now, use an invented laptop with a CPU, 8 GB RAM, 256 GB storage, and Wi-Fi; the troubleshooting reasoning is the assessed part. Keep serial numbers, usernames, network addresses, and credentials private.
+
+## Knowledge check
+
+1. Why does extra disk space not necessarily solve a RAM shortage?
+2. What does a Wi-Fi connection icon tell you, and what does it leave unproven?
+3. Why should you change only one setting at a time while troubleshooting?
+4. Give one observation and one hypothesis for a browser that cannot open a page.
+
+If any answer is unclear, return to the numbered section that introduced it. Later courses will use the same evidence-first method for operating systems, networks, and security incidents.
+

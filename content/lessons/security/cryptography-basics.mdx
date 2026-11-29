@@ -1,0 +1,105 @@
+# Cryptography basics: protect, check, and identify
+
+## Why this matters
+
+A learner downloads a practice file and wants to know whether it changed. Another learner sends a private message across a network. A third signs in to a website. All three situations use cryptography, but they need different tools. Calling everything “encryption” hides important differences.
+
+This chapter explains the jobs of hashing, encryption, keys, and TLS. The practice uses a fictional file and a paper diagram; you do not need to install a tool or handle a real secret.
+
+## Learning goals
+
+Distinguish hashing from encryption; explain symmetric and public-key cryptography; describe why keys must be managed; trace how HTTPS uses TLS; and identify what cryptography does not guarantee.
+
+## 1. Begin with the security goal
+
+Recall the CIA goals. **Confidentiality** asks who can read information. **Integrity** asks whether information has changed improperly. **Authentication** asks who is communicating. **Availability** asks whether authorized people can use the service. A cryptographic tool helps with a particular goal; it is not a magic stamp that makes every goal true.
+
+Imagine a practice file named `lesson.txt`. The publisher gives you a trusted expected digest. You compute a digest of your copy and compare them. That is an integrity check. It says the two file contents match under the chosen hash function, assuming the expected digest came from a trusted source. It does not say the file is harmless or that its publisher is honest.
+
+## 2. Hashing: make a comparison fingerprint
+
+A **cryptographic hash function** takes input of almost any length and produces a fixed-length **digest**. The same input produces the same digest. A tiny change usually produces a very different digest. Good cryptographic hashes are designed to make finding an input from a chosen digest, or two distinct inputs with the same digest, computationally difficult.
+
+```text
+"hello"  → hash function → fixed-length digest A
+"Hello"  → hash function → fixed-length digest B
+```
+
+The diagram shows that even a change in letter case changes the input and normally the digest. A digest is **not** an encrypted copy of the text. There is no decryption key that turns it back into the original. Also, a digest alone does not prove who supplied the file: an attacker who can replace both file and expected digest can make a false comparison look consistent.
+
+Passwords need extra care. A site should not store plain-text passwords. It should use a dedicated, deliberately costly **password hashing** scheme with suitable parameters and a unique salt, such as Argon2id or bcrypt. A fast general-purpose hash by itself makes password guessing easier if a database is stolen. You do not need to choose parameters or implement password storage in this chapter.
+
+### Predict the result
+
+If two files have the same trusted cryptographic digest, have you proved that the files are safe to run?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. A matching digest supports that the contents match the trusted reference. Both copies could contain unsafe code. A digest does not inspect behavior.</p>
+</details>
+
+## 3. Encryption: make data readable to a key holder
+
+**Encryption** transforms readable **plaintext** into **ciphertext** using an algorithm and a key. Authorized users with the suitable key can decrypt it. The key is crucial: strong encryption with an exposed key does not keep the data private, while losing the only key can make legitimate access impossible.
+
+```text
+Plaintext + key → encrypt → ciphertext
+Ciphertext + suitable key → decrypt → plaintext
+```
+
+**Symmetric encryption** uses the same secret key for encryption and decryption. It is efficient for protecting large amounts of data, but the parties need a safe way to share and store the key. A file encrypted on a laptop can help if the laptop is stolen, provided the key is protected and the device was not already unlocked.
+
+**Asymmetric cryptography** uses a linked public and private key pair. The public key can be shared; the private key must stay secret. Public-key methods can help establish a secure connection and verify identity. Different algorithms use the pair for different operations, so do not assume every private key “decrypts a message.” The essential beginner idea is that a public key does not reveal its matching private key.
+
+## 4. Bring the pieces together in HTTPS
+
+You previously learned that **HTTPS** is HTTP carried over **TLS**. When a browser connects, TLS helps the browser authenticate the site using a certificate, agree on fresh connection keys, and protect later traffic with efficient symmetric encryption and integrity checks. A certificate connects a site's name to a public key through a trust chain that the browser validates.
+
+```text
+Browser → checks site name, certificate validity, and trust chain
+Browser ↔ site → establish shared connection keys
+Browser ↔ site → protected HTTP requests and responses
+```
+
+This is a simplified flow; modern TLS key exchange is more precise than “encrypt the whole session with the site's public key.” TLS protects traffic **in transit between the endpoints**. It does not guarantee that the website tells the truth, that the server stores data safely, or that the user's device has no malware. Do not ignore a certificate warning merely because you expected a secure site.
+
+## 5. Match the tool to the task
+
+| Task | Helpful tool | Important limit |
+| --- | --- | --- |
+| Compare a downloaded file to a trusted expected value | Cryptographic hash | Expected value must itself be trusted |
+| Keep a stolen laptop's stored files unreadable | Device encryption | An unlocked session can still expose data |
+| Protect browser traffic to a website | HTTPS/TLS | Endpoint handling and website content can still be unsafe |
+| Store login verifiers | Dedicated password hashing scheme | Account recovery and MFA still need care |
+
+Do not copy secrets, private keys, password hashes, or real account data into a lab submission. Later courses will cover safe implementation and key management in more detail.
+
+## Guided practice
+
+A fictional training site publishes a file `worksheet.txt` and a digest through a trusted channel. A learner downloads the file, then signs in to submit an answer over HTTPS.
+
+1. Which step checks whether the downloaded file matches the publisher's reference?
+2. Which step protects the browser request while it travels across the network?
+3. What could still go wrong if the site itself mishandles the answer after receiving it?
+4. If a private key is copied by an unauthorized person, why does this matter?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>Compare the file's computed hash with the trusted expected digest. TLS protects the browser-to-site exchange. The site could still store or expose the answer improperly. A stolen private key may let an attacker misuse the associated identity or cryptographic operation, depending on how the key is used.</p>
+</details>
+
+## Independent assignment
+
+Draw a three-column table for a **fictional** school: asset, security goal, and cryptographic measure. Include one file-integrity case, one stored-data confidentiality case, and one in-transit case. For each, write one sentence about what the measure cannot prove or prevent. Use invented values only; no actual keys or passwords are needed.
+
+## Supporting and bonus reading
+
+The linked **Cloudflare: What is encryption?** page gives a beginner explanation of symmetric and asymmetric keys. Read its definitions and key comparison. The linked **NIST cryptographic hash function glossary** is optional formal reading. The chapter is fully explained and assessed here; the external links add another viewpoint.
+
+## Knowledge check
+
+1. What does a hash help compare, and why is it not encryption?
+2. What is the key difference between symmetric and public-key cryptography?
+3. Why must both key theft and key loss be planned for?
+4. What does a browser validate in a site's TLS certificate?
+5. What does HTTPS protect, and what risks remain at the endpoints?

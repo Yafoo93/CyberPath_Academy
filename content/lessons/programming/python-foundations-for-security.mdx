@@ -1,0 +1,118 @@
+# Python Foundations for Security
+
+## What you will learn
+
+You will run a tiny Python program, use variables and lists, make a decision with `if`, repeat work with `for`, and count invented security log events. This chapter is for someone who has never programmed. You need only a local Python 3 interpreter and a text editor; do not use real logs or private records.
+
+## 1. Why learn Python here?
+
+Security work often means examining many lines of text. A small program can repeat a simple check without making you read every line manually. Programs are not automatically correct: you must know what the input means, verify the result, and avoid exposing data. Today we count a few invented `ALLOW` and `DENY` events. Later chapters can add files, functions, and safer error handling.
+
+```text
+Invented log lines → Python loop → matching check → count → printed result
+```
+
+The arrows show data moving through a program. The program below does not open a file, contact a website, or change system settings.
+
+## 2. Set up Python locally
+
+If you already have Python 3, first check its version in a terminal:
+
+| System | Command | Expected result |
+| --- | --- | --- |
+| Windows PowerShell | `py --version` | A `Python 3...` version |
+| Linux terminal | `python3 --version` | A `Python 3...` version |
+| macOS Terminal | `python3 --version` | A `Python 3...` version |
+
+If the command is missing, download Python from [python.org/downloads](https://www.python.org/downloads/) or use your operating system's trusted package instructions. On Windows, run the official installer and enable its option to make Python available from the terminal if offered. Close and reopen the terminal, then run the version command again. On Linux, use your distribution's documented package manager; do not paste an unreviewed installer command from a random site. On macOS, use the official installer or a package manager you already trust.
+
+**Stop here if the version check fails.** Do not guess at a Python path or run the exercises with an unknown interpreter. Ask for help with your OS and the exact error shown. No cloud account or paid tool is needed.
+
+Create a folder for invented practice files, then open it in any plain-text code editor. Save a file named `count_events.py` there. Use the terminal in that folder. You can also read the examples on paper first; the exam checks concepts, not a screenshot of your computer.
+
+## 3. Print a value and store a value
+
+Put this in `count_events.py`:
+
+```python
+status = "DENY"
+print(status)
+```
+
+The name `status` is a **variable**. The `=` sign assigns the text `DENY` to it. Quotation marks tell Python this is a **string**: text, not a command. `print` displays the value. Run it with `py count_events.py` on Windows or `python3 count_events.py` on Linux/macOS. You should see one line: `DENY`.
+
+If you see a syntax error, compare the quotation marks and parentheses character by character. If you see a file-not-found error, check that your terminal is in the folder containing the file. Do not move on until the one-line output matches.
+
+## 4. Keep several values in a list
+
+Replace the file with:
+
+```python
+lines = ["ALLOW", "DENY", "DENY"]
+print(lines)
+```
+
+Square brackets create a **list**, an ordered collection of values. The commas separate its three strings. Printing the list shows all three items. These are invented log labels. The program still has not read a real log file.
+
+## 5. Repeat with a loop
+
+Now try:
+
+```python
+lines = ["ALLOW", "DENY", "DENY"]
+
+for line in lines:
+    print(line)
+```
+
+The `for` loop takes each item from `lines` in order, stores it temporarily in `line`, and runs the indented statement. You should see three lines: `ALLOW`, `DENY`, `DENY`. The four spaces before `print` matter: Python uses indentation to mark which statements belong to the loop.
+
+## 6. Decide and count
+
+Add a counter and a condition:
+
+```python
+lines = ["ALLOW", "DENY", "DENY"]
+denied_count = 0
+
+for line in lines:
+    if line == "DENY":
+        denied_count += 1
+
+print(denied_count)
+```
+
+Read it from top to bottom. `denied_count` starts at zero. The loop visits each value. `==` asks whether the current value equals `DENY`; this is a comparison, unlike assignment with `=`. If it matches, the second indentation level runs and `+= 1` increases the count by one. The final `print` is outside the loop, so it displays the total **2** once.
+
+Trace it on paper:
+
+| Current `line` | Match `DENY`? | Count afterward |
+| --- | --- | --- |
+| `ALLOW` | No | 0 |
+| `DENY` | Yes | 1 |
+| `DENY` | Yes | 2 |
+
+If you get a different result, check the indentation and that `print(denied_count)` is aligned with `for`, not nested inside it.
+
+## 7. Treat outside text as data
+
+The sample list is controlled by this lesson. Real log lines can be incomplete, unexpected, sensitive, or maliciously written. Do not treat log text as Python code or paste it into a shell command. A later chapter will show safer file reading and validation. For now, change only the invented strings in your list and predict the output before running it.
+
+## Guided practice
+
+Change the list to `["DENY", "ALLOW", "ALLOW", "DENY", "UNKNOWN"]`. Before running the script, write down the expected count. Run it and compare. The answer is **2**: `UNKNOWN` is not equal to `DENY`. Then add one more `DENY` and check that the result becomes **3**.
+
+## Assignment
+
+Create a second invented list of at least five labels using only `ALLOW`, `DENY`, and `UNKNOWN`. Predict the denied count, run the program, and write one sentence explaining how the loop and condition produce the result. Keep the file local; do not paste real logs or credentials into it.
+
+Take the ten-question chapter exam after you can explain every line of the program. Pass with at least 80% and mark the lesson complete before the current Programming for Security final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Python's official tutorial](https://docs.python.org/3/tutorial/) covers the interpreter, strings, lists, and control flow. Use its table of contents to revisit a concept after reading this lesson; it introduces more detail than this first exercise needs.
+- **Bonus:** [Automate the Boring Stuff with Python: Python Basics](https://automatetheboringstuff.com/2e/chapter1/) provides more beginner examples. The book's exercises are optional and are not copied into this course.
+
+## Knowledge check
+
+What is the difference between `=` and `==`? Why does `print(denied_count)` sit outside the loop? What should you do if the Python version command fails before running the script?

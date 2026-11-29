@@ -1,0 +1,70 @@
+# JavaScript Data and Safe Output
+
+## What you will learn
+
+You will use JavaScript to count invented security event labels, distinguish data from code, and display a result safely. This is a first step toward understanding web application security. You need only a modern browser; no account, package installation, server, or real log is required.
+
+## 1. Open a practice console
+
+Open a new blank browser tab. Open its developer tools with **F12** or the browser menu, then choose **Console**. If F12 does not work, use the menu's Developer Tools entry. Type `2 + 2` and press Enter. The result should be `4`. The console runs JavaScript on the current page, so use a blank tab for this exercise. Type only the original examples shown here. Never paste commands from strangers or a page you do not trust into a console.
+
+If developer tools are unavailable, trace every example on paper using the table below. The learning goal is to understand the data flow and predict the output.
+
+## 2. Store data, then count it
+
+JavaScript is a language used in browsers and other environments. A **string** is text, an **array** is an ordered collection, and a **variable** gives a value a name. Type this whole block into the blank tab's console:
+
+```js
+const events = ["ALLOW", "DENY", "UNKNOWN", "DENY"];
+let denied = 0;
+let invalid = 0;
+
+for (const event of events) {
+  if (event === "DENY") {
+    denied += 1;
+  } else if (event !== "ALLOW") {
+    invalid += 1;
+  }
+}
+
+console.log(`Denied: ${denied}; Invalid: ${invalid}`);
+```
+
+`const` names a value we do not reassign. `let` names counters we change. `for...of` visits each array item. `===` compares values exactly, so lowercase `deny` is different from uppercase `DENY`. `+= 1` adds one. The `else if` branch counts every label besides `ALLOW` and `DENY` as invalid. Backticks make a template string; `${denied}` and `${invalid}` insert the current numbers. The expected result is `Denied: 2; Invalid: 1`.
+
+| Line read | Denied after line | Invalid after line |
+| --- | ---: | ---: |
+| `ALLOW` | 0 | 0 |
+| `DENY` | 1 | 0 |
+| `UNKNOWN` | 1 | 1 |
+| `DENY` | 2 | 1 |
+
+## Guided practice
+
+Change only the invented array by appending `"DENY"` and `"OTHER"`. Predict `Denied: 3; Invalid: 2`, then **refresh the blank tab** before running the revised block. Refreshing clears the earlier `const` and `let` declarations from this practice page. The data is hard coded for practice; no browser storage or network request occurs.
+
+## 3. Data must remain data
+
+An event label such as `UNKNOWN` is text, not an instruction to the computer. The loop compares it; it does not execute it. `eval()` is a JavaScript function that interprets a string as code. Do not use it to process event text or other untrusted input. When a later web lesson displays a learner-controlled string on a page, it should place it into a text-only output location, such as `textContent`, so markup is shown as text rather than interpreted as HTML. On your blank tab, type `document.body.textContent = "<b>DENY</b>"`. You should see the angle brackets as text, not a bold DENY label. Refresh the tab to clear the display.
+
+```text
+invented labels -> exact comparison -> counters -> text result
+                              no eval() or HTML interpretation
+```
+
+This distinction will matter again in the dedicated Web Application Security pathway. This chapter does not ask you to test a real website.
+
+## Assignment
+
+Explain why `DENY` and `deny` produce different results. Then trace the six-item array after adding `DENY` and `OTHER`. Write the two final counters and one sentence explaining why the event values are treated as data. You may do the whole assignment on paper.
+
+Pass the ten-question chapter exam at 80% or higher and mark the lesson complete before the current Programming final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [MDN: JavaScript fundamentals](https://developer.mozilla.org/en-US/curriculum/core/javascript-fundamentals/) maps variables, arrays, loops, and conditions. Use the original CyberPath exercise for the assessed output.
+- **Bonus:** [MDN: `eval()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) explains why interpreting strings as code is risky. You do not need to run its examples.
+
+## Knowledge check
+
+What does `for...of` visit? Which branch counts `UNKNOWN`? Why should a log label never be passed to `eval()`?

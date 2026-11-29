@@ -1,0 +1,99 @@
+# Identity and access: who are you, and what may you do?
+
+## Why this matters
+
+You have already learned that zero trust evaluates a request instead of trusting a device simply because it is on an office network. To make that decision, a system needs two different answers: **who is making the request?** and **may that person do this action on this resource?** Confusing the answers can expose private results even when sign-in works perfectly.
+
+This chapter uses fictional accounts. It asks you to make access decisions on paper; you will not enter real passwords or change account settings as part of the required exercise.
+
+## Learning goals
+
+Explain authentication, authorization, and sessions; choose safer password and MFA practices; apply least privilege; and trace a request for a private record through the server's decision.
+
+## 1. Give each person an account
+
+An **identity** in an app is a record representing a person or service. A learner account might have an ID, an email address, and a role. The email is a useful label, but simply typing an email does not prove ownership. **Authentication** checks evidence that the person controls the claimed account.
+
+Think of a school receptionist checking a visitor's identity before issuing a badge. The check says *who the visitor claims to be*. The badge still does not permit entry to every room. Digital sign-in works similarly: authentication comes first, then permissions are evaluated for a requested action.
+
+## 2. Protect the sign-in step
+
+A password is something you know. A long, unique password for each account reduces the chance of guessing and limits the effect of a password leaked by another service. A password manager can generate and remember unique passwords. Never paste a real password into a lesson, screenshot, lab submission, or source repository.
+
+**Multifactor authentication (MFA)** asks for another kind of evidence in addition to the password, such as a security key or an authenticator app. A password plus a security key combines something you know with something you have. Two copies of the same password are not two factors. MFA reduces the harm of a stolen password, but a deceptive sign-in page or an approved fraudulent prompt can still cause trouble.
+
+If you receive an MFA prompt you did not initiate, deny it. Use the service's known sign-in page or support route to investigate. Do not read a code to someone who calls or messages you. Account recovery methods also need protection because they can provide another route into the account.
+
+```text
+Claim: "I am learner A"
+Password check: does A control the secret?       → authentication
+Second factor: does A control the enrolled key? → stronger authentication
+Requested record: may A read result 42?         → authorization
+```
+
+The diagram shows three separate checks. Passing the first two does not automatically pass the third.
+
+## 3. Carry identity across requests
+
+After a successful sign-in, a website usually creates a **session** so later requests can be associated with the same account. Otherwise the learner would need to sign in for every page. A session is evidence of an authenticated account, not permission to all data. A stolen session can be misused, so secure session handling, sign-out, expiry, and rechecking sensitive actions matter.
+
+Suppose learner A opens the dashboard, then asks for `/results/42`. The server first identifies A from the session. Next, it loads result 42 and checks its owner or an authorized role. If result 42 belongs to learner B and A has no permission, the server denies the read. Hiding the result link in the browser is helpful for the interface, but the server's check is the protection.
+
+## 4. Decide who may do what
+
+**Authorization** is the decision about an action on a particular resource. Ask: *Who is the requester? What is the resource? What action is requested? What rule grants or denies it?* Actions include reading, creating, changing, and deleting. An instructor may be allowed to view assigned class results while a learner may view only their own. That rule must be checked when the request reaches the server.
+
+```text
+Requester: learner A (authenticated session)
+Resource: learner B's private result
+Action: read
+Rule: learners may read only their own results
+Decision: deny
+```
+
+An account's **role** can help express permissions, but roles need careful scope. “Instructor” should not automatically mean access to every learner in every school. Sometimes ownership, assignment, or another relationship matters as much as the role.
+
+## 5. Limit and review access
+
+**Least privilege** gives an account only the access needed for its current task. A course helper who reviews one class's exercises does not need database administrator access or every learner's exam history. When the helper moves to another class or leaves, review and remove old permissions. Individual accounts also make activity easier to trace than shared accounts.
+
+An access review is not only a one-time setup task. People change jobs, devices are lost, sessions remain open, and resources gain new sensitivity. Recheck who can do what and revoke access that is no longer justified.
+
+### Predict the decision
+
+Learner A signs in with a password and MFA. They request learner B's private result. Is the sign-in enough to permit the read?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. Password and MFA establish A's identity with stronger evidence. The server must separately check whether A is allowed to read B's result; under the stated learner rule, it denies the request.</p>
+</details>
+
+## Guided practice
+
+A fictional learning club has members, mentors, and an administrator. Members may read their own progress. Mentors may read progress for members assigned to them. The administrator manages assignments but should not share an account with mentors.
+
+1. Write a rule for each role in the form “role + relationship + action + resource.”
+2. A mentor is signed in but requests an unassigned member's progress. What should the server do?
+3. The mentor leaves. What access and sessions should be reviewed?
+4. Name one benefit and one limit of adding MFA to the mentor account.
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>A member may read progress where the owner ID matches their account. A mentor may read progress where the member is assigned to them. The server denies the unassigned request despite valid sign-in. When the mentor leaves, revoke their role and active sessions. MFA helps protect against a stolen password, but it does not make an overly broad authorization rule safe.</p>
+</details>
+
+## Independent assignment
+
+Make a five-row access table for a **fictional** school with a learner, tutor, teacher, and administrator. Include requester, resource, action, rule, and allow/deny decision. Give one example where authentication succeeds but authorization fails. Use invented records only; no account setup is required.
+
+## Supporting and bonus reading
+
+Read the linked **Cloudflare: What is access control?** section comparing authentication and authorization. The linked **CISA MFA tip sheet** is optional bonus reading for steps to enable MFA on accounts you own, outside this lesson. The lesson and exam do not require changing a real account.
+
+## Knowledge check
+
+1. What does authentication establish, and what does authorization decide?
+2. Why should passwords be long and unique across services?
+3. What does MFA add, and what can it not fix?
+4. Why does a signed-in session still need a record-specific server check?
+5. What access should be removed when a helper leaves?

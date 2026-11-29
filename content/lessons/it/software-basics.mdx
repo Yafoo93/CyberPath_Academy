@@ -1,0 +1,111 @@
+# Software basics: applications, installation, and updates
+
+## Introduction
+
+Hardware can run instructions, but software tells it what to do. A beginner who can identify the operating system, an application, and a document is less likely to install the wrong thing or mistake an app problem for a broken computer. This lesson explains those roles before asking you to manage software.
+
+You will inspect settings you already have. You do not need to buy, download, install, or remove any software for this lesson.
+
+## Learning goals
+
+By the end, you should be able to explain the difference between an operating system, an application, and a document; describe a careful installation decision; identify common app permissions; and explain why updates and support status matter.
+
+## 1. Follow a document through the software layers
+
+Suppose you open a photograph. The image file is **data**, not the photo-viewing application. The **application** reads the file and displays it. The **operating system** gives the application access to the file, screen, memory, and other hardware. The hardware performs the work.
+
+```text
+Your photo (data) → photo app → operating system → CPU, memory, storage, screen
+```
+
+The arrow means “uses services from,” not that the photo itself executes instructions. If the photo app freezes but other apps work, investigate that app or file before assuming the entire computer has failed.
+
+Follow the same photo in reverse when you save an edit: the app asks the operating system to write the changed data to storage. The app is the tool; the photo file is the work; the operating system coordinates access to the computer. Installing a second photo app does not turn the photo file into an app.
+
+An **application** is a program designed for a user task, such as browsing, writing, drawing, or messaging. A **suite** is a group of related applications, such as a word processor, spreadsheet, and presentation editor. A web app runs partly in your browser and partly on another computer; it may not require a traditional local installation. None of these names alone tells you whether software is safe or suitable.
+
+## 2. Understand what an installation changes
+
+Installing an app usually copies program files to the device and may create shortcuts, store settings, register file types, or add services. **Registering a file type** can make an app the default choice when you open a `.pdf` or `.jpg` file. A **background service** is a part that may keep running when the main app window is closed. The exact changes depend on the product and operating system. Downloading an installer is only obtaining a file; it is not the same as reviewing or running it.
+
+Before installing anything, answer four questions:
+
+1. **Do I need this app?** Check whether a built-in tool already does the task.
+2. **Where did it come from?** Prefer the operating system's official store or the publisher's genuine site. A sponsored search result or forwarded link can point elsewhere.
+3. **What will it request?** Read prompts for account access, administrator approval, camera, microphone, files, location, or background activity. Some requests are needed for a feature; others may be unnecessary.
+4. **How will it be maintained?** Look for updates, a supported operating system, and a way to remove it if no longer needed.
+
+An official store offers review and update mechanisms, but it does not make every app suitable for every learner. Confirm the app name and publisher even there. If a security warning appears, pause and investigate; do not disable a protection just to make the prompt disappear.
+
+## 3. A safe installation walkthrough, without installing
+
+Imagine a fictional student receives a PDF study handout. **PDF** is a document file format, not the name of one particular app. Work through these decisions in order:
+
+1. **Define the task:** The student only needs to read the handout. Their existing browser or built-in viewer may already open it. If it does, stop: no new app is needed.
+2. **Identify a gap:** Suppose the student must also fill and save a form, and the built-in viewer cannot do that. Now another app might be justified. Write down the missing feature before choosing one.
+3. **Check the source:** Find the official store listing or the publisher's genuine website. A **publisher** is the organization that makes and maintains the app. Compare the product name and publisher; do not treat a search advertisement or forwarded download link as proof of origin.
+4. **Check fit and cost:** Confirm support for the student's operating system, the feature they need, any account requirement, and any price or trial limit. Stop if these facts are unclear.
+5. **Review prompts:** Before approving installation, read requested permissions, administrator prompts, default-app changes, and optional extras. A PDF reader might reasonably need access to a file the student opens; a request to record through the microphone needs an explanation.
+6. **Verify after installing:** On a device where installation is authorized, open a harmless sample PDF, confirm the needed feature works, and find the official update and removal routes. If it fails, record the exact error before changing more settings.
+
+```text
+Need -> built-in option works? -> yes: use it
+                         |
+                         no
+                         v
+            verify publisher, fit, cost, and permissions
+                         |
+                         v
+            only then install, test, and maintain
+```
+
+For this lesson, **do this as a paper walkthrough**. Write the decisions you would make, but stop before any download. Later tool setup guides will give exact steps for tools that are actually required in a lab. The diagram is a text summary of the six decisions above.
+
+On Windows, Microsoft documents the Store and direct download paths. On macOS, Apple describes the App Store and the developer's website. Linux distributions commonly provide managed software repositories; the dedicated Linux sequence will teach the commands and checks before you use them.
+
+## 4. Permissions are specific requests
+
+An app may ask to use your microphone, camera, location, notifications, or files. Ask whether the requested access is needed for the task. A video meeting app may need the microphone during a call; a basic calculator ordinarily does not. Some apps ask for administrator privileges to install or change system-wide settings. That is a larger level of access, so check the source and reason carefully.
+
+Permission settings differ among operating systems and versions. Inspecting them is safe; changing them can affect how an app works. In the exercise below, only observe and record. Do not grant access or turn off a security feature to complete the course.
+
+## 5. Updates and support
+
+An **update** is a newer release. It can fix a defect, improve a feature, or repair a security weakness. Automatic updates can reduce the chance that you forget, although some updates require a restart or manual approval. The app, operating system, and browser may have different update paths.
+
+**Supported** software still receives maintenance from its publisher. **End-of-support** software may continue to open, but it can stop receiving fixes. When a tool is no longer supported, plan a supported replacement rather than treating “it still runs” as proof that it is safe. This is why a cybersecurity learner should notice versions and update status, even before learning vulnerability details.
+
+An update is not a backup. Keep important work backed up separately. If an update causes trouble, record the app name, version, exact symptom, and when it started before changing more settings.
+
+## 6. Removing an app and troubleshooting a failure
+
+Use the operating system's normal uninstall method, not random deletion of program folders. Removing an app may leave your own documents intact, or it may remove app-specific data. Read the removal prompt and make sure important work is saved first.
+
+If an app fails to launch, check whether the whole device works, whether only one file causes the issue, whether the app and OS are supported, and whether an update is pending. Restarting the app or device may be reasonable after saving work. Reinstalling is a later step, after you know where the trusted installer comes from and what data might be lost.
+
+## Guided practice
+
+Choose one application already on your device. Without changing settings, write down its name, publisher if shown, what task it performs, whether it is a local app or web app, and where you would look for updates. Use the app's **About**, **Help**, or store listing if available; if a detail is not shown, write “not shown” rather than guessing. Then identify one permission it uses or might request and explain why it might need it. Do not open an installer or change a permission for this exercise.
+
+<details>
+  <summary>Show a sample answer</summary>
+  <p>A video-call app helps me join meetings. It is a local app if installed on my computer, though it also communicates with an online service. It may request microphone access so others can hear me. I would inspect its About or update settings and check the publisher's official guidance before installing a newer version.</p>
+</details>
+
+## Independent assignment
+
+Write a short decision note for a fictional student who needs to read a PDF. Use the six decisions in section 3 in order. Include the built-in option, the specific missing feature that would justify another app, how to verify a publisher, two permissions to question, and how to find updates. Finish with one sentence explaining why installing an app is different from backing up the PDF. Do not install an app for this assignment. Do not submit screenshots containing account names, license keys, or private files.
+
+## Supporting and bonus resources
+
+The links below the lesson lead to the exact pages reviewed for this topic. Microsoft's installation page and Apple's app guide show platform-specific paths. The Australian Cyber Security Centre's update guide explains why supported, current software matters. Read the relevant platform guide; the original explanation above is sufficient if you use another operating system.
+
+## Knowledge check
+
+1. In the photo example, what are the file, the application, and the operating system each doing?
+2. Why is a downloaded installer not automatically a good app to run?
+3. What should you check when an app asks for microphone or administrator access?
+4. How is an update different from a backup?
+5. Why can end-of-support software be a problem even when it still opens?
+
+The chapter exam checks these ideas. Revisit the numbered sections before you take it if any answer is uncertain.

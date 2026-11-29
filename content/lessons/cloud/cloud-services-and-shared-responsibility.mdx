@@ -1,0 +1,94 @@
+# Cloud Services and Shared Responsibility
+
+## What you will learn
+
+By the end, you can explain why an organization might use cloud services, distinguish IaaS, PaaS, and SaaS, recognize public, private, and hybrid deployment, and name what the customer still must protect. You do not need a cloud account for this chapter.
+
+## 1. Begin with a familiar problem
+
+Imagine a school running its own website on a computer in a locked room. Someone must buy the computer, provide electricity and internet, replace broken parts, install updates, and plan for busier days. This is **on-premises** computing: the school operates the equipment itself.
+
+Now imagine renting computing or software from a cloud provider. The provider operates equipment in its data centers. The school reaches a service through a network and uses what it needs. This is **cloud computing**. Renting does not remove the school's duty to protect student data or choose who can access it.
+
+**Picture the journey:**
+
+```text
+School staff → network → cloud service → provider's data center
+     │                       │                    │
+     └─ choose safe access   └─ configure use    └─ physical equipment
+        and handle data         of the service        and facilities
+```
+
+The arrows show where a request travels. They do not mean that every cloud service is exposed to the whole internet: access can be restricted. An outage or lost connection can still interrupt use, so availability and backup planning matter.
+
+## 2. Why use it, and what changes?
+
+A provider can supply resources on demand. A team may start small, increase capacity when more people arrive, and reduce it later. This can avoid buying hardware in advance. However, usage-based pricing can keep generating charges while resources run. The team should understand the price, region, data handling, and how to stop unused resources before creating them.
+
+**Example:** A school has a short registration rush. Renting additional capacity for that period may be easier than buying servers used only once a year. The school still needs a plan for a service outage and for its learner records.
+
+## 3. Three service models: who manages which layer?
+
+Think of a computer system as layers: physical building and hardware, networking and virtualization, operating system, application, and data. The service model describes how much of this the provider operates. Specific contracts vary, so always check a provider's documentation.
+
+| Model | What the customer receives | Customer usually manages | Example |
+| --- | --- | --- | --- |
+| **IaaS**: Infrastructure as a Service | Virtual machines, storage, and networking | Guest operating system, installed software, access, and data | Rent a virtual server and install your own web app |
+| **PaaS**: Platform as a Service | A managed platform to run an application | Application code, settings, access, and data | Deploy your web app without maintaining its underlying OS |
+| **SaaS**: Software as a Service | A ready-made application | User access, data entered, and customer settings | Use hosted webmail |
+
+**Memory aid:** IaaS gives you building blocks; PaaS gives developers a running platform; SaaS gives users a finished application. These are useful teaching categories, not a guarantee that every product fits neatly into one box.
+
+### Walk through one task three ways
+
+Suppose a school needs a web form for club registration.
+
+1. With **IaaS**, it rents a VM, installs and patches the guest OS, installs a web server, deploys its form, and controls access to the records.
+2. With **PaaS**, it writes and deploys the form while the provider operates the underlying platform. It still fixes its code and controls access to the records.
+3. With **SaaS**, it configures an existing hosted form app. It still chooses who can view responses, what data to collect, and when to delete it.
+
+The provider's share generally increases from IaaS to SaaS. The customer's responsibility for its own data and access decisions remains.
+
+## 4. Deployment models describe *where and for whom*
+
+**Public cloud** means a provider offers infrastructure to multiple customers. Customers are logically separated; public does not mean your private files are automatically public.
+
+**Private cloud** means cloud-style resources are dedicated to one organization. It may run in its own data center or be hosted for it. Private does not automatically mean secure: access and updates still matter.
+
+**Hybrid cloud** connects private or on-premises resources with public cloud resources. For example, a school might keep one database in its own data center while a public cloud service runs its website. The connection and data flow need careful design.
+
+Service model and deployment model answer different questions. A hosted application can be SaaS in a public cloud; a VM can be IaaS in a private environment.
+
+## 5. Shared responsibility is the security boundary
+
+The provider protects the parts it operates, such as physical facilities and underlying hardware. The customer protects the parts it controls, such as its data, account permissions, application code, or guest operating system depending on the service. The exact boundary changes by product and contract.
+
+Consider a rented IaaS VM: if the provider secures the building but the customer leaves a weak administrator password or skips guest OS updates, the VM can still be exposed. Consider SaaS: the provider runs the app, but the school can still give the wrong person access to a learner record. Neither example means a breach has happened; it identifies a decision the customer must manage.
+
+**Before using any cloud service, ask:** What data will go there? Who gets access? Who patches each layer? Where is the data stored? What will it cost? How will we recover or leave the service?
+
+## Guided practice: choose a model
+
+Use paper or a local text file. Do not create a paid cloud resource.
+
+1. A teacher wants ready-made webmail. Write the service model and one customer responsibility.
+2. A developer wants to deploy original code without administering a guest OS. Write the model and one customer responsibility.
+3. An administrator wants full control of a rented VM's guest OS. Write the model and who applies guest OS updates.
+4. The school keeps a local database but hosts a website in a public cloud. Name the deployment model and one connection or data-flow question to investigate.
+
+**Check your reasoning:** The answers are SaaS and account/data access; PaaS and code/access/data; IaaS and customer-managed guest updates; hybrid and, for example, how the website authenticates to the local database. Other specific, well-reasoned customer responsibilities are acceptable.
+
+## Assignment: a one-page responsibility map
+
+For the fictional school, choose **one** of the three service models for a club registration form. Draw a two-column table headed “Provider” and “School.” Put at least three concrete responsibilities in the correct columns. Explain your choice in two sentences, then name one cost check and one data-protection check. Use invented names and data only.
+
+You have finished when you can explain every row without the model names as hints. Then take the ten-question chapter exam. The course final opens after the chapter exam is passed and the lesson is marked complete.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Microsoft Learn: Describe cloud computing](https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/) gives short beginner units on shared responsibility, deployment models, and consumption. The lesson above contains everything needed for the exam.
+- **Bonus:** [AWS: Types of cloud computing](https://aws.amazon.com/types-of-cloud-computing/) compares IaaS, PaaS, and SaaS in more detail. Product names are examples; focus on who operates each layer.
+
+## Knowledge check
+
+Without looking back, explain why “the provider secures its data center” does not mean “the customer's records are safe.” Then identify the service model in which the customer usually patches the guest operating system.

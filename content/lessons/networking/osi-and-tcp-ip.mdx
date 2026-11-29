@@ -1,0 +1,95 @@
+# OSI and TCP/IP models
+
+## Introduction
+
+When a website fails, “the internet is broken” is too broad to help. Did the laptop connect to Wi-Fi? Does it have a usable IP address? Did a connection reach the web server? Did the application return an error? **Layer models** give us a way to ask these questions in order. They are maps for learning and troubleshooting, not physical boxes inside a packet.
+
+## Lesson goals
+
+You should be able to name the four practical TCP/IP layers, recognize the seven OSI teaching layers, place familiar protocols near the job they perform, and use a layer-by-layer investigation without claiming that one successful check proves the whole system works.
+
+## 1. Follow a web request
+
+Imagine typing a website address. The browser creates an HTTP request. A transport protocol such as TCP organizes a conversation with the destination service. IP addressing helps move packets across networks. Ethernet or Wi-Fi carries data over the next local link. The receiving computer reverses the process to deliver data to its application.
+
+Each stage depends on lower stages, but a lower stage working does not guarantee the higher one works. A laptop can be connected to Wi-Fi while DNS fails. It can reach a server's IP address while the web server returns an error.
+
+## 2. The practical TCP/IP model
+
+The TCP/IP model is commonly taught in four layers, from the application down:
+
+1. **Application:** Services and protocols that applications use, including HTTP for web requests and DNS for name lookups. DNS has its own details; the model gives it a useful troubleshooting home.
+2. **Transport:** End-to-end communication between services. TCP provides a connection-oriented byte stream; UDP sends datagrams without a TCP connection. **Ports** identify services, such as TCP port 443 for HTTPS.
+3. **Internet:** IP addresses and routing between networks. Routers use destination IP addresses to decide where packets go next.
+4. **Link (network access):** Delivery across the current local connection, such as Ethernet or Wi-Fi. It uses local framing and hardware/link addresses. The electrical, radio, or optical signal is part of the real link, too.
+
+Read the list from top to bottom when imagining data leaving a device. For received data, think from link back up to application. A packet can cross many different local links while retaining an IP destination across the route.
+
+## 3. The OSI model as a more detailed map
+
+The OSI model has seven named layers. From lowest to highest they are **Physical (1), Data Link (2), Network (3), Transport (4), Session (5), Presentation (6), and Application (7)**. Their jobs are:
+
+- **Physical:** Signals, cables, connectors, and radio transmission.
+- **Data Link:** Local frames and delivery on one link, including Ethernet MAC addressing.
+- **Network:** Logical addressing and routing, such as IP.
+- **Transport:** Communication between services, such as TCP and UDP.
+- **Session:** Managing the flow of a conversation in the teaching model.
+- **Presentation:** Representing, encoding, or transforming data in the teaching model.
+- **Application:** Services visible to application software, such as HTTP.
+
+The OSI model is useful vocabulary, but modern protocols do not always fit neatly into a single box. In practical TCP/IP teaching, the OSI physical and data-link jobs are grouped into the link layer, and the top three OSI layers are commonly grouped into the application layer. The internet and transport layers line up more directly with OSI network and transport.
+
+```text
+OSI 7 Application   ┐
+OSI 6 Presentation  ├─ TCP/IP Application
+OSI 5 Session       ┘
+OSI 4 Transport     ── TCP/IP Transport
+OSI 3 Network       ── TCP/IP Internet
+OSI 2 Data Link     ┐
+OSI 1 Physical      ┴─ TCP/IP Link
+```
+
+This mapping is a learning aid, not a law that forces every real protocol into exactly one layer.
+
+## 4. Encapsulation without mystery
+
+As data moves downward, each layer adds information needed for its job. This is **encapsulation**. A simple web example is: HTTP message → TCP segment → IP packet → Ethernet frame. At the receiver, each layer reads its relevant information and passes the remainder upward. Wi-Fi has different local framing from Ethernet, but the IP packet can still travel across both types of link.
+
+Do not worry yet about every header field. Remember the purpose: each layer contributes information for delivery or interpretation at its scope.
+
+## 5. Work a failure from the bottom up
+
+Suppose a browser says a website cannot be reached. Check observations in this order:
+
+1. **Link:** Is the network adapter connected to a usable local network? A Wi-Fi icon is a clue, not proof of full connectivity.
+2. **Internet:** Does the device have the expected IP address and default gateway? Can it reach the gateway?
+3. **Transport:** Can it connect to the intended service port? A host might answer one protocol but refuse another.
+4. **Application:** Does the name resolve? Does the server return the expected HTTP response? Is the browser showing an application-level error?
+
+The order may change based on a strong symptom. If an error clearly says the name cannot be resolved, inspect DNS early. If the cable is visibly unplugged, start with the link. The model guides your questions; evidence decides the next check.
+
+**Important limitation:** A successful `ping` can show some IP-level reachability if ICMP is allowed. It does not prove TCP port 443 is open, TLS succeeds, or the website works. A failed ping also does not always prove the host is down; ICMP may be filtered.
+
+## Guided practice
+
+Place each item at the most useful starting layer for troubleshooting: Wi-Fi signal, IPv4 route, TCP port, HTTP response, DNS name lookup. Then explain why “DNS name lookup” may depend on lower layers even though it is an application service.
+
+<details>
+  <summary>Show a sample mapping</summary>
+  <p>Wi-Fi: link. IPv4 route: internet. TCP port: transport. HTTP response and DNS lookup: application. A DNS request still needs transport, IP, and a local link to reach a resolver, so a lower-layer failure can make DNS appear broken.</p>
+</details>
+
+## Independent assignment
+
+Draw the four TCP/IP layers on paper. Place Wi-Fi, IP, TCP, DNS, and HTTP on the drawing. Trace a browser request downward and its response upward. Then write one observation that would help you investigate a failure at each layer. You do not need packet-capture software for this assignment.
+
+## Knowledge check
+
+1. Why can a device show “connected to Wi-Fi” while a website still fails?
+2. Which TCP/IP layer primarily handles routing between networks?
+3. What is encapsulation in the web-request example?
+4. Why does a successful ping not prove that HTTPS works?
+5. Why should you avoid treating the OSI model as an exact description of every modern protocol?
+
+In the next lesson, we will look at two devices that perform different jobs in these layers: switches and routers.
+

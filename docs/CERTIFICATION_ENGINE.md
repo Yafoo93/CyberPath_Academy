@@ -1,5 +1,7 @@
 # Certification readiness and preparation
 
+The first implemented slice is an [internal networking preparation preview](NETWORK_PREPARATION_PREVIEW.md). Its five skill categories are not official CompTIA objectives; no current Network+ exam version or booking guidance is claimed. The dashboard keeps ready-to-prepare separate from ready-to-book and lets learners accept, snooze, or decline without blocking the curriculum.
+
 ## Two distinct gates
 - **Ready to prepare:** sufficient prior learning evidence to benefit from certification-specific study. Invitation is optional, can be postponed, never blocks main path.
 - **Ready to book:** strong, consistent practice-exam performance plus required objective coverage and practical performance. Advisory only, not an exam-pass guarantee.

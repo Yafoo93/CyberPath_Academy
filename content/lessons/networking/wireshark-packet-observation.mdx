@@ -1,0 +1,103 @@
+# Observe packets with Wireshark
+
+## Introduction
+
+You have followed packets in diagrams: a client sends a request, a server responds, and protocols at different layers have different jobs. **Wireshark** lets you inspect a saved packet capture and compare that model with recorded traffic. This chapter uses the official Wireshark sample `http.cap`, described by its maintainers as a simple HTTP request and response. You will open a file, select packets, use a display filter, and say what the evidence does and does not show.
+
+Use the [Wireshark setup guide](/tool-setup#wireshark) before the hands-on route. It links to the official installer and sample capture. Opening a saved file does **not** require you to start a live capture. If installation or download is unavailable, the complete paper capture below covers the same learning goals and the chapter exam.
+
+## Learning goals
+
+Identify the packet list, packet details, and packet bytes views; open a saved capture without recording live traffic; distinguish a display filter from a capture filter; find the client request and server response; read source and destination addresses and ports; and state the limits of what one capture proves.
+
+## 1. Know what the file represents
+
+A packet capture is a record of traffic observed at a particular place and time. It can contain addresses, names, application data, and sometimes credentials, so treat captures as potentially sensitive. Our optional file comes from Wireshark's public sample page. Do not upload your own or another person's raw capture to CyberPath.
+
+The `http.cap` sample contains an **HTTP** exchange, which is useful because its request and response can be inspected directly. It is not a demonstration that HTTPS traffic is readable: HTTPS protects HTTP content with TLS. A capture from a different network point or with an active filter could show a different subset of the conversation.
+
+## 2. Meet the three views
+
+After opening a capture, Wireshark commonly shows three panes:
+
+| View | Question it helps answer |
+| --- | --- |
+| Packet list | Which recorded packet should I inspect, and when was it seen? |
+| Packet details | What protocol fields did Wireshark decode for that packet? |
+| Packet bytes | What recorded bytes underlie the selected packet? |
+
+Selecting a row in the packet list changes the details and bytes views. A row's **Protocol** column is Wireshark's interpretation, not an independent guarantee that the traffic is benign or that every layer was decoded correctly. The **Info** column summarizes, but expand a protocol in Packet Details to check the fields behind the summary.
+
+## 3. Open a saved sample, then filter what you see
+
+Follow these steps if you have Wireshark installed:
+
+1. From the [official Wireshark SampleCaptures page](https://wiki.wireshark.org/SampleCaptures), find the **HyperText Transport Protocol (HTTP)** section and download `http.cap` to a practice folder. The setup guide also links directly to that file. Do not open unrelated captures from the large sample list.
+2. Open Wireshark. Choose **File → Open**, select `http.cap`, and confirm that packet rows appear. **Do not click Start Capture** for this lesson.
+3. Look at the packet list's source, destination, protocol, and Info columns. Select a row marked HTTP. In Packet Details, expand Internet Protocol and Transmission Control Protocol to find addresses and ports, then expand Hypertext Transfer Protocol to inspect the request or response fields present.
+4. In the **display filter** bar, type `http` and apply it. The visible list narrows to packets Wireshark decodes as HTTP. Clear the filter and confirm the earlier rows appear again.
+5. Find an HTTP request, then a response. Read the request method and target if shown; read the response status if shown. Record what you can actually see, not a packet number copied from someone else's screen.
+
+A **display filter** changes the rows shown from an existing file; it does not delete packets. A **capture filter** decides which packets are recorded during live capture. We use only a display filter here. The official user guide explains the filter bar and how to clear it.
+
+## 4. Trace the direction of one conversation
+
+In a typical client request, the source is the client and the destination is the server. A temporary client source port points toward a server destination port. In the response, source and destination reverse. Check what the sample actually displays before filling your table:
+
+| Observation | Request | Response |
+| --- | --- | --- |
+| Source IP and port | Client → server | Server → client |
+| Destination IP and port | Server endpoint | Client endpoint |
+| HTTP meaning | Asks for a resource | Returns a status and possibly content |
+
+The arrows are the **pattern to test**, not a claim about the sample's exact addresses. If a field is absent or undecoded, record “not visible here.” NAT could make the addresses differ depending on where a capture was taken. A packet list alone does not tell you who owns the devices or whether the whole transaction succeeded at the application level.
+
+## 5. Interpret evidence without overclaiming
+
+Seeing an HTTP response status shows what that server sent in the captured response. It does not prove the page was displayed successfully to a human. Seeing no DNS packet in a filtered view does not prove DNS was never used: the answer may have been cached, captured elsewhere, or hidden by a filter. A saved capture is a snapshot, not a complete history of the network.
+
+**Plain HTTP content is visible** to anyone with authorized access to that capture. This is why the earlier TLS chapter matters. Do not use real passwords or private student data in a practice exchange, and do not share a raw workplace or home capture as course evidence.
+
+## 6. Paper capture for every learner
+
+This fictional table is an original CyberPath example, not a claim about `http.cap`. All addresses are from private or documentation-only ranges:
+
+| No. | Source | Destination | Protocol | Info |
+| --- | --- | --- | --- | --- |
+| 1 | `192.168.10.20:51514` | `192.0.2.40:80` | TCP | SYN |
+| 2 | `192.0.2.40:80` | `192.168.10.20:51514` | TCP | SYN, ACK |
+| 3 | `192.168.10.20:51514` | `192.0.2.40:80` | TCP | ACK |
+| 4 | `192.168.10.20:51514` | `192.0.2.40:80` | HTTP | GET /lesson |
+| 5 | `192.0.2.40:80` | `192.168.10.20:51514` | HTTP | 200 OK |
+
+The first three rows illustrate a TCP opening. Row 4 asks for a resource; row 5 is a response. The request's destination port `80` is the conventional HTTP endpoint, and `51514` is the client's temporary source port. A display filter `http` would show rows 4 and 5 but leave all five rows in the saved capture. This example deliberately excludes DNS; absence from this table does not mean the client never resolved a name.
+
+## Guided practice
+
+Using either `http.cap` or the paper table, answer:
+
+1. Which direction is the request, and which direction is the response?
+2. Which port is the server service port in the paper table?
+3. What changes when you apply the display filter `http`? What stays in the file?
+4. Does a response row alone prove the browser rendered a page?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>In the paper table, the request goes from 192.168.10.20:51514 to 192.0.2.40:80; the response goes back. Port 80 is the server destination port in the request. The `http` display filter narrows visible rows to 4 and 5 but does not remove the TCP rows from the file. A response row records a response, not what a human browser displayed.</p>
+</details>
+
+## Independent assignment
+
+Complete a two-row observation table for **request** and **response** with source, destination, protocol, and one supported conclusion. Use the official sample if available; otherwise use the fictional paper capture. Add one sentence naming a fact this capture cannot prove. Do not submit a raw capture, real IP address, credential, hostname, or another person's traffic.
+
+## Supporting and bonus reading
+
+The linked **Wireshark User's Guide: Open Capture Files** and **Filtering Packets While Viewing** sections explain the two exact UI actions used here. The linked **Wireshark SampleCaptures: HTTP** page provides the optional `http.cap` practice file. The paper capture above contains everything assessed, so external viewing or installation is not a completion requirement.
+
+## Knowledge check
+
+1. What does File → Open do with a saved capture?
+2. What is the difference between a display filter and a capture filter?
+3. Where can you check the source and destination ports for a selected packet?
+4. How do request and response directions differ?
+5. What can a single saved capture not prove about the whole network or user experience?

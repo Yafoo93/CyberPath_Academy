@@ -1,0 +1,111 @@
+# TLS and HTTPS: trust the connection, understand its limits
+
+## Introduction
+
+In the previous chapter, a browser reached a web service at a destination such as TCP port 443. A port number helps locate a service, but it cannot tell the browser whether the service is the one it intended or whether someone can read the conversation. **Transport Layer Security (TLS)** adds protection to a connection. **HTTPS** is HTTP carried over TLS. This lesson follows a fictional browser visit and explains what the protection means, step by step.
+
+No certificate installation, packet capture, or live website is required. The diagrams and paper exercise contain everything assessed. We use simplified TLS 1.3 ideas rather than a transcript of every handshake message.
+
+## Learning goals
+
+Explain confidentiality, integrity, and server authentication; distinguish HTTP, HTTPS, TLS, and port 443; describe the main stages of a TLS handshake; explain why a browser checks the certificate's name and trust; and identify what HTTPS does not guarantee.
+
+## 1. Start with the problem
+
+Suppose a learner opens `https://academy.example` on a shared network. Without transport protection, someone on the path might read or alter an HTTP request or response. A browser needs three things:
+
+| Property | Plain-language question | What TLS aims to provide |
+| --- | --- | --- |
+| Confidentiality | Can a bystander read the traffic? | Encrypt data in transit. |
+| Integrity | Can a bystander secretly change it? | Detect unauthorized modification. |
+| Authentication | Am I talking to the intended server? | Validate the server's identity for the name being visited. |
+
+These properties apply to the **connection between endpoints**. They do not promise that the page's content is honest, that the server has no bugs, or that your own device is free of malware.
+
+## 2. Separate the names you already know
+
+**HTTP** defines web requests and responses. **TLS** protects a transport connection. **HTTPS** combines them. **TCP port 443** is a common destination for HTTPS, but the number itself provides no encryption. Modern HTTP/3 uses QUIC over UDP 443; the same TLS security goals still matter, but the wire sequence differs from the TCP example below. “SSL” is an older name still used informally; modern browser connections use TLS rather than the obsolete SSL protocols.
+
+```text
+Browser HTTP request
+      inside TLS protection
+      carried over a network connection
+      between browser and web endpoint
+```
+
+The browser may first use DNS to find an IP address, as you learned earlier. DNS answering the name does **not** authenticate the web endpoint by itself. The browser must check the TLS identity for the name it intends to visit.
+
+## 3. Walk through a simplified handshake
+
+Before protected HTTP data flows, the browser and server carry out a **TLS handshake**:
+
+1. **Client hello.** The browser says which TLS versions and options it supports and begins key agreement. It sends no reusable secret password in this step.
+2. **Server response.** The server chooses compatible parameters and presents evidence of its identity, normally a certificate for the requested site name.
+3. **Identity check.** The browser checks that the certificate is valid for the requested hostname, is within its validity period, and chains to a trusted certificate authority under the browser's trust rules. If that check fails, the browser should warn or stop. Do not bypass a warning merely to finish a lesson.
+4. **Shared protection.** Key agreement lets both sides derive session keys for this connection. They use efficient symmetric encryption and integrity protection for application data. The server's private key is **not sent to the browser**.
+5. **HTTP exchange.** The browser can now send an HTTP request through the protected channel; the server responds through it.
+
+```text
+Browser                        Web endpoint
+   |---- hello + key share -------->|
+   |<--- choice + certificate ------|
+   |  validate name and trust       |
+   |<-- agree on session keys ----->|
+   |<=== protected HTTP messages ===>|
+```
+
+The diagram is conceptual. Real TLS versions package messages differently. The core order is: negotiate, validate identity, establish protected traffic, then exchange application data.
+
+## 4. Understand what a certificate says
+
+A **certificate** connects a public key to a domain name and is digitally signed within a trust chain. The server keeps the matching private key. The browser checks whether the certificate covers the name in the address bar, such as `academy.example`. A certificate for `other.example` should not pass for that name. A certificate can also fail because it is expired or lacks a trusted chain.
+
+Imagine a learner mistypes a site name and lands on a different site that has a perfectly valid certificate **for the different name**. HTTPS can protect that connection while the learner is still on the wrong site. Always read the actual address. A lock icon or HTTPS label says something about the connection to that name; it is not an endorsement of the site's business practices, content, or downloads.
+
+## 5. Follow the protected journey
+
+The learner types `https://academy.example/lesson`:
+
+1. The browser obtains an address for `academy.example` if needed.
+2. It opens a connection to a web endpoint, commonly at port 443.
+3. It completes the TLS handshake and validates the endpoint for `academy.example`.
+4. It sends `GET /lesson` as protected HTTP data.
+5. The endpoint returns a protected response. If the page loads images or scripts from other origins, each connection has its own security context and must be evaluated too.
+
+The endpoint might be a reverse proxy or content delivery network rather than the site's original application server. HTTPS protects the browser-to-endpoint link. Further links inside the provider's infrastructure depend on that site's architecture and configuration. You cannot infer complete end-to-end storage or internal security from the browser's address bar.
+
+## 6. Handle warnings and mixed content
+
+If the browser shows a certificate warning, pause. It might be a wrong hostname, an expired certificate, an untrusted issuer, a clock problem, or interception. Do not assume which cause it is from the warning alone, and do not enter credentials while bypassing it. On a real system, report the exact warning through an authorized support route.
+
+An HTTPS page that asks to load a script or image over plain HTTP creates **mixed content**. Browsers may block or restrict it because that subresource is not protected in the same way. The page's main HTTPS URL does not magically secure an HTTP subresource. This is one reason web developers serve the page and its dependencies over HTTPS.
+
+## Guided practice
+
+For each statement, say **supported** or **not supported**, then explain why:
+
+1. “The browser validated a certificate for the exact hostname I typed.”
+2. “Port 443 alone proves a site is trustworthy.”
+3. “A valid HTTPS connection protects traffic in transit to the endpoint.”
+4. “The server sends its private key to the browser so both sides can encrypt.”
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>1 and 3 describe checks or protections TLS can provide when the connection succeeds under normal browser validation. 2 is unsupported because a port number says nothing about trustworthiness. 4 is false: the private key stays with the server; key agreement establishes session keys without sending it to the browser.</p>
+</details>
+
+## Independent assignment
+
+Draw the five handshake-and-page stages from section 3. Add a browser, network, and server; place a certificate at the server and a hostname check at the browser. Then write two short incident notes: one for an expired-certificate warning and one for a valid HTTPS page that asks to load an HTTP script. In each, state what you know, what remains uncertain, and the safe next action. Use fictional names only. Do not bypass a real browser warning or install a certificate for this assignment.
+
+## Supporting and bonus reading
+
+The linked **MDN Transport Layer Security** page is the supporting explanation for TLS properties, certificates, and mixed content. Read its introduction, handshake, and server-authentication sections. The linked **Cloudflare TLS handshake** article is optional bonus reading if you want a more detailed message sequence. CyberPath's explanation contains everything assessed here.
+
+## Knowledge check
+
+1. What three connection properties does TLS aim to provide?
+2. Why is port 443 not itself encryption?
+3. What does the browser check about a server certificate?
+4. Does the server send its private key during the handshake?
+5. Can a valid HTTPS connection prove that a website's content is honest?

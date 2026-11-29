@@ -1,0 +1,153 @@
+# Linux processes and services
+
+## Introduction
+
+When you open a browser, run `ls`, or start a web server, Linux has work to keep track of. A **process** is one running instance of a program. The program is the stored instructions; the process is those instructions in action, with a process ID and resources such as memory. This distinction matters in security work: before asking why a machine is slow or why a network port is open, first find out what is running.
+
+This chapter is observation practice. You will read process and service information without stopping, restarting, or installing anything. Use the Linux environment from [the setup guide](/tool-setup#linux), or follow the paper exercise below.
+
+## Learning goals
+
+You will be able to distinguish a program, process, and service; interpret PID and PPID; compare a snapshot with a live view; read a service's status where systemd is available; and explain why changing a system service needs authorization.
+
+## 1. One program can have several processes
+
+Think of a recipe and several cooks. The recipe is like a program saved on disk. Each cook carrying it out is like a separate running process. If you open two terminal windows, you may have two shell processes even though they run the same shell program. A process has a **PID** (process ID), a number the kernel uses to identify that running instance. PIDs are reused over time, so a PID alone is not a permanent identity.
+
+A process may create another process. The creator is its **parent**; the new process is its **child**. **PPID** is the parent process ID. For example, a shell can launch `ps`; `ps` then appears briefly as a child of that shell. If a process ends, the exact process tree can change. Do not expect your numbers to match anyone else's.
+
+```text
+shell process  PID 420
+    |
+    +-- ps process  PID 451, PPID 420
+```
+
+This drawing is an example, not output to copy. The kernel schedules many processes so they can share CPU time. A process waiting for input can remain present without constantly using the CPU.
+
+Follow one command from start to finish: you type `ps` in a shell; the shell starts a new `ps` process; the kernel gives that instance a PID; `ps` reads the current process information and prints it; then that `ps` instance exits. The saved `ps` program remains on disk. This explains why the program can exist even when no `ps` process remains in the next snapshot.
+
+## 2. Take a snapshot with `ps`
+
+`ps` reports processes at one moment. In your Linux terminal, run:
+
+```bash
+ps -e -o pid,ppid,comm
+```
+
+`-e` selects all processes visible to this command. `-o` chooses three columns: PID, PPID, and the command name (`comm`). This command only reads information. The list may be long; you can scroll through it. Try `ps -o pid,ppid,comm` without `-e` to see a smaller selection associated with your current terminal. Different systems and terminals can choose a different default selection.
+
+Read the first line as column labels. Find the row whose COMMAND is `ps`, read its PPID, and look for a row with that number in the PID column. That is how to connect the short-lived command to its parent. If the matching parent is outside the smaller selection, use the `-e` view. The command name is a useful label, but it is not the full path or proof of what the program does.
+
+Imagine these lines:
+
+```text
+  PID  PPID COMMAND
+  420   100 bash
+  451   420 ps
+```
+
+They say `ps` has PID 451 and its parent is PID 420, the shell. They do **not** say that PID 451 is malicious or that `bash` owns every process on the computer. By the time you run `ps` again, that short-lived `ps` process may already be gone.
+
+**Pause and predict:** Why does a process appear in one snapshot but not the next? It may have finished between the two snapshots. Investigate before assuming a security event.
+
+## 3. Watch a changing view with `top`
+
+`top` refreshes a summary and a list of processes while it runs:
+
+```bash
+top
+```
+
+Look for **PID**, **USER**, **%CPU**, **%MEM**, and **COMMAND**. `%CPU` estimates CPU use over an interval; `%MEM` relates to memory use. Their values change as work changes. A high number in one refresh is a clue to inspect, not proof of an attack. Press `q` to leave `top`. You are quitting the viewer, not stopping the processes it displayed.
+
+Try watching two refreshes before pressing `q`. A row can move because its CPU use changes or because `top` sorts by a resource column; it does not necessarily mean the process stopped. A process can also finish between refreshes. If the display is unfamiliar, focus on the header labels and one row instead of trying to interpret every number at once.
+
+`ps` answers “what did I see at this instant?” `top` helps answer “how is the picture changing?” Neither tool explains a process's trustworthiness on its own. A legitimate update or backup can use substantial resources.
+
+## 4. Foreground work and background services
+
+When you run `top`, it occupies your terminal's **foreground** until you press `q`. A background process can keep working while the shell accepts more commands. A **service** is a background function intended to provide ongoing work, such as logging or a web server. Linux distributions commonly use **systemd** to manage services. A service definition (often a `.service` unit) describes how systemd should run and monitor it. A service may have one or more processes; a process is not automatically a service.
+
+`systemctl status` asks systemd about a unit. Its **active** field describes the service's current state; **enabled** describes whether it is configured to start automatically during a suitable boot. These are different: a service can be active now but disabled for future boots. `systemctl start`, `stop`, `restart`, `enable`, and `disable` change state or configuration. Learn what they mean, but do **not** run them for this chapter.
+
+Some Linux environments, containers, and WSL installations do not run systemd as their service manager. If the next command reports that systemd is not the init system, that is an environment difference, not a failed lesson. Continue with the example output.
+
+## 5. Inspect service status only if systemd is available
+
+First check what process 1 is called:
+
+```bash
+ps -p 1 -o comm=
+```
+
+If it says `systemd`, list running service units without changing them:
+
+```bash
+systemctl list-units --type=service --state=running --no-pager
+```
+
+The table usually has a **UNIT** name and state columns. `running` here filters for units with that state; it does not list every installed service. If the list is empty or `systemctl` is unavailable, use the fictional example below. There is nothing to fix for this exercise.
+
+Pick a service name from **your own output**. Its name may end in `.service`. Then inspect it, replacing `NAME.service` with that exact name:
+
+```bash
+systemctl status NAME.service --no-pager
+```
+
+Read the **Loaded**, **Active**, and **Main PID** lines if present. `Loaded` identifies the unit definition; `Active` tells you the present state; `Main PID` identifies a main process when one exists. Some status outputs include recent log lines. Do not publish them because they may contain local details. If process 1 is not `systemd`, skip both `systemctl` commands. You can still explain the example below.
+
+```text
+● example.service - Example background service
+     Loaded: loaded (...; disabled; ...)
+     Active: active (running)
+   Main PID: 321 (example)
+```
+
+Here the service is running **now**, but `disabled` means it is not configured to start automatically through that enablement setting. The PID is only an example. Do not infer that a disabled service is unsafe, or that every service must be enabled.
+
+Trace the example in order: `Loaded: loaded` says systemd found a unit definition; `Active: active (running)` reports its current state; `Main PID: 321` identifies the main process at that moment. The word `disabled` on the Loaded line describes enablement for automatic startup. A service can be started another way, so these fields answer different questions. Your own status display may omit a Main PID or show another state.
+
+## 6. Make a careful observation before acting
+
+Suppose a learner notices an unfamiliar process. First record its command name, PID, parent, and whether it persists across observations. Look up what the program is in trustworthy documentation. Ask whether the system owner authorized the investigation. A name can be misleading, and `ps` or `top` alone cannot establish that a process is malware. If it is a service, check its status and associated unit. Do not kill a process or stop a service just because its name is unfamiliar; that could disrupt the machine or erase useful evidence.
+
+Later chapters will teach logs, network connections, and troubleshooting so you can combine several kinds of evidence. For now, the skill is to **observe, describe, and ask a focused question**.
+
+## Guided practice
+
+Use this fictional snapshot:
+
+```text
+  PID  PPID COMMAND
+  100     1 bash
+  125   100 python3
+  126   100 ps
+```
+
+1. Which process is the parent of `python3`? What is its PID?
+2. Does the snapshot prove that `python3` is malicious?
+3. If `ps` disappears in the next snapshot, what ordinary explanation fits?
+4. In the fictional service status above, is the service running now? Is it configured as enabled?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p><code>bash</code> is the parent of <code>python3</code> because <code>python3</code> has PPID 100. Its PID is 125. The snapshot alone says nothing about whether it is malicious. The short-lived <code>ps</code> command probably finished. The service status says active (running) now and disabled for automatic startup through this enablement setting.</p>
+</details>
+
+## Independent assignment
+
+If you have Linux, run `ps -e -o pid,ppid,comm` and `top`, then exit `top` with `q`. Privately note one process name, its PID and PPID, and one way the views differed. If process 1 is `systemd`, inspect one running service as above and explain its Active field. Otherwise, explain the fictional service example. No screenshot or real process list needs to be submitted. The paper path is fully valid if you have no Linux environment yet.
+
+## Supporting and bonus reading
+
+The linked Ubuntu `ps` manual explains snapshot selection and output fields. Its **Description** and **Examples** sections are enough for this chapter. The Ubuntu `systemctl` manual is optional bonus reading; look at **list-units** and **status** for service states. Both manuals cover many advanced options. Do not run state-changing examples on a machine you do not administer. The chapter exam uses the concepts taught above, not obscure manual options.
+
+## Knowledge check
+
+1. How is a stored program different from a running process?
+2. What do PID and PPID represent?
+3. Why can `ps` and `top` show different information?
+4. What is the difference between active and enabled for a systemd service?
+5. What should you do before stopping an unfamiliar service?
+
+Next, we will install and update software safely, with the same habit of checking what a command will change.

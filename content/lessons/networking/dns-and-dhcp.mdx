@@ -1,0 +1,83 @@
+# DNS and DHCP
+
+## Introduction
+
+You usually type a name such as `example.com`, not a server's numeric IP address. Your device also often joins a network without you entering an address by hand. **DNS** and **DHCP** solve these two different problems. Understanding the difference helps you troubleshoot “the network is connected, but the website does not open.”
+
+## Lesson goals
+
+You should be able to describe a DHCP lease, trace a basic DHCP exchange, explain how DNS answers a name lookup, recognize A and AAAA records, and separate a name-resolution problem from an address-configuration problem.
+
+## 1. What a device needs to communicate
+
+On a typical network, a device needs an IP address, subnet mask or prefix, and often a default gateway. It also needs a way to find the IP addresses associated with names. Those settings can be entered manually, but automatic configuration is easier for many devices.
+
+**DHCP (Dynamic Host Configuration Protocol)** provides network settings to a client for a limited time called a **lease**. A lease commonly includes an IP address, mask, default gateway, and DNS resolver address. The lease is not permanent ownership of an address. The client renews it while it remains on the network.
+
+**DNS (Domain Name System)** answers questions about names. A DNS resolver can turn a name into an IP address. DNS does not assign your laptop's own address; DHCP does not translate website names. A home router may provide both services, which can make them seem like one feature, but they are distinct jobs.
+
+## 2. Follow a basic DHCP exchange
+
+When a new client needs configuration, a common four-message sequence is **Discover → Offer → Request → Acknowledge**, often shortened to DORA:
+
+1. **Discover:** The client announces that it is looking for a DHCP server.
+2. **Offer:** A server proposes an address and other settings.
+3. **Request:** The client asks to use an offered configuration.
+4. **Acknowledge:** The server confirms the lease and its parameters.
+
+This is a simplified first exchange. Renewals and multiple servers add detail, but DORA explains the purpose of the messages. DHCP uses UDP, commonly server port 67 and client port 68 for IPv4. DHCP can reach a server beyond the local network through a configured relay; the client does not need to know that complexity to begin using its lease.
+
+If DHCP fails on a network that expects it, a device may have no usable address for that LAN. Some systems assign themselves a `169.254.x.x` link-local address. This can allow limited local communication but is a clue that the expected lease was not received. It is not proof that the DHCP server alone is broken: the link or VLAN might be wrong.
+
+## 3. Follow a DNS lookup
+
+Suppose the browser needs an address for `example.com`. It asks a configured **resolver**. The resolver may already have a cached answer; otherwise it follows DNS resolution steps to obtain an answer. The result is a record with a time limit for caching, called a **TTL (time to live)**. A cached record can explain why a recent DNS change is not visible everywhere at once.
+
+Two useful record types are **A**, which holds an IPv4 address, and **AAAA**, which holds an IPv6 address. A name may have several records, and DNS answers can vary for legitimate reasons. DNS does not tell the browser that the web service is healthy or that a user is authorized; it supplies name information. After resolution, the browser still needs a network path and a working application service.
+
+DNS is commonly carried over UDP port 53 and may also use TCP port 53. More modern encrypted DNS transports exist; for this foundation lesson, focus on the lookup's role rather than memorizing every transport variation.
+
+## 4. Work through one website visit
+
+1. Your laptop joins Wi-Fi and obtains a DHCP lease: for example `192.168.10.34/24`, gateway `192.168.10.1`, and DNS resolver `192.168.10.1`.
+2. You enter `example.com`. The laptop asks its resolver for the name's address.
+3. The resolver returns an address if it can answer. The laptop uses its subnet mask to decide whether that destination is local or requires the gateway.
+4. The browser connects to the service at the returned address. Later lessons explain the TCP connection and application response.
+
+Notice the dependency: if the laptop has no useful network configuration, the DNS question may never reach a resolver. If DHCP worked but DNS fails, direct IP connectivity may still work. If DNS succeeds, the destination service can still be unavailable.
+
+## 5. Troubleshoot by comparing symptoms
+
+- **No expected IP address or gateway:** Inspect the link, the assigned VLAN/network, and DHCP configuration. Do not immediately replace DNS settings.
+- **IP connectivity works but names fail:** Inspect the configured DNS resolver and try a lookup. The problem may be the resolver, its path, or the name itself.
+- **Name resolves but the website still fails:** Investigate the route, service port, TLS, server, and application response. DNS success is only one step.
+- **One name fails while others work:** Check the exact spelling and record. A broad DHCP failure is less likely.
+
+On Windows, `ipconfig /all` shows address, gateway, and DNS server details; `nslookup example.com` asks for a DNS answer. On Linux, `ip -4 addr` and `ip route` show addresses and routes; `resolvectl status` and `resolvectl query example.com` are available on systems using systemd-resolved. If those Linux commands are unavailable, use the system's network settings or another installed resolver tool. Do not change your configuration merely to complete this lesson.
+
+## Guided practice
+
+Read these two observations and name the first service you would investigate:
+
+1. A laptop joins the office network but has no expected LAN address or default gateway.
+2. It has a correct address and can reach a known IP, but `example.com` does not resolve.
+
+<details>
+  <summary>Show a sample answer</summary>
+  <p>For 1, investigate the connection and DHCP lease path. For 2, investigate DNS configuration and the resolver. Neither observation alone proves the exact failed component.</p>
+</details>
+
+## Independent assignment
+
+Use your device's built-in network information to find its assigned IP address, gateway, and DNS resolver. Record them privately. Ask a resolver for the A record of a name you are authorized to query, such as `example.com`. Write three sentences explaining which values likely came from DHCP, what DNS returned, and what remains unproven about the website. Do not publish your private network details.
+
+## Knowledge check
+
+1. What does a DHCP lease provide, and why does it expire?
+2. What do DORA's four messages accomplish?
+3. What is the difference between an A and an AAAA record?
+4. Can a DNS lookup succeed while the web server is offline? Why?
+5. Why might a device show a `169.254.x.x` address when it expected an office address?
+
+The next lesson follows the browser after DNS: it examines how a TCP connection begins.
+

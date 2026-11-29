@@ -1,0 +1,85 @@
+# Cloud Providers, Regions, and Service Choices
+
+## What you will learn
+
+You will recognize AWS, Microsoft Azure, and Google Cloud as examples of cloud providers, compare services by what they do, and explain why regions and availability zones matter. You will make a fictional location and service decision on paper. You do not need an account with any provider.
+
+## 1. Start with the problem, then the product name
+
+The school wants to run a website, store event photos, and let a photo-preview function read only those photos. AWS, Azure, and Google Cloud offer services in these broad categories. Their product names, settings, limits, and prices differ. Memorizing names alone will not tell the school which service fits.
+
+Ask these questions first: Does the task need compute, storage, networking, or identity? Who maintains the OS or runtime? Which actions must an identity perform? What data is stored, where, and for how long? What can fail, and what will it cost?
+
+```text
+School need              Transferable service category
+Run website code      →   VM or managed application platform
+Store event photos    →   Object storage
+Process each upload   →   Event-driven function
+Limit photo-app access→   Identity and permission controls
+```
+
+This is a category map, not a claim that any two provider products are identical. A real choice requires checking current provider documentation.
+
+## 2. What a region means
+
+A **region** is a geographic area in which a provider offers cloud resources. Choosing one affects where some data and workloads run. A region decision may involve data-location requirements, distance to users, latency, service availability, resilience, and cost. The school should not assume that every service or feature is offered in every region.
+
+Imagine that most school users are in one country. A nearby region might reduce network delay, but the school must first check where its data is allowed to reside and what the service actually supports. “Nearby” alone is not a full design decision.
+
+## 3. What a zone means
+
+An **availability zone** is an isolated deployment location within a region. Providers implement zones differently, but the basic teaching idea is to avoid placing every critical component in one failure location when the application needs higher availability.
+
+```text
+Region A
+  Zone 1 → website instance A
+  Zone 2 → website instance B
+             ↓
+       users can reach a working instance if one zone fails,
+       only if routing and the application are designed for it
+```
+
+Two zones do not automatically protect against every outage. The application, data layer, networking, and recovery plan must support the design. Multi-zone service may also cost more. A region-wide problem is a different failure scenario from a single-zone problem.
+
+## 4. Compare equivalent *jobs*, then details
+
+All three example providers offer virtual machines, object storage, identity controls, and managed ways to run applications or functions. The names differ, and products may not match feature for feature. For an actual deployment, compare the current documentation for:
+
+| Decision | Questions to check |
+| --- | --- |
+| Function | Does the service do the required job? |
+| Responsibility | Who patches the runtime, controls access, and protects data? |
+| Location | Is the service available in the chosen region and zone design? |
+| Limits | What size, duration, or scaling limits matter? |
+| Cost | What usage and related resources generate charges? |
+| Recovery | What happens if a zone, service, or application fails? |
+
+Do not assume that a provider's marketing category answers every row. Product details and prices change, so a real deployment requires a fresh check of official documentation.
+
+## 5. Walk through a fictional school decision
+
+The school wants its event website available during a two-day registration period. It chooses a managed application platform category to reduce guest OS work and object storage for photos. It needs private reports kept separate from event photos. Before choosing a provider or region, the team writes down data-location requirements, expected users, how much unavailability is acceptable, and its budget. It then checks whether its shortlisted provider supports the needed services and availability pattern in a suitable region.
+
+The school could choose a different provider or compute category with good reasons. The important skill is to explain the requirements, compare real service behavior, and avoid inventing guarantees.
+
+## Guided practice: build a category map
+
+Draw a four-row table for the school's website, photos, preview process, and access rules. For each, name the service *category*, one responsibility the school retains, and one question you would check in current provider documentation. Then draw one region containing two zones. Place two website instances in separate zones and label the additional routing or data design needed for the diagram to work.
+
+**Check your reasoning:** The four categories are managed app or VM, object storage, function, and identity/permission controls. The school still manages its code, data, and access decisions. A two-zone sketch needs traffic routing and a plan for data and application state; drawing two boxes alone is not resilience.
+
+## Assignment: a one-page provider comparison
+
+Choose any **two** of AWS, Azure, and Google Cloud. Without signing in, use their official public documentation to list which *category* you would investigate for the school website and photos. Do not list a current price or promise a service exists in a specific region unless you verified it. Add three region-selection questions and one reason a single-zone deployment could fail. You may keep product names blank if the categories and questions are clear; this assignment assesses reasoning, not memorized names.
+
+When your explanation is complete, take the ten-question chapter exam. Pass with at least 80% and mark the lesson complete before the current Cloud Skills final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Microsoft Learn: Describe the core architectural components of Azure](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/) introduces regions and availability zones in beginner units. The lesson above contains everything assessed.
+- **Bonus:** [AWS: Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html) gives another provider's explanation and diagram. Provider-specific zone details are not required for the exam.
+- **Bonus:** [Google Cloud: Geography and regions](https://docs.cloud.google.com/docs/geography-and-regions) shows how a third provider describes its regions and zones. Use it to compare the *idea*, not to memorize current counts.
+
+## Knowledge check
+
+Why can a website fail even when it is “in the cloud”? What must a team verify before assuming that a service from one provider works like a similarly named service from another?

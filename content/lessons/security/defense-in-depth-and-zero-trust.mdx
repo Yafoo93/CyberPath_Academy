@@ -1,0 +1,100 @@
+# Defense in depth and zero trust
+
+## Why this matters
+
+In the previous chapter, you named an asset, a risk, and a control. Now imagine the control fails. A school stores learner results behind a sign-in page, but a staff member accidentally shares an account. The question is no longer “Do we have a password?” It is “What else limits the harm, reveals the problem, and helps us recover?”
+
+This lesson is a paper design exercise. You will not install a security product, change a firewall, or test a live system.
+
+## Learning goals
+
+Explain defense in depth; choose preventive, detective, and recovery controls; describe zero trust without treating it as a product; distinguish authentication from authorization; and apply least privilege to a simple access request.
+
+## 1. Revisit the asset and risk
+
+Our asset is the set of private learner results. The school wants to preserve confidentiality (only the right people read them), integrity (changes are authorized and accurate), and availability (learners can use the service). A shared staff account increases the chance that the wrong person gets access. We cannot decide on controls without stating what needs protecting and how harm might occur.
+
+## 2. Build more than one useful barrier
+
+**Defense in depth** means arranging different controls so that one failure does not leave the asset without protection. Think of protecting a bicycle: a lock helps prevent theft, a place to park it in view helps people notice trouble, and a record of its serial number can help after a loss. Those measures do different jobs. More copies of the same weak lock are less useful than controls that address distinct failure points.
+
+```text
+Private learner result
+    ↑ server checks whether this learner may read this result (prevent)
+    ↑ sign-in checks who is making the request (prevent)
+    ↑ access log flags unusual requests (detect)
+    ↑ tested backup and response plan help restore service (recover)
+```
+
+Read the diagram from the asset upward: sign-in identifies a person, a result-specific rule decides what they can read, monitoring helps notice misuse, and recovery helps after damage. A backup does **not** stop someone reading a private result. A log does **not** automatically block a request. Name each control's job honestly.
+
+### Try a prediction
+
+If the sign-in page works but the server never checks which learner owns a result, is the result protected by enough layers?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. A signed-in person could still reach a result they are not authorized to read. The server must check the requested record against that person's permissions.</p>
+</details>
+
+## 3. Choose controls by job
+
+A **preventive** control tries to stop an unwanted action. Examples include a result-specific authorization rule or encrypting a lost laptop's stored data. A **detective** control helps discover an event: an access log reviewed for unusual reading, for example. A **recovery** control helps restore normal operation: a tested backup and a written response procedure. Some controls contribute to more than one job, but the labels make the plan clearer.
+
+For the shared account risk, first give each staff member an individual account and the access needed for their role. Then record and review unusual result access. Finally, plan how to revoke a compromised account and correct any altered results. A backup is useful for loss or corruption but does not erase a privacy breach that already happened.
+
+## 4. Understand what zero trust asks
+
+**Zero trust** is an approach to access decisions. It says that being inside an office or connected to its Wi-Fi should not, by itself, grant access to every resource. Each request should be evaluated using the person's identity, the requested resource, and suitable context. It does **not** mean that nobody is trustworthy as a human being, that access is impossible, or that buying one product solves security.
+
+An everyday analogy: entering a school building does not give a visitor permission to read every student's file. The front desk may establish who the visitor is, but a separate decision controls access to the records room. Likewise, a device's network location can be one signal, but it is not a blanket permission slip.
+
+```text
+Request: learner A asks for learner B's result
+Identity check: learner A is signed in                     ✓
+Resource check: result belongs to learner B               ✓
+Permission check: learner A may read learner B's result?   ✗
+Decision: deny that result request
+```
+
+The example illustrates **authentication** (who made the request) and **authorization** (may that person do this action on this record). A successful sign-in does not imply permission to all data. Real systems may use several signals and policies, but the server must enforce the final decision.
+
+## 5. Give only the access needed
+
+**Least privilege** means granting the minimum permissions required for an authorized task. A school librarian who records returned books needs access to returns, not to salary records. When a role changes, permissions should be reviewed. Shared administrator accounts make it harder to tell who did what and often grant far more power than a task needs.
+
+Walk through a request: (1) identify the user, (2) name the requested resource, (3) name the action, such as read or edit, (4) compare that action with the user's role or ownership, and (5) allow or deny on the server. The browser's button state can guide a user, but it is not the authoritative permission check.
+
+## 6. Be honest about the limits
+
+Layered controls reduce risk; they do not eliminate it. People can make mistakes, logs can be missed, backups can fail, and a valid account can be misused. Teams should review access, test restoration, and change controls when the asset or risk changes. This remaining exposure is **residual risk**.
+
+## Guided practice
+
+A fictional community library has member borrowing records. Volunteers should record returns; managers can correct disputed records. The library has one shared account and an untested weekly backup.
+
+1. Name the asset and one confidentiality, integrity, or availability risk.
+2. Give volunteers and managers different permissions using least privilege.
+3. Pick one preventive, one detective, and one recovery measure. State what each cannot do.
+4. A volunteer signs in from the library Wi-Fi and requests the manager's payroll file. What should the server decide, and why?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>Borrowing records are the asset. Unauthorized edits threaten integrity. Individual accounts and a server rule limiting volunteers to returns help prevent unrelated edits; an access log can reveal unusual changes; a tested backup can restore lost data. The server denies the payroll request because Wi-Fi location and sign-in do not authorize a volunteer to read payroll.</p>
+</details>
+
+## Independent assignment
+
+Draw a three-layer plan for a **fictional** club's member list. Label what each layer prevents, detects, or helps recover from. Include a request by a signed-in member for another member's private details and explain the server's decision in two sentences. Use only invented names and records; do not inspect a real system.
+
+## Supporting and bonus reading
+
+Read the linked **Cloudflare: What is zero trust security?** introduction for a second beginner explanation of why network location alone is insufficient. The linked **NIST defense-in-depth glossary** is optional bonus reading for the formal definition. This original lesson contains all material assessed in the chapter exam.
+
+## Knowledge check
+
+1. Why does defense in depth use controls with different jobs?
+2. How do access rules, logging, and tested backups differ?
+3. What does zero trust say about being on an office network?
+4. How are authentication and authorization different?
+5. What permission should a volunteer receive under least privilege, and what risk remains?

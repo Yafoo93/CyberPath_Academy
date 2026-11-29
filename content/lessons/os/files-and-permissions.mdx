@@ -1,0 +1,129 @@
+# Files, terminals, and permissions
+
+## Introduction
+
+Cybersecurity work often begins with a simple question: where is a file, who can read it, and what is a command about to change? This lesson teaches the first safe steps in both Linux and Windows PowerShell. It is an introduction, not the complete Linux course. Later Linux lessons will cover users, services, packages, logs, SSH, Bash, and hardening in depth.
+
+## Lesson goals
+
+You should be able to explain files and directories, distinguish absolute and relative paths, navigate a practice folder, and describe why permissions and least privilege matter.
+
+## 1. Picture the file system as a tree
+
+A **file** holds data, such as a note or program. A **directory** (folder) holds files and other directories. Directories form a tree. Linux has one top-level root, written `/`. Windows commonly uses drive roots such as `C:\`.
+
+A **path** tells the operating system how to find an item. `/home/ada/practice/notes.txt` is an example Linux path. `C:\Users\Ada\practice\notes.txt` is a Windows example. A path is not an instruction to run a file; it is its location.
+
+```text
+Linux:   /  -> home -> ada -> practice -> notes.txt
+Windows: C:\ -> Users -> Ada -> practice -> notes.txt
+```
+
+Each arrow means “open the next folder.” The names `ada` and `Ada` are invented examples, not names you should type on your own computer. A directory can contain another directory, just as a folder can contain a subfolder in a file manager.
+
+An **absolute path** begins from a root, so it identifies the location regardless of your current directory. A **relative path** begins from your **current working directory**. If you are in `/home/ada`, then `practice/notes.txt` points to `/home/ada/practice/notes.txt`. The special entry `.` means “this directory,” and `..` means “the parent directory.”
+
+**Pause and predict:** If you are in `/home/ada/practice` and move to `..`, where are you? Answer: `/home/ada`.
+
+Try a second prediction: from `/home/ada`, the relative path `practice/notes.txt` reaches the note. From `/home/ada/practice`, that same relative path would look for a second `practice` folder inside the first one. The absolute path `/home/ada/practice/notes.txt` keeps the same meaning in both locations.
+
+## 2. Meet the terminal without fear
+
+A **terminal** is a text interface to a shell. The shell reads a command, asks the operating system to do the work, and prints a result. The command's effect depends on your account, current directory, and arguments. Read a command before pressing Enter, especially if you copied it from the internet.
+
+If you already have a Linux desktop or a Linux practice VM, open its app launcher and search for **Terminal**. If you are on Windows, open the Start menu, search for **PowerShell**, and open a normal window, not **Run as administrator**. The [tool setup guide](/tool-setup#terminal) gives the supported routes. If you do not have a terminal available today, follow the printed examples and do the path predictions on paper; no installation is required for this introductory chapter.
+
+The text before your cursor is the **prompt**: it shows that the shell is ready. Type only the command after the prompt and press Enter. A command may print a result or return quietly. Start by running `pwd` in Linux or `Get-Location` in PowerShell. The result should be a path to your current folder; it will contain your own account name, not the invented name `Ada`.
+
+Start with observation commands:
+
+```text
+Linux                  Windows PowerShell
+pwd                    Get-Location
+ls                     Get-ChildItem
+cd practice            Set-Location practice
+```
+
+`pwd` and `Get-Location` show where you are. `ls` and `Get-ChildItem` list items. `cd` and `Set-Location` change the current directory; they do not move the files themselves. Linux paths use `/`; Windows paths commonly use `\`. PowerShell also accepts some forward slashes, but use the platform's usual form while learning.
+
+## 3. Work only in a practice folder
+
+Create a disposable folder inside your own home directory. First inspect your home folder in a file manager. If a folder called `cyberpath-practice` already contains work, **do not treat it as disposable or overwrite it**. Use a new, clearly named practice folder and adjust the example commands to match, or use the paper route. On Linux:
+
+```bash
+mkdir -p ~/cyberpath-practice/notes
+cd ~/cyberpath-practice
+pwd
+ls
+```
+
+On Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Path "$HOME\cyberpath-practice"
+New-Item -ItemType Directory -Path "$HOME\cyberpath-practice\notes"
+Set-Location "$HOME\cyberpath-practice"
+Get-Location
+Get-ChildItem
+```
+
+The Linux `mkdir -p` creates the folder and its `notes` subfolder. The two PowerShell `New-Item` commands create the parent and then the subfolder. The next command enters the practice folder; the last commands confirm where you are and what exists. On Linux, `~` means your home folder; in PowerShell, `$HOME` names it. After the location command, the printed path should end with `cyberpath-practice`, and the listing should include `notes`. If an existing folder prevented creation, stop and inspect it instead of forcing a change. Do not run these in a shared or production directory.
+
+Try entering `notes`, then use `..` to return. Compare the absolute path printed by the shell with the relative path you typed. If you see “path not found,” inspect your current directory and spelling before changing anything else.
+
+## 4. Read, write, and execute are different rights
+
+Permissions control what an account may do. **Read** means view file content; **write** means change it; **execute** means run a file as a program. For directories, the exact meanings differ: execute allows traversal, while read allows listing names. Access can also depend on ownership and group membership.
+
+On Linux, `ls -l` shows a compact permission listing. A file might begin with `-rw-r--r--`. Read it from left to right:
+
+```text
+- | rw- | r-- | r--
+type  owner group others
+```
+
+The first `-` says this item is an ordinary file. The owner has **read** (`r`) and **write** (`w`) rights but no execute (`x`) right. The group and others have read rights only. A dash in a permission position means that right is absent. A directory often begins with `d`. This is a first reading aid; Linux access can also involve access control lists and other controls. Do not change permissions just to make the sample line appear on your computer.
+
+On Windows, file access is usually managed with access control lists. In File Explorer, open a practice file's Properties → Security to inspect allowed accounts and rights. Do not edit system folders or loosen permissions for this exercise.
+
+## 5. Why least privilege protects you
+
+**Least privilege** means using only the rights needed for a task. A normal user account should not have to run every program as administrator or root. If an app is compromised while running with broad rights, the attacker may gain those same rights.
+
+If a command says “permission denied,” first check the path, owner, and intended access. Do not immediately prefix every Linux command with `sudo` or run every Windows terminal as Administrator. Elevation may hide a mistake and affect files owned by other users. Ask whether the task genuinely needs administrative rights.
+
+## Worked example: a missing practice file
+
+Suppose `ls notes` or `Get-ChildItem notes` says the path is missing. First print your current location. If you are inside `notes` already, the relative path `notes` asks for a second `notes` folder *inside* it. Return to the parent with `cd ..` or `Set-Location ..`, then list again. The problem was the current directory, not a broken disk or missing permission.
+
+Trace the checks in order: **(1)** print location, **(2)** compare it with the path you typed, **(3)** list the current folder, **(4)** change location only if you know the intended parent, and **(5)** retry the same listing. On the paper route, imagine the current folder is `/home/ada/cyberpath-practice/notes`; `ls notes` asks for `/home/ada/cyberpath-practice/notes/notes`, which does not exist in our diagram.
+
+Suppose instead the file exists but cannot be changed. Inspect its permissions and ownership in your own practice folder. Do not change system-wide permissions to force the edit. One symptom can have several causes; collect evidence first.
+
+## Guided practice
+
+1. In your practice folder, enter `notes` using a relative path and print your current directory.
+2. Return to the parent using `..`.
+3. Enter `notes` using its full absolute path.
+4. Explain which command changed your location and which only displayed it.
+
+<details>
+  <summary>Show what to check</summary>
+  <p>The printed path should end in your <code>cyberpath-practice/notes</code> folder after steps 1 and 3, and in <code>cyberpath-practice</code> after step 2. <code>cd</code> or <code>Set-Location</code> changes location; <code>pwd</code> or <code>Get-Location</code> reports it.</p>
+</details>
+
+## Independent assignment
+
+Create a text file named `my-note.txt` in the practice folder using a familiar text editor. Save one invented sentence, such as “This is my practice note.” On Linux, use `pwd` to confirm your folder and `ls -l my-note.txt` to inspect the listing. On Windows, use `Get-Location` and `Get-ChildItem my-note.txt`, then inspect the file's **Properties → Security** in File Explorer for access information. The two operating systems display permissions differently; you do not need to make their outputs look alike. Write down whether your account can read and change the file and one piece of evidence for each answer. If ownership is not shown in your view, write “not shown” rather than guessing.
+
+If you used the paper route, draw the path to `my-note.txt` and interpret the sample `-rw-r--r--` line from section 4. Keep private usernames and paths out of any public submission. You may remove your practice folder later, but only after confirming its exact location and contents; removal is not part of this lesson.
+
+## Knowledge check
+
+1. What is the difference between an absolute and a relative path?
+2. What does `..` mean? Why can the same relative path point somewhere else after `cd`?
+3. Why might `ls -l` show that you can read a file but cannot modify it?
+4. What could go wrong if every program runs as administrator?
+
+These basics prepare you for the later, deeper Linux sequence and for inspecting network and security files safely.
+

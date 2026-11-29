@@ -1,0 +1,114 @@
+# Security goals, threats, and risk
+
+## Why this matters
+
+Imagine a school keeps course results in a small web app. One day, a stranger reads a private result. Another day, a grade changes without permission. A week later, the app is unavailable during an exam. All three are security problems, but they harm the school in different ways. Knowing **what** is at stake makes it easier to choose a useful safeguard.
+
+This chapter starts with everyday examples. You do not need to install a tool, scan a website, or know an attack technique.
+
+## Learning goals
+
+By the end, you can name an asset; distinguish confidentiality, integrity, and availability; separate a threat from a vulnerability; explain risk in plain language; and choose a control while acknowledging what it does not solve.
+
+## 1. Start with the asset
+
+An **asset** is something valuable that you want to protect. It can be information (student records), a service (the course app), a device (the server), or even a person's ability to work. The first question in a security discussion is often: *What would we lose if this failed?*
+
+For the school, student records are an information asset. The course app is a service asset. The people who need the app are also affected by security decisions. A school might value the privacy of records, the correctness of grades, and timely access to lessons.
+
+## 2. Give the asset three goals
+
+Security teams often group these goals as the **CIA triad**. Here, CIA means **confidentiality, integrity, and availability**, not an organization.
+
+```text
+                         Student records
+                   /           |           \
+         Confidentiality    Integrity    Availability
+         Who may read?      Is it right?  Can users get it?
+```
+
+The diagram says that the same asset can have three different security needs.
+
+**Confidentiality** means only authorized people can see information. A stranger reading a private result breaks confidentiality. Limiting access and encrypting stored data can help, but encryption alone does not decide who should have access after sign-in.
+
+**Integrity** means information remains accurate and changes only in authorized ways. A grade changed without permission breaks integrity, even if nobody else reads it. Access rules, change logs, and review of unusual changes can help.
+
+**Availability** means authorized people can use a system when they need it. An outage during an exam breaks availability, even if no records were stolen or changed. Backups, capacity planning, and recovery procedures can help, though a backup by itself does not keep a live service running.
+
+### Make a prediction
+
+A teacher can sign in, but the app shows the wrong grade. Is the most obvious problem access, accuracy, or uptime? Say your answer before opening the explanation.
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>Accuracy: the grade is available to the teacher, but its integrity is in question. You would still investigate how it changed before deciding the cause.</p>
+</details>
+
+## 3. Separate a threat from a vulnerability
+
+A **threat** is a possible source of harm. A thief, a fire, a mistake, or a malicious program can be a threat. A **vulnerability** is a weakness that makes harm possible or easier. An unlocked laptop, missing backup, or overly broad access permission can be a vulnerability. A threat and a vulnerability are not the same thing, and naming either one does not prove an incident occurred.
+
+Example: the school has a laptop with local copies of results. Theft is a threat. No screen lock is one vulnerability. If the laptop is stolen, someone may read the results. Installing a screen lock changes the situation, but the laptop could still be stolen, so additional controls may be useful.
+
+```text
+Asset: private results on laptop
+Threat: possible theft
+Weakness: no screen lock
+Possible harm: unauthorized reading
+```
+
+Avoid treating every weakness as equally urgent. A weak configuration on a disconnected practice machine has a different context from the same weakness on a public system holding personal data.
+
+## 4. Turn the story into a risk decision
+
+**Risk** is the possibility of harm to an asset and the consequences if it happens. A beginner can compare risks by asking two separate questions: *How plausible is the event?* and *How harmful would it be?* You may see this simplified as “likelihood × impact,” but real risk decisions also consider uncertainty and context; a guessed number is not a measurement.
+
+Suppose the school has two open issues:
+
+1. A shared account can read all private results, and many people know its password. Unauthorized reading is plausible and could seriously harm learners.
+2. An old public poster may take an extra minute to load. This is inconvenient but has lower impact.
+
+The first issue deserves earlier attention. The decision comes from the **asset and possible harm**, not simply from which issue has a scarier technical name. Write down what you know, what you are assuming, and what evidence is missing.
+
+## 5. Choose a control and name its limit
+
+A **control** is a measure that reduces risk. For the shared account, individual accounts and access rules can limit who reads results. A change log can help detect unauthorized edits. Backups can help restore lost data. Each solves a different part of the problem.
+
+```text
+Risk: a stolen laptop may expose private results
+Control: device encryption and a strong unlock method
+Reduced harm: someone without the unlock secret has a harder time reading stored data
+Remaining risk: the laptop is still gone; an unlocked session or lost files may still matter
+```
+
+The risk left after controls is **residual risk**. No single control makes a system perfectly safe. Good security means choosing measures that fit the asset and revisiting them as the situation changes.
+
+## Guided practice
+
+Use this fictional scenario: a small clinic stores appointment times on a laptop. The laptop has no screen lock and no backup. Staff need the schedule each morning.
+
+1. Name the asset and two people who depend on it.
+2. Name one threat and one vulnerability. Keep them separate.
+3. Describe one confidentiality risk and one availability risk.
+4. Suggest one control for each risk, then state one limit of each control.
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>The appointment schedule is the asset; staff and patients depend on it. Theft is a threat. The missing screen lock and backup are separate vulnerabilities. Theft could expose appointments, so encryption and a strong unlock method can reduce unauthorized reading, though they do not replace the laptop. Device loss could prevent staff from seeing the schedule, so a tested backup and recovery plan can reduce downtime, though recovery may still take time.</p>
+</details>
+
+## Independent assignment
+
+Create a five-row risk note for a **fictional** community library: asset, security goal, threat, vulnerability, and one control with its limit. Explain in two sentences why you would handle that risk before or after a second risk you invent. Do not use real patron records, real system details, or a live library website. This is a paper exercise; no tool setup is required.
+
+## Supporting and bonus reading
+
+The linked **CISA Introduction to Information Security** is supporting reading. Read its “Basic Security Concepts” section for another explanation of confidentiality, integrity, and availability. The linked **NIST Cybersecurity Basics** is optional bonus reading for the larger idea that cyber threats are organizational risks. The lesson and chapter exam stand on their own.
+
+## Knowledge check
+
+1. What is an asset in the school example?
+2. Which CIA goal concerns unauthorized reading? Which concerns unauthorized changes? Which concerns an outage?
+3. How is a possible thief different from an absent screen lock?
+4. Why is a risk decision more useful when it considers both plausibility and impact?
+5. What does a backup help with, and what does it not guarantee?

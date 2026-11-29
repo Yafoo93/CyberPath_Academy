@@ -1,0 +1,130 @@
+# Observe a Linux network
+
+## Introduction
+
+In Networking Foundations you learned what an IP address, subnet, gateway, and DNS server do. Now you will find those ideas on a Linux machine. This chapter is about **observing** a local configuration, not changing it. A wrong network command can disconnect a remote session, so every practice command here only reads information.
+
+You can use the Linux environment from [the setup guide](/tool-setup#linux). If you do not have one, the complete paper exercise below is enough. A virtual machine or WSL may show virtual interfaces and routes rather than the same address as your Windows host; that is expected.
+
+## Learning goals
+
+Identify network interfaces, read an IPv4 address and prefix, locate a default route, explain where DNS fits, and use observations to narrow down a connectivity problem without changing settings.
+
+## 1. Start with the network interface
+
+A **network interface** is the OS's point of connection to a network. It may represent Wi-Fi, Ethernet, loopback, or a virtual link. The name varies: `eth0`, `enp0s25`, `wlan0`, and other names are possible. The **loopback** interface, usually `lo`, lets the machine address itself. Seeing only `lo` would be a clue that no other interface is configured or visible in that environment, but it would not by itself identify the cause.
+
+```text
+Linux host
+  |-- lo: conversation with itself
+  |-- eth0: example wired or virtual network link
+```
+
+This drawing names possible interfaces, not a required setup. Your output may differ.
+
+Run this read-only command in a Linux terminal:
+
+```bash
+ip -brief address
+```
+
+`ip` is the networking tool; `-brief` shortens the output; `address` asks for interface addresses. You might see `lo` and one other interface. A state such as `UP` describes an interface status, but `UP` alone does not prove that the internet works. Do not publish a screenshot of your full configuration.
+
+## 2. Read an address and prefix
+
+Imagine this fictional line:
+
+```text
+eth0             UP             192.0.2.20/24
+```
+
+`eth0` is the interface. `192.0.2.20` is an example IPv4 address from a documentation range, not an address to put on your machine. `/24` is the prefix length: the first 24 bits describe the network portion of that IPv4 address. It corresponds to the mask `255.255.255.0`. In this example, the network is `192.0.2.0/24`. The interface state is `UP`.
+
+Your machine may also show an `inet6` IPv6 address. IPv6 is a different address family; do not mistake it for an error. A local address does not automatically mean a public internet address. WSL and VMs often use private or virtual networks.
+
+For a fuller view of one interface, substitute a name that appeared in **your** first output:
+
+```bash
+ip address show dev eth0
+```
+
+The example uses `eth0`; do not assume that name exists on your machine. Find `inet` for IPv4 and `inet6` for IPv6. `ip address show` only displays information. Commands such as `ip address add`, `flush`, or `ip link set` change it; they are **outside this lesson**.
+
+## 3. Find the default route
+
+A device needs a route to decide where to send traffic. A **default route** is used when no more specific route matches a destination. Often it points to a gateway on the local network. Display the route table:
+
+```bash
+ip route show
+```
+
+Example:
+
+```text
+default via 192.0.2.1 dev eth0
+192.0.2.0/24 dev eth0 scope link src 192.0.2.20
+```
+
+The first line says traffic without a more specific route goes **via** gateway `192.0.2.1` on `eth0`. The second says the example local subnet can be reached directly through `eth0`. The default gateway and the host address must make sense together for that local network. Some setups have multiple routes, VPNs, or no default route at all; the first matching route is more specific than a broad default. A missing default route can explain why a host reaches its local network but not a remote network, but it is not the only possible cause.
+
+The `ip route` output may reveal network details. Keep your real output private.
+
+## 4. DNS answers a different question
+
+A route tells the OS **where packets can go**. DNS helps turn a name such as `example.com` into an address. Name resolution can fail even while an address-based connection works. Conversely, a correct DNS answer does not prove that packets can reach the destination.
+
+On Ubuntu systems using `systemd-resolved`, this read-only command shows resolver status:
+
+```bash
+resolvectl status
+```
+
+Look for DNS server entries or a per-interface DNS section. This command is optional: some minimal containers, WSL setups, and Linux distributions do not provide `resolvectl`. If unavailable, use the paper example. Do not edit `/etc/resolv.conf` or set a new DNS server in this chapter. DNS settings can also be supplied through DHCP, a network manager, or a VPN, so the exact display varies.
+
+## 5. A careful troubleshooting sequence
+
+Suppose a browser says a site cannot be reached. First ask which part seems wrong:
+
+1. Is the expected interface visible, and does it show an address? Use `ip -brief address`.
+2. Is there a plausible route to other networks? Use `ip route show`.
+3. Is name resolution configured? Use `resolvectl status` **if available**.
+4. Is the problem one application, one name, or many destinations? Record the exact error and time.
+
+These checks are clues, not a complete diagnosis. A firewall, VPN, remote outage, or application failure can still be involved. Network reachability tests such as `ping` generate traffic and may be blocked even when a service works; we will use them in an authorized troubleshooting exercise later. Do not scan third-party systems or change a shared network to finish this lesson.
+
+## Worked example
+
+Tari sees `eth0` with `192.0.2.20/24` and the local route `192.0.2.0/24 dev eth0`, but no default route. What can Tari infer? The host has an example address and a route for its local subnet. It has no displayed fallback route for other networks, which is one possible reason remote destinations fail. Tari should report that observation and check the intended network design before adding a gateway. The output does not prove a DNS problem.
+
+## Guided practice
+
+Use the fictional address and route outputs above:
+
+1. Which interface has the example IPv4 address?
+2. What does `/24` say about the network prefix?
+3. Which address is the example gateway?
+4. If a hostname fails but an address works, which part deserves closer investigation?
+5. Does `UP` prove that the remote website is reachable?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The interface is <code>eth0</code>. A <code>/24</code> IPv4 prefix uses 24 bits for the network portion. The gateway is <code>192.0.2.1</code>. Name resolution deserves closer investigation when names fail but addresses work. <code>UP</code> describes an interface state; it does not prove end-to-end reachability.</p>
+</details>
+
+## Independent assignment
+
+If you have Linux, run `ip -brief address` and `ip route show`; optionally run `resolvectl status` if present. Privately identify one non-loopback interface, its address or lack of one, and whether a default route appears. If your environment has only loopback or no `ip` command, use the fictional outputs instead. Explain one possible next question, without changing the configuration or sharing your real addresses.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu Configuring networks** guide shows real `ip address show` and `ip route show` output. Read its interface, IP addressing, and name-resolution sections, but skip configuration commands. The optional **Networking key concepts** page connects addresses, gateways, and DNS to the broader network model. The chapter exam checks the observations and reasoning taught here, not Netplan editing.
+
+## Knowledge check
+
+1. What is a network interface, and what is loopback?
+2. What are the address and prefix in `192.0.2.20/24`?
+3. What does `default via 192.0.2.1 dev eth0` describe?
+4. Why can DNS fail while address-based communication still works?
+5. Why should you inspect before modifying a network setting on a shared or remote machine?
+
+Next we will read Linux logs to connect observations with events over time.

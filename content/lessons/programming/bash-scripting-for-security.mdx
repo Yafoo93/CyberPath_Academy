@@ -1,0 +1,131 @@
+# Bash Scripting for Security
+
+## What you will learn
+
+You will put familiar Linux commands into a small Bash script, read an invented local file one line at a time, count exact `DENY` labels, and report unexpected labels. This chapter assumes you completed the earlier Linux Bash Basics lesson. If you use Windows, work **inside your Linux practice VM** or another Bash environment you control. PowerShell has different syntax.
+
+## 1. What changes when commands become a script?
+
+In the Linux terminal, you can type one command and see its result. A **Bash script** stores several commands in a text file so they can run in order. This is useful for a repeated, authorized task, such as summarizing an invented practice log. A script can also make a mistake repeatedly, so read it before running it and keep its data scope small.
+
+```text
+Invented text file → Bash reads each line → exact label check → counters → summary
+```
+
+The script in this lesson reads one fixed practice file. It does not change permissions, write to files, contact a network, or run any line of the file as a command.
+
+## 2. Check your environment first
+
+Open a terminal **inside the Linux practice VM** used in the Operating Systems course. Run `bash --version` and confirm it shows Bash. Choose a practice folder that belongs to your user account. You do not need `sudo` or administrator access. If the command fails, stop and return to the Linux VM setup lesson before trying the script.
+
+Create a plain-text file named `sample_events.txt` in that folder with exactly these invented lines:
+
+```text
+ALLOW
+DENY
+UNKNOWN
+DENY
+```
+
+Check it with `cat sample_events.txt`. You should see the same four lines. `cat` only displays the file. Do not point the later script at real security logs, learner records, or another person's files.
+
+## 3. Begin with output and a variable
+
+Create a new text file named `summarize_events.sh` in the same folder:
+
+```bash
+#!/usr/bin/env bash
+file="sample_events.txt"
+printf 'Reading %s\n' "$file"
+```
+
+The first line tells systems which interpreter the script expects when run directly. In this lesson you will run `bash summarize_events.sh`, which explicitly starts Bash and does **not** require `chmod`. The variable `file` holds the fixed practice filename. `printf` displays it; `"$file"` keeps the expanded filename as one value.
+
+Run `bash summarize_events.sh`. The expected output is `Reading sample_events.txt`. If Bash cannot find the script, check that your terminal is in the same folder and that the file is named exactly `summarize_events.sh`.
+
+## 4. Check that the practice file exists
+
+Before reading it, add this after the variable assignment:
+
+```bash
+if [[ ! -f "$file" ]]; then
+  printf 'Missing practice file: %s\n' "$file"
+  exit 1
+fi
+```
+
+`[[ ... ]]` is a Bash test. `-f` asks whether the path is a regular file; `!` reverses the result. If the file is missing, the script prints a useful message and exits with a nonzero status. Rename only your invented practice file temporarily to check this, then restore it. Do not rename a system log.
+
+## 5. Read lines without executing them
+
+The next loop reads the practice file:
+
+```bash
+while IFS= read -r line || [[ -n "$line" ]]; do
+  printf 'Saw: %s\n' "$line"
+done < "$file"
+```
+
+`read` places one input line into the variable `line`. `-r` keeps backslashes as ordinary characters. `IFS=` prevents automatic trimming of surrounding whitespace. The `|| [[ -n "$line" ]]` part includes a final line even if the file lacks a trailing newline. `done < "$file"` feeds the file into the loop for **reading**. The script prints each line as data. It never pastes a line into a shell command.
+
+## 6. Count only exact labels
+
+Replace the script with this complete version:
+
+```bash
+#!/usr/bin/env bash
+file="sample_events.txt"
+denied=0
+invalid=0
+
+if [[ ! -f "$file" ]]; then
+  printf 'Missing practice file: %s\n' "$file"
+  exit 1
+fi
+
+while IFS= read -r line || [[ -n "$line" ]]; do
+  case "$line" in
+    DENY)
+      denied=$((denied + 1))
+      ;;
+    ALLOW)
+      ;;
+    *)
+      invalid=$((invalid + 1))
+      ;;
+  esac
+done < "$file"
+
+printf 'Denied: %s\n' "$denied"
+printf 'Invalid: %s\n' "$invalid"
+```
+
+The counters start at zero. `case` compares each line with the exact labels `DENY` and `ALLOW`. A matching `DENY` increases `denied`; `ALLOW` leaves both counters unchanged; `*` catches every other line and increases `invalid`. The `;;` lines end each branch. Arithmetic expansion `$(( ... ))` calculates the new count. The final two `printf` commands display the totals after the loop.
+
+Run `bash summarize_events.sh`. You should see:
+
+```text
+Denied: 2
+Invalid: 1
+```
+
+If you get another result, compare the file line by line. `deny`, `DENY ` with a trailing space, and a blank line are **invalid** under this exact-label rule. This is intentional; a real parser should define its accepted format before deciding whether to normalize input.
+
+## Guided practice
+
+Add one `DENY` line and one `OTHER` line to your invented file. Predict the output: `Denied: 3`, `Invalid: 2`. Run the script and check. Then restore the four-line file. Try removing the final newline with your editor only if you know how; the loop's extra condition is there to handle that case.
+
+## Assignment
+
+Draw a small flow diagram of the script: file check, line read, three `case` branches, and final output. In two sentences, explain why `"$file"` is quoted and why the script never executes log text. Use only the invented file. You may submit a written explanation without a screenshot or file upload.
+
+Take the ten-question chapter exam after you can explain each command. Pass with at least 80% and mark the lesson complete before the current Programming for Security final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Ubuntu Wiki: Bash scripting for beginners](https://wiki.ubuntu.com/Bash_scripting_for_beginners) gives another beginner explanation of Bash scripts. Follow this lesson's local file names and output for the assessed exercise.
+- **Bonus:** [GNU Bash Reference Manual: Conditional Expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html) defines tests such as `-f` and `-n`. It is a reference page, not required reading.
+
+## Knowledge check
+
+What does `< "$file"` do? Why is `UNKNOWN` counted as invalid? What should a Windows learner open before running `bash summarize_events.sh`?

@@ -1,0 +1,83 @@
+# Cloud Identity and Access
+
+## What you will learn
+
+You will trace a cloud permission decision, distinguish authentication from authorization, give people and applications the access they need, and remove access when a task ends. You can do every exercise on paper. Do not create a cloud account or real credential for this chapter.
+
+## 1. Return to the school report
+
+In the previous chapter, the school stored a private learner report. Storage alone cannot decide whether a teacher, volunteer, or website application should read it. A person or application first needs an **identity**. A permission rule then determines what that identity may do to a particular resource.
+
+**Identity and access management (IAM)** is the collection of identities, permissions, roles, and decision rules used for that purpose. Different providers use different names, but the core question is the same: **who may do what to which resource, under which conditions?**
+
+```text
+Identity       Action       Resource               Decision
+Teacher Ada  + read     + learner-report-7    → allow if assigned
+Volunteer Bo + read     + learner-report-7    → deny
+Photo app    + upload   + event-photo-bucket  → allow if assigned
+```
+
+The table is a fictional permission map. Its decisions come from the school's policy, not from whether a resource lives in a public cloud.
+
+## 2. Sign-in and permission are different steps
+
+**Authentication** checks that a user or application is who it claims to be. A human may use a password and a second factor. **Authorization** checks whether that authenticated identity may perform the requested action on the requested resource.
+
+Imagine that Bo signs in successfully. That proves Bo's account identity, but it does not make Bo a teacher. The report request must still be denied. Conversely, Ada can be allowed to read a report without being allowed to delete it.
+
+```text
+Request → authenticate identity → check action + resource + policy → allow/deny
+```
+
+Multifactor authentication (MFA) adds another independent proof to a human sign-in. It reduces risk from a stolen password, but it does not repair a permission rule that grants too much access. An access review and MFA solve different problems.
+
+## 3. Roles and least privilege
+
+A **permission** names an allowed action, such as read or upload. A **role** groups permissions for a job or service task. A role may apply to one object, a bucket, a project, or a much wider scope. Its friendly name does not guarantee that it is narrow. Always examine its actions and scope.
+
+**Least privilege** means granting the smallest set of actions and resources needed for the task, for only as long as needed. For the school:
+
+| Identity | Task | Suitable permission | Excessive permission |
+| --- | --- | --- | --- |
+| Teacher Ada | Read assigned learner report | Read that report or assigned set | Administer all school projects |
+| Volunteer Bo | Help publish event photos | Upload to event-photo area | Read private reports |
+| Photo app | Store event images | Upload to event-photo area | Delete all school storage |
+
+Starting from a broad administrator role because it is convenient can make a mistake or account compromise affect many resources. Reserve highly privileged owner or root access for exceptional tasks and use narrower roles for daily work.
+
+## 4. Applications need identities too
+
+A scheduled application may need to read a bucket or write logs. It should have its own **service or workload identity** with only those permissions. Putting a staff member's password or a permanent administrator key into source code creates a shared secret that can leak and is difficult to review or revoke. In a real cloud deployment, use the provider's supported workload identity mechanism and follow its exact instructions.
+
+The teaching point is the access design, not a provider-specific command: identify the application, name its necessary actions and resources, grant only those, and review the grant when the application changes.
+
+## 5. Access has a beginning and an end
+
+At the start of a task, record who approved access and what work needs it. During the task, review whether the role still matches. When a person leaves or a service is retired, remove or expire its grants and review any associated credentials. Keeping unused accounts and permissions creates avoidable paths to private data.
+
+**Example:** A contractor needs to upload photos for a one-day event. Give the contractor a limited upload role for the event area, with a clear end date. Do not reuse a teacher account or leave the grant active indefinitely.
+
+## Guided practice: decide three requests
+
+Copy the fictional permission map above. For each request, write *allow* or *deny* and explain which identity, action, and resource mattered:
+
+1. Ada signs in and reads her assigned report.
+2. Bo signs in and reads the same private report.
+3. The photo app uploads an event image, then asks to delete a learner report.
+
+**Check your reasoning:** Allow Ada's assigned read; deny Bo's report read; allow the app's photo upload and deny its report deletion. Successful sign-in alone never grants unrelated permissions.
+
+## Assignment: a small access plan
+
+For the fictional school, make a table for a teacher, event volunteer, photo app, and emergency administrator. Give each a task, allowed actions, resource scope, and end or review date. Mark which human accounts should use MFA. Explain why the photo app should not use a teacher's password. Use invented names and no real credentials.
+
+You are ready for the chapter exam when you can explain every allow or deny decision using identity, action, resource, and scope. The ten-question exam needs 80% to pass. Complete this lesson after passing it; the current Cloud Skills final then draws from all three chapters.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Microsoft Learn: Describe identities in Zero Trust](https://learn.microsoft.com/en-us/training/modules/zero-trust-identities/) is a short beginner module on identity and access management. The lesson above contains everything assessed here.
+- **Bonus:** [AWS IAM: Prepare for least-privilege permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html) shows how one provider applies narrow permissions. Its account setup steps are not required for this chapter.
+
+## Knowledge check
+
+If a volunteer signs in successfully but cannot open a learner report, which step succeeded and which step denied the request? What would you change when that volunteer's event task ends?

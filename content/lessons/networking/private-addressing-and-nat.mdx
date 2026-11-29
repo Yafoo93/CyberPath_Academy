@@ -1,0 +1,108 @@
+# Private addresses and NAT: how a home network reaches the Internet
+
+## Introduction
+
+Your laptop may show an address such as `192.168.1.25`, but a website does not normally use that address to send a reply across the public Internet. How can millions of homes reuse similar addresses and still browse the web? This lesson follows one request from a private network through an edge router that performs **network address translation (NAT)**.
+
+You already know IPv4 addresses, subnets, gateways, LANs, and WANs. We will connect those ideas in order. The worked numbers are fictional and use documentation-only public address blocks. No router login or configuration is required.
+
+## Learning goals
+
+Identify the three RFC 1918 private IPv4 ranges; explain why private addresses can be reused; follow a packet through a gateway and a source NAT/PAT mapping; explain how the reply returns; and distinguish NAT from a firewall or a guarantee of privacy.
+
+## 1. Local addresses need local meaning
+
+Suppose your laptop is `192.168.1.25/24` and its gateway is `192.168.1.1`. Another home can also have a laptop numbered `192.168.1.25`. That is possible because these **private-use** addresses are meaningful inside their respective networks and are not globally routed on the public Internet. They are not unique across every home.
+
+The Internet Assigned Numbers Authority (IANA) reserves three IPv4 blocks for private use:
+
+| Block | Addresses it includes | Example |
+| --- | --- | --- |
+| `10.0.0.0/8` | `10.0.0.0` through `10.255.255.255` | `10.20.30.40` |
+| `172.16.0.0/12` | `172.16.0.0` through `172.31.255.255` | `172.20.1.5` |
+| `192.168.0.0/16` | `192.168.0.0` through `192.168.255.255` | `192.168.1.25` |
+
+**Pause and predict:** Is `172.32.1.5` in the private `172.16.0.0/12` block? No. The private range stops at `172.31.255.255`. Also, an address being outside these three blocks does **not** prove it is a usable public address: other special-purpose blocks exist, such as loopback and documentation addresses.
+
+## 2. The gateway connects the local and wider networks
+
+Your laptop wants to send a request to a remote website. Its destination is outside `192.168.1.0/24`, so it forwards the packet to its configured default gateway, `192.168.1.1`. The gateway is often a home router with a LAN-facing interface and a WAN-facing interface. In this example its WAN side has one illustrative public address, `203.0.113.10`.
+
+```text
+Home LAN                         Edge router                 Remote website
+Laptop 192.168.1.25 --> gateway 192.168.1.1 | 203.0.113.10 --> Internet
+```
+
+`203.0.113.10` is from a range reserved for **documentation**. It illustrates where a real provider-assigned address would appear; it will not be a working Internet endpoint in this exercise. A home router may instead receive a shared or private WAN address from its provider, with another translation further upstream. Do not assume every home router owns a globally routable address.
+
+## 3. Source NAT rewrites the outward identity
+
+The private source address `192.168.1.25` cannot serve as the globally unique return destination across the public Internet. A common edge-router setup uses **source NAT**: before forwarding the request, the router replaces the private source address with its outward-facing address and remembers the mapping.
+
+```text
+Before edge: source 192.168.1.25  -> destination website
+After edge:  source 203.0.113.10 -> destination website
+```
+
+This is a simplified picture. Real connections also have protocol and port information. If two devices share one outward address, the router needs to distinguish their conversations. **Port address translation (PAT)** commonly changes or tracks source ports as well as the address:
+
+| Inside request | Outside identity used by router |
+| --- | --- |
+| Laptop `192.168.1.25:51000` | `203.0.113.10:40001` |
+| Tablet `192.168.1.30:51000` | `203.0.113.10:40002` |
+
+The port values are invented for explanation. Both devices can start with the same local source port because their private IP addresses differ. The router assigns distinguishable outward mappings. The remote site sees the outward address and port for each connection, not the two private source addresses in this simplified example.
+
+## 4. The reply follows the saved mapping
+
+When the remote site replies to `203.0.113.10:40001`, the router looks up its translation state. It rewrites the destination back to `192.168.1.25:51000` and forwards the reply to the laptop. A reply to `:40002` belongs to the tablet instead.
+
+```text
+Laptop --> router [mapping 40001 -> laptop] --> website
+Laptop <-- router [lookup 40001]          <-- website
+```
+
+This mapping is why a return packet can reach the correct device. NAT alone does not decide every access rule. An unsolicited inbound connection needs an appropriate translation or forwarding arrangement and applicable routing and firewall policy; a home router's behavior depends on its configuration. We are describing a common outbound connection, not every NAT design.
+
+## 5. Separate NAT from security and privacy
+
+NAT's core job here is **address and port translation**, which helps many private devices share limited outward IPv4 address space. A firewall evaluates traffic against rules. A router may provide both functions, but they are not the same function. NAT does not encrypt traffic, erase browser identifiers, or guarantee anonymity. The website may see the outward IP, account login, cookies, or other application data. HTTPS provides protections for web traffic that NAT does not.
+
+Likewise, a private address is not automatically a “safe” address. A vulnerable device on a private LAN can still be attacked by another device on that LAN or through an allowed path. Good security uses access control, updates, and other layers in addition to appropriate network design.
+
+## 6. Work one journey without touching a router
+
+Fictional scenario: PC A is `10.2.0.20/24` with gateway `10.2.0.1`. PC B is `10.2.0.30/24`. They visit the same remote service. An edge router has illustrative outward address `198.51.100.5` and records:
+
+```text
+10.2.0.20:53000 -> 198.51.100.5:41001
+10.2.0.30:53000 -> 198.51.100.5:41002
+```
+
+`198.51.100.5` is another documentation-only address. If a reply arrives for `198.51.100.5:41002`, which PC receives it? **PC B**, because that port identifies PC B's mapping. What if the router loses the mapping? The reply may no longer have enough state to reach PC B. This is a connection-state explanation, not a direction to modify any router.
+
+## Guided practice
+
+For each address, write **private-use** or **not in the three RFC 1918 ranges**: `10.9.8.7`, `172.20.4.1`, `172.32.4.1`, `192.168.50.2`, `192.0.2.1`. Then draw one arrow for an outbound request and one for its reply, placing the NAT mapping at the edge router.
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The first, second, and fourth addresses are in RFC 1918 private-use ranges. `172.32.4.1` and `192.0.2.1` are not. `192.0.2.1` is reserved for documentation, so “not RFC 1918” does not mean “usable public address.” The outgoing request crosses the gateway and receives an outward mapping; the reply returns to that outward address and is translated back using the saved mapping.</p>
+</details>
+
+## Independent assignment
+
+Use the fictional PC A and PC B scenario. Make a four-column table: **stage**, **source**, **destination**, **router action**. Trace PC A's outbound request and reply, then explain how PC B can use the same local source port without receiving PC A's reply. End with two sentences: what NAT does, and what it does **not** do for security. This can be completed on paper. Do not publish your real home IP, router credentials, or connection table.
+
+## Supporting and bonus reading
+
+Read [IANA's private-use IP address page](https://www.iana.org/help/private-addresses) to confirm the three ranges. The linked **Cisco: What is NAT?** page is a short supporting explanation of translation and PAT. The linked **IANA IPv4 special-purpose registry** is optional advanced reading if you want to see why not every non-private address is globally usable. CyberPath's worked journey above contains everything assessed.
+
+## Knowledge check
+
+1. Why can two homes both use `192.168.1.25`?
+2. What are the three private-use IPv4 blocks?
+3. Why does an outbound packet go to the default gateway?
+4. How can PAT distinguish two devices sharing one outward address?
+5. What information is needed to deliver a reply to the correct inside device?
+6. Why is NAT not a substitute for a firewall or HTTPS?

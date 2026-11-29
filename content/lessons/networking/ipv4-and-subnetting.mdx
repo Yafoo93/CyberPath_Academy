@@ -1,0 +1,160 @@
+# IPv4 addresses and subnetting
+
+## Introduction
+
+When you send a message to another device, your computer must answer two questions: **Where is that device?** and **Can I reach it on my own network, or do I need a router?** An IPv4 address identifies a network location. A subnet mask tells your computer which addresses are local. A default gateway is the router address it uses for destinations outside that local network.
+
+We will build those ideas one at a time. You do not need to know binary before starting. By the end, you will be able to inspect an address such as `192.168.10.70/26` and explain its network, usual host range, broadcast address, and gateway decision.
+
+## Lesson goals
+
+After this lesson, you should be able to:
+
+1. Explain what an IPv4 address does and what it does **not** tell you by itself.
+2. Read dotted-decimal IPv4 addresses and CIDR prefixes.
+3. Distinguish network, host, and broadcast addresses in an ordinary subnet.
+4. Decide whether two devices are on the same subnet.
+5. Calculate the network and broadcast addresses for `/24` and `/26` examples.
+6. Explain when a device sends traffic to its default gateway.
+
+## 1. A small network before the numbers
+
+Imagine a laptop, printer, and router connected to one office network. The laptop can send traffic directly toward the printer because both are on the same local network. To reach a device on a different network, it sends the traffic to the router. The router then works out the next step. This is a useful mental picture, but the real decision is made from addresses and a subnet mask, not from how close devices look on a diagram.
+
+<SubnetDiagram />
+
+In this example, the laptop is `192.168.10.34/24`, the printer is `192.168.10.50/24`, and the router interface is `192.168.10.1/24`. All three share the network `192.168.10.0/24`. The router's local address, `192.168.10.1`, can be configured as the laptop's **default gateway**.
+
+**Pause and predict:** If the laptop wants to contact `192.168.11.50`, would it treat that address as local? We will calculate the answer below.
+
+## 2. Read an IPv4 address
+
+An IPv4 address is 32 bits long. We usually write it as four decimal numbers separated by dots, for example `192.168.10.34`. Each number represents eight bits, called an **octet**, and can be from `0` through `255`. Four octets of eight bits give `4 × 8 = 32` bits.
+
+The address identifies an interface on a network. It is not a permanent name for a person or a computer: a device can have more than one interface, and its address can change when it joins another network. An IP address also does not, by itself, say which part identifies the network. For that, we need a mask or prefix.
+
+For now, read `192.168.10.34` as four numbers, not as a single decimal number. You do not need to convert all 32 bits to binary to solve the first exercises.
+
+## 3. What a subnet mask decides
+
+A **subnet** is a group of addresses treated as one local network. The subnet mask divides an IPv4 address into a **network part** and a **host part**. Devices compare the network part to decide whether a destination is local.
+
+A mask can be written in dotted decimal, such as `255.255.255.0`, or as a **CIDR prefix**, such as `/24`. `/24` means the first 24 of the 32 bits are network bits. The other 8 bits are host bits. Because each octet has 8 bits, 24 bits fill the first three octets:
+
+```text
+Address:  192 . 168 . 10  . 34
+Mask:     255 . 255 . 255 . 0
+Role:    network network network host
+```
+
+For `192.168.10.34/24`, keep the first three octets and set the host part to zero. The **network address** is `192.168.10.0`. Every ordinary address from `192.168.10.0` through `192.168.10.255` belongs to this `/24` block.
+
+The host part has 8 bits, so there are `2^8 = 256` addresses in the block. In a conventional `/24` subnet, `192.168.10.0` names the network, `192.168.10.255` is the **broadcast address**, and `192.168.10.1` through `192.168.10.254` are the usual assignable host addresses. That is 254 usual host addresses, because `256 − 2 = 254`. The gateway is **not** automatically `.1`; an administrator chooses an address from the usable range and configures clients to use it.
+
+**Check the idea:** `192.168.10.34/24` and `192.168.10.50/24` have the same first three octets, so they share `192.168.10.0/24`. `192.168.11.50/24` belongs to `192.168.11.0/24`, a different network. The laptop therefore sends traffic for it toward its default gateway.
+
+## 4. A gateway connects networks
+
+A **default gateway** is the router address a device uses when it has no more specific route to a destination. The gateway must be reachable on the device's own local network. In our diagram, the laptop can reach `192.168.10.1` locally; the router can then forward traffic toward another network.
+
+Think of the laptop's decision in this order:
+
+1. Take the destination address and apply my subnet mask.
+2. Compare that result with my own network address.
+3. If the results match, send locally. If they differ, use a suitable route, usually the default gateway.
+
+The laptop does not change its own IP address into the gateway address. It sends the packet to the router as the next hop while the packet's destination IP remains the remote device. Later lessons will explain the link-layer details and how routers choose further hops.
+
+If a device has a valid local address but its gateway is missing or wrong, it may still reach neighbors on its subnet while failing to reach other networks. That distinction is useful when troubleshooting.
+
+## 5. Why `/26` is a smaller subnet
+
+Now we will divide a `/24` into smaller parts. A `/26` has 26 network bits and `32 − 26 = 6` host bits. Six host bits allow `2^6 = 64` addresses in each block. In a conventional `/26`, two addresses serve as network and broadcast, leaving 62 usual host addresses.
+
+The `/26` mask is `255.255.255.192`. The first three octets account for 24 network bits. We need two more network bits in the final octet. In binary, those two leftmost positions are `11000000`; they are worth `128 + 64 = 192`, which explains the final mask number. The other six positions are host bits. You can find the block size without memorizing a list of subnet ranges: `256 − 192 = 64`.
+
+Within `192.168.10.0/24`, the `/26` blocks begin at multiples of 64:
+
+```text
+Block 1: 192.168.10.0   through 192.168.10.63
+Block 2: 192.168.10.64  through 192.168.10.127
+Block 3: 192.168.10.128 through 192.168.10.191
+Block 4: 192.168.10.192 through 192.168.10.255
+```
+
+Each block is its **own network**. Sharing the first three octets is no longer enough to make two `/26` addresses local to one another; the last-octet block must also match.
+
+## 6. Work through an address step by step
+
+Find the subnet details for `192.168.10.70/26`:
+
+1. `/26` leaves six host bits, so the block size is 64 addresses.
+2. The last octet is `70`. It falls between `64` and `127`.
+3. The **network address** is the first address in that block: `192.168.10.64`.
+4. The **broadcast address** is the last address: `192.168.10.127`.
+5. The usual assignable host range is `192.168.10.65` through `192.168.10.126`.
+6. A gateway for this subnet could be `192.168.10.65`, if the administrator assigns that address to the router. It cannot be `192.168.10.1`, because `.1` is in a different `/26` block.
+
+Now compare `192.168.10.70/26` and `192.168.10.100/26`. Both are in the `64–127` block, so they share `192.168.10.64/26`. `192.168.10.130/26` is in the `128–191` block, so reaching it requires routing.
+
+## 7. Common mistakes to catch
+
+- **“All `192.168.10.x` addresses are local.”** That is true for one `/24` example, but not when the network is divided into `/26` blocks. Always check the prefix.
+- **“The gateway is always the first usable address.”** It often is in examples, but the configured router address may be another usable address.
+- **“A `/26` has 64 usable devices.”** It has 64 total addresses and usually 62 assignable host addresses.
+- **“An address tells me the subnet without a mask.”** The same address can belong to different network ranges under different prefixes.
+- **“The gateway is the final destination.”** It is the next router on the route to a remote destination.
+
+The network-and-broadcast reservation rule used here describes ordinary subnets such as `/24` and `/26`. Special-purpose `/31` and `/32` prefixes have different uses; you do not need them for this first calculation.
+
+## 8. Where addresses come from
+
+An administrator may configure an address, mask, and gateway manually (**static configuration**), or a device may receive them automatically from a **DHCP** service. We will study DHCP in its own lesson. Either way, all three values matter. An address without its prefix or mask is not enough to calculate the local network, and a gateway outside the local network normally cannot be used as the next hop.
+
+Many home and office networks use **private IPv4 addresses**, including the range `192.168.0.0` through `192.168.255.255`. Our examples are inside that private range. Private addresses are intended for internal networks and are not routed across the public internet as destinations. A router often uses **NAT** to let private devices share a public address; NAT will be explained later. A **public** IPv4 address is globally routable when properly assigned and reachable under the network's routing and firewall rules. Public does not mean safe or automatically reachable.
+
+Two more addresses are useful to recognize: `127.0.0.1` is the **loopback** address for testing your own device, and an automatically assigned `169.254.x.x` address often indicates that a device did not receive an expected DHCP lease on a local network. Neither replaces a correctly configured gateway for reaching another network.
+
+## 9. Inspect your own configuration safely
+
+You can observe a real address without changing any network settings:
+
+- On Windows PowerShell, run `ipconfig` and find an active adapter's IPv4 Address, Subnet Mask, and Default Gateway.
+- On Linux, run `ip -4 addr` to list IPv4 interface addresses and `ip route` to find the default route. Look for a line beginning with `default via`.
+- On macOS, use System Settings → Network for the active connection's address and router. If you know the terminal, `route -n get default` shows the default gateway.
+
+Write the three values privately. Do not post your full network configuration or screenshots with device identifiers. If your address has a `/24` prefix or mask `255.255.255.0`, calculate its network address by setting the final octet to zero. If it has another prefix, leave that calculation for later practice rather than guessing.
+
+## Guided practice
+
+Try these on paper before checking the answers:
+
+1. For `192.168.10.130/26`, which block contains `130`? Write the network address, broadcast address, and usual host range.
+2. Are `192.168.10.130/26` and `192.168.10.190/26` on the same subnet? What about `.130` and `.200`?
+3. A laptop has `192.168.10.34/24` with gateway `192.168.10.1`. Should it send traffic for `192.168.11.8` locally or to the gateway? Explain your answer using the network addresses.
+
+<details>
+  <summary>Show guided-practice answers</summary>
+  <ol>
+    <li>130 is in the 128–191 block. Network: <code>192.168.10.128</code>. Broadcast: <code>192.168.10.191</code>. Usual hosts: <code>192.168.10.129</code> through <code>192.168.10.190</code>.</li>
+    <li>.130 and .190 share <code>192.168.10.128/26</code>. .200 is in <code>192.168.10.192/26</code>, so it is on another subnet.</li>
+    <li>The laptop is on <code>192.168.10.0/24</code>, while the destination is on <code>192.168.11.0/24</code>. It uses the default gateway.</li>
+  </ol>
+</details>
+
+## Independent exercise
+
+Design two separate `/24` office networks. Give each network a network address, one example laptop address, and a possible gateway address. Make sure the two networks do not overlap. Then write two sentences explaining why traffic between them needs a router. You can use paper; no software or account is required.
+
+## Knowledge check
+
+Explain these in your own words before moving on:
+
+1. What extra information does `/24` provide that an IP address alone does not?
+2. Why is `192.168.10.0` normally not assigned to a laptop in `192.168.10.0/24`?
+3. How many total and usual host addresses are in a `/26` subnet, and why?
+4. For `192.168.10.70/26`, why is `192.168.10.1` a poor gateway choice?
+5. What is the first calculation you make when deciding whether a destination is local?
+
+If one answer is unclear, revisit the section that introduced it and work through the numbered example again. The upcoming networking lessons will build on this foundation.
+

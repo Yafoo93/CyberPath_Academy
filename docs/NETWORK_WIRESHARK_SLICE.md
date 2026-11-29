@@ -1,0 +1,11 @@
+# Guided Packet Observation slice
+
+The eighth Networking Foundations chapter follows Network Storage. Its original lesson teaches the Wireshark packet list, details and bytes views; opening a saved capture; display versus capture filters; request and response direction; and limits of evidence. The hands-on route uses the `http.cap` file listed under HTTP on the [official Wireshark SampleCaptures page](https://wiki.wireshark.org/SampleCaptures). The lesson makes no claim about an exact packet count or TCP handshake in that file. A complete original five-row paper capture teaches every assessed objective without installing software or capturing live traffic. The chapter has ten original questions. The networking final is version 8 with ten questions sampled across eight chapters. Older final attempts remain visible but do not satisfy the current gate.
+
+Resources reviewed 2026-11-27: [Wireshark's Open Capture Files](https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection) and [User's Guide display-filter section](https://www.wireshark.org/docs/wsug_html/) support the UI steps. The sample page provides the optional capture. The paper example contains all assessed material. External file contents were not reproduced in the repository.
+
+## Local check
+
+Keep PostgreSQL running and run `npm run dev`; the seed has already been applied. Open `/courses/networking-foundations` and confirm eight chapters in order. After completing Network Storage, open `/courses/networking-foundations/lessons/wireshark-packet-observation`. Check the three-pane explanation, paper capture, assignment, and links. Open `/tool-setup#wireshark` and confirm it points to the official download and exact sample. If you choose the optional hands-on route, open the downloaded `http.cap` with **File → Open**, apply `http` in the display-filter bar, then clear it. Do not start live capture. Pass the ten-question chapter exam with at least 80% and mark the lesson complete; the networking final should then unlock with ten questions spanning all eight chapters.
+
+No migration or Prisma client regeneration is needed. This slice adds the MDX lesson and question bank; updates setup guidance, seed, exam selection, seed verifiers, progression check, curriculum map, checklist, and local guidance.

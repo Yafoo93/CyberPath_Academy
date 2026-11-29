@@ -1,0 +1,169 @@
+# Linux users, groups, and file permissions
+
+## Introduction
+
+You have learned to find and read files in a Linux shell. The next question is **who is allowed to use them?** Linux records an owner, a group, and permission bits for each file and directory. Understanding those fields helps you protect your own work and explain a “permission denied” message without reaching for administrator powers.
+
+This chapter changes permissions only on one new practice file that you own. It does not create accounts, edit system files, or require `sudo`. If you do not yet have a Linux environment, follow the written prediction exercise; the [Linux practice setup guide](/tool-setup#linux) remains available.
+
+## Learning goals
+
+By the end, you should be able to describe a Linux user and group, read the basic `ls -l` permission string, distinguish file and directory rights, make a limited symbolic permission change on your own file, and explain when **not** to use `sudo`.
+
+## 1. Which account is running the command?
+
+An **account** identifies a user or service to the operating system. You sign in as an account, and commands normally run with that account's rights. A **group** collects accounts for shared access. A file has one owner and one associated group; the system then considers permissions for the owner, the group, and everyone else.
+
+Run these read-only commands in a Linux terminal:
+
+```bash
+whoami
+id
+groups
+```
+
+`whoami` prints your current account name. `id` shows numeric user and group identifiers and group memberships. `groups` prints the group names for your account. The exact names and numbers vary. Do not share your complete account details in a public screenshot.
+
+**Analogy:** An owner is like the person whose name is on a notebook. A group is like a study team that may have shared access. “Others” are everyone who does not match those first categories. The analogy helps identify whose permission bits apply; the actual system uses account and group IDs.
+
+## 2. Read one `ls -l` line slowly
+
+Imagine this output for a regular file:
+
+```text
+-rw-r----- 1 learner study 42 Nov 27  notes.txt
+│└┬┘└┬┘└┬┘           │      │
+│ │  │  │          owner  group
+│ │  │  └── others: no access
+│ │  └───── group: read
+│ └──────── owner: read and write
+└────────── regular file
+```
+
+The first character is the **type**: `-` for a regular file, `d` for a directory. The next nine characters form three groups of three: **owner**, **group**, **others**. In each group, `r` means read, `w` means write, `x` means execute, and `-` means that right is absent. The names after the link count identify the owner and group. Your output will have different names, sizes, and dates.
+
+The example `-rw-r-----` means the owner can read and write, group members can read, and others have no basic access. It does not say the file is encrypted. Other controls, such as access control lists, can also affect real access; this lesson focuses on the common mode bits.
+
+Read the nine permission characters in order, rather than reading the whole string as one word:
+
+```text
+file type   owner   group   others
+    -       rw-     r--      ---
+            ^^^     ^^^      ^^^
+```
+
+Linux checks which category your account belongs to for this file: owner first, then the file's group, then others. It uses that category's three bits; it does not add all three categories together. For example, if you own this file, the owner's `rw-` applies to you even if you also belong to `study`. If another learner belongs to `study` but does not own the file, the group's `r--` applies to them. If they match neither, `---` applies. The file's group name is not a list of every account in that group; `groups` shows memberships for your current account.
+
+## 3. Files and directories use the same letters differently
+
+For a **file**, read allows viewing its contents, write allows changing it, and execute allows running it as a program. A text note does not need execute permission. Granting `x` to a random download does not prove it is safe.
+
+For a **directory**, read allows listing names, write allows creating or removing entries, and execute allows traversing into the directory or reaching an item through it. A directory can have readable names but still prevent you from entering it if execute is absent. Also, deleting a file is primarily controlled by permissions on its **parent directory**, so “the file has no write bit” does not by itself guarantee it cannot be deleted.
+
+**Pause and predict:** If a directory shows `drwx------`, who has the ordinary rights to list and enter it? Its owner; group members and others have none of those basic mode-bit rights.
+
+## 4. Inspect a file you own
+
+Return to the practice folder from Linux First Steps. Confirm the location before touching anything:
+
+```bash
+cd ~/cyberpath-linux-practice
+pwd
+ls -la
+```
+
+Create a fresh, harmless file under a new name. If that name already exists, choose another so you do not overwrite anything:
+
+```bash
+printf 'practice note\n' > permissions-note.txt
+ls -l permissions-note.txt
+```
+
+The `>` symbol **replaces** existing contents, which is why you checked the filename first. Your starting permission string may differ because systems use different defaults and `umask` values. Do not expect an exact `-rw-r--r--` on every computer. Confirm the owner shown is your account before the next step.
+
+Here is one possible starting line; the username, group, date, size, and group/others bits may differ on your system:
+
+```text
+-rw-r--r-- 1 learner learner 14 Nov 27  permissions-note.txt
+```
+
+The important observations are the leading `-` (regular file), your account in the owner column, and the three permission groups. If `cd` says the practice folder does not exist, return to Linux First Steps and create it there. If the file already exists, choose a new name and use that same name in every command below.
+
+## 5. Change only the new file's basic rights
+
+`chmod` changes mode bits. A symbolic change has three parts: **who** (`u` owner, `g` group, `o` others), **operation** (`+` add or `-` remove), and **right** (`r`, `w`, or `x`). For example, `go-rwx` means remove read, write, and execute from group and others. In your own practice folder:
+
+```bash
+chmod go-rwx permissions-note.txt
+ls -l permissions-note.txt
+```
+
+The group and others parts should now show `---`. The owner part depends on its starting rights. To ensure you, the owner, retain read and write on this disposable note:
+
+```bash
+chmod u+rw permissions-note.txt
+ls -l permissions-note.txt
+```
+
+On a typical new text file, the three observations look like this. Only the permission field is shown; your other columns will vary:
+
+```text
+before:            -rw-r--r--
+after go-rwx:      -rw-------
+after u+rw:        -rw-------
+```
+
+The final command may leave the line unchanged because the owner already had read and write. If the owner lacked either bit at the start, that command adds it. To verify the note is still readable by your account, run `cat permissions-note.txt` and expect `practice note`. If `chmod` reports an error, recheck `pwd`, the filename, and the owner from `ls -l`; stop if the file is not yours.
+
+Do not run `chmod -R`, change a home or system directory, or copy a numeric mode from a tutorial without understanding it. This small example changes one named file you own. It does not create a new account or prove that other controls cannot grant access.
+
+## 6. Numeric modes are a compact shorthand
+
+You may see `600` or `755` in guides. Each digit combines **read = 4**, **write = 2**, and **execute = 1** for owner, group, and others respectively. For example, `600` means owner read and write, with no basic group or others rights. `755` means owner read/write/execute; group and others read/execute. These are common examples, not instructions to apply those modes to every file.
+
+Why does a text note usually not need `755`? It does not need to run as a program. Why might a directory need `x`? Traversal into it uses the execute bit. Symbolic changes are easier for this lesson because they show exactly which category and right you are adjusting.
+
+Work through `600` one digit at a time: `6 = 4 + 2`, so the owner can read and write; `0` gives the group no basic rights; the last `0` gives others none. For `755`, `7 = 4 + 2 + 1` and each `5 = 4 + 1`. A `755` directory can let other people list and traverse it, while a `755` text note grants execute unnecessarily. This chapter asks you to **interpret** these numbers, not to apply them to real files.
+
+## 7. Default permissions and administrator rights
+
+New files inherit an owner and group, and their starting mode is affected by the program creating them and the **umask**. You can inspect your current mask with `umask`, but do not change it for this chapter. Different defaults explain why two learners may start with different permission strings while both follow the same safe exercise.
+
+The `root` account has broad administrative power. `sudo` can run a particular command with elevated rights when your account is authorized. Neither is needed to inspect or change a new file you own. If you see “permission denied,” first check `pwd`, the path, ownership, group, and intended access. An error is evidence to investigate, not a request to run the command as root. Account creation and system administration come later in a controlled lab.
+
+## Worked example: a note cannot be read
+
+Suppose `cat permissions-note.txt` reports permission denied. Check `pwd` to confirm you are in your practice folder. Use `ls -l permissions-note.txt` to inspect type, owner, group, and owner read permission. Use `whoami` to see your account. If the file belongs to you but your owner read bit is absent, `chmod u+r permissions-note.txt` can restore that right on this practice file. If it belongs to someone else, stop; do not claim ownership or add `sudo` without authorization.
+
+## Guided practice
+
+For each fictional permission string, identify the type and who can read it:
+
+1. `-rw-------`
+2. `-rw-r-----`
+3. `drwx------`
+
+Then explain why the third line's `x` has a different practical meaning from `x` on a script file.
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The first two are regular files. In the first, only the owner has read access. In the second, the owner and group have read access. The third is a directory; only its owner can list and traverse it under the basic mode bits. Directory execute enables traversal rather than running the directory as a program.</p>
+</details>
+
+## Independent assignment
+
+In your own Linux practice folder, record the outputs of `whoami`, `groups`, and `ls -l permissions-note.txt` privately. Explain in words which permissions apply to your account and what changed after `chmod go-rwx`. If you cannot use a Linux terminal yet, write the explanation for the fictional `-rw-r-----` example instead. Do not submit usernames, group lists, home paths, or screenshots from a real system.
+
+## Supporting and bonus reading
+
+The linked Ubuntu terminal tutorial gives a second illustrated explanation of users, groups, and permissions. Start at its **Users, groups, and permissions** section. Its VM setup, administrator commands, and file-removal examples are outside this practice; read them only if you want more context, and do not run them for this chapter. The original CyberPath explanation and practice above contain everything assessed here.
+
+## Knowledge check
+
+1. In `-rw-r-----`, which three characters apply to the owner, group, and others?
+2. How do read and execute differ on a file versus a directory?
+3. What will `chmod go-rwx permissions-note.txt` change?
+4. Why may two new files start with different permission strings on different systems?
+5. What should you inspect before considering `sudo` after a permission error?
+
+The chapter exam checks these concepts. The next Linux work will introduce processes and services without assuming that every command should run as administrator.

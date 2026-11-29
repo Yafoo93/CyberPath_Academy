@@ -1,0 +1,142 @@
+# Bash basics: combine commands safely
+
+## Introduction
+
+So far, you have typed one Linux command at a time. A **shell** reads what you type, interprets special characters, and starts commands. **Bash** is a common Linux shell. It can also read a sequence of commands from a file called a **script**. That makes routine work repeatable, but it also means a copied command can do more than its visible words suggest.
+
+This chapter builds one tiny report in your own practice folder. It does not need `sudo`, network access, or a real system log. If you have no Linux terminal, use the complete paper examples. See the [Linux setup guide](/tool-setup#linux) when you are ready.
+
+## Learning goals
+
+Describe commands and arguments, standard output, pipes, redirection, variables and quoting; read a short Bash script before running it; and explain how to avoid overwriting files or exposing secrets.
+
+## 1. The shell reads before a program runs
+
+When you type `printf 'hello\n'`, Bash sees a command name (`printf`) and an argument (`'hello\n'`). It processes the quote marks before passing the argument to the command. Characters such as `|`, `>`, `$`, and quotes can change the command's meaning. They are not decoration.
+
+```text
+your text -> Bash interprets syntax -> command receives arguments -> output
+```
+
+`printf` prints predictable text. In Bash, `echo` is common too, but its handling of backslashes and options can differ. We will use `printf` for the practice file so the newline is explicit.
+
+## 2. Standard output and a pipe
+
+A command can write ordinary results to **standard output** and errors to **standard error**. Both usually appear in the terminal, but they are distinct streams. A pipe `|` sends one command's standard output into another command's standard input.
+
+```bash
+printf 'red\nblue\nred\n' | grep red
+```
+
+The left command produces three lines. `grep red` reads them and prints the two matching lines. The pipe does not save a file. It does not automatically include standard error, so an error from the left command may still appear on the terminal. The second command cannot inspect lines the first never produced.
+
+**Pause and predict:** What would `printf 'red\nblue\nred\n' | head -n 2` display? `red` then `blue`, because `head` selects the first two lines it receives.
+
+## 3. Redirection can replace data
+
+`>` redirects standard output to a file. If that file already exists, Bash **truncates** it before the command writes new content. `>>` appends instead. Neither symbol means “show me a preview.” For a harmless demonstration, return to your own practice folder and check the name first:
+
+```bash
+cd ~/cyberpath-linux-practice
+pwd
+ls -l bash-colors.txt
+```
+
+If the file exists, choose a different name. An `ls` “No such file” response means the example name is free. Then create it:
+
+```bash
+printf 'red\nblue\n' > bash-colors.txt
+cat bash-colors.txt
+printf 'green\n' >> bash-colors.txt
+cat bash-colors.txt
+```
+
+After `>`, the file has two lines. After `>>`, it has three. The target path matters more than the command's friendly appearance. Never aim a practice redirection at a system file, someone else's folder, or a file you have not checked.
+
+## 4. Variables and quoting
+
+A shell variable gives a value a name. There are no spaces around `=` in a simple assignment:
+
+```bash
+topic='network notes'
+printf '%s\n' "$topic"
+```
+
+The output is one line: `network notes`. `$topic` asks Bash to expand the variable. Double quotes around `"$topic"` preserve spaces as part of one argument and prevent unintended filename expansion. Single quotes around `'network notes'` set a literal value. Compare:
+
+```bash
+printf '%s\n' '$topic'
+printf '%s\n' "$topic"
+```
+
+The first prints the literal text `$topic`; the second prints the value. Quoting is especially important when a variable may contain spaces or `*`. Do not store passwords or tokens in an exercise variable: shell history, process environments, and accidental output can expose them.
+
+## 5. A tiny script you can inspect
+
+A script is a text file of commands. Here is the complete example. Read each line before you run anything:
+
+```bash
+#!/usr/bin/env bash
+topic='practice report'
+printf 'Topic: %s\n' "$topic"
+printf 'red\nblue\n' | grep blue
+```
+
+The first line is a **shebang**: when the file is executed directly, it requests Bash through `env`. For this lesson you can invoke Bash explicitly, so execute permission is not needed. The second line sets a variable. The third prints it. The fourth filters fabricated text. There is no network request, privilege escalation, deletion, or file write in the script itself.
+
+In your practice folder, confirm `bash-report.sh` does not already exist; choose another name if it does. Create the example with a quoted here-document so the `$topic` text is written literally into the file rather than expanded while you create it:
+
+```bash
+ls -l bash-report.sh
+cat > bash-report.sh <<'SCRIPT'
+#!/usr/bin/env bash
+topic='practice report'
+printf 'Topic: %s\n' "$topic"
+printf 'red\nblue\n' | grep blue
+SCRIPT
+cat bash-report.sh
+bash bash-report.sh
+```
+
+`cat > bash-report.sh` writes a new file; it would replace an existing file, which is why you checked first. `<<'SCRIPT'` feeds the literal lines until the closing `SCRIPT` line. `cat bash-report.sh` lets you inspect the exact file before `bash bash-report.sh` runs it. Expected output is `Topic: practice report` and `blue`. If your terminal does not support this exact Bash syntax, use the paper path rather than experimenting on an important file.
+
+## 6. Exit status and cautious chaining
+
+Commands report an **exit status**: `0` usually means success and a nonzero value means some kind of failure. Immediately after a command, `printf '%s\n' "$?"` displays the previous status. `&&` runs the next command only if the first succeeded; `||` runs it if the first failed. These operators are useful, but they can hide assumptions in a long copied one-liner. Read each command and its possible side effects separately before chaining anything.
+
+The status of a pipeline normally reflects its last command in Bash unless the shell has been configured differently, such as with `pipefail`. This is why a seemingly successful `grep` or `head` output does not always prove every earlier step succeeded. For a beginner exercise, inspect intermediate results and keep scripts short.
+
+## Worked example: a space in a filename
+
+Suppose `report_name='my report.txt'`. Why is `cat $report_name` unreliable? Without quotes, Bash may split the value into two arguments, `my` and `report.txt`. `cat "$report_name"` keeps the filename as one argument. This does not make an arbitrary path safe, so still verify that the variable points to your intended practice file.
+
+## Guided practice
+
+1. What two lines come out of `printf 'a\nb\na\n' | grep a`?
+2. What is the difference between `>` and `>>` when the target exists?
+3. What prints from `printf '%s\n' '$topic'`?
+4. Why quote `"$topic"` when it may contain spaces?
+5. Why inspect `bash-report.sh` before running it?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The pipeline prints two lines containing <code>a</code>. <code>&gt;</code> replaces existing contents; <code>&gt;&gt;</code> appends. Single quotes print the literal <code>$topic</code>. Double quotes preserve the expanded value as one argument. Inspecting a script reveals what commands it will execute and helps catch unsafe writes or other side effects before they happen.</p>
+</details>
+
+## Independent assignment
+
+Use the short script above or trace it on paper. Write the expected output, identify the variable and pipe, and explain one place where quoting matters. If you run it, keep everything inside your own practice folder and use a new filename. Do not submit real paths, environment variables, scripts copied from strangers, or secrets.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu command line in depth** tutorial illustrates streams, redirection, pipes, and variables. Read those sections after this lesson; its other examples are optional. The **Ubuntu command-line cheat sheet** is bonus reference for remembering operators. The original CyberPath explanation above contains everything assessed by the chapter exam.
+
+## Knowledge check
+
+1. What does Bash do before a command receives its arguments?
+2. Which stream does a basic pipe pass to the next command?
+3. Why can `>` be dangerous on an existing file?
+4. How do single and double quotes differ around a variable reference?
+5. What does exit status `0` usually mean?
+
+Next we will use these observation and scripting basics in a structured troubleshooting exercise.

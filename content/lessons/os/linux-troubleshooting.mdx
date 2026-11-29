@@ -1,0 +1,126 @@
+# Linux troubleshooting: observe, explain, verify
+
+## Introduction
+
+You now know how to inspect files, permissions, processes, services, packages, network settings, logs, and Bash commands. **Troubleshooting** connects those observations to a specific problem. The goal is not to run every command you know. It is to narrow the problem, form a testable explanation, and verify the result without making the situation worse.
+
+This lesson uses fictional cases and read-only checks. It requires no broken machine, administrator access, network scan, package installation, or service restart. If you have Linux, you may use the [setup guide](/tool-setup#linux) to follow the optional observation exercise. The paper path covers everything assessed.
+
+## Learning goals
+
+Write a precise problem statement, distinguish a symptom from a cause, choose a relevant observation, build a timeline, test one hypothesis at a time, and document a result with its limits.
+
+## 1. Start with what is actually wrong
+
+“Linux is broken” is hard to investigate. “At 09:15, the practice web service stopped responding after a configuration edit; other services still respond” is useful. A **symptom** is what you observed. A **cause** is an explanation you must support with evidence. Do not turn a guess into a fact just because it sounds plausible.
+
+Ask four questions before touching a setting:
+
+1. What exactly failed? Copy the error text and name the affected command or application.
+2. When did it first fail, and does it fail every time?
+3. What changed shortly before it failed: a file, package, account, service, network, or environment?
+4. What still works? This helps bound the problem.
+
+Record times with a time zone if comparing machines. Avoid posting real logs or account details in a public report. If the issue affects a production or shared system, confirm the scope of your authorization before any test that generates traffic or changes state.
+
+## 2. Use a small decision path
+
+The first observation should match the symptom. The flow below is a guide to **where to look**, not a claim that one command proves the cause.
+
+```text
+What failed?
+├─ file access       -> pwd, ls -l, whoami, id
+├─ command missing   -> command -v NAME, package information
+├─ service stopped   -> systemctl status, then relevant journal entries
+├─ machine slow      -> top, then disk and memory observations
+└─ network name/site -> interface, route, then DNS and application checks
+```
+
+If systemd is unavailable, use the fictional service output in this lesson. A “permission denied” error can come from file rights, directory traversal, the wrong path, or other controls. A service showing `failed` says what state it is in, not why. A network interface showing `UP` does not prove the destination is reachable.
+
+## 3. Build a timeline, then a hypothesis
+
+Suppose a fictional service says `failed` at 09:15, and a fictional log says “configuration file not found” at 09:14. You can say the service reported a missing file shortly before failure. You **cannot yet** say who removed it. The next read-only observation is to check the path and its permissions, not to restart the service repeatedly.
+
+```text
+09:10 configuration edited  -> 09:14 missing-file message -> 09:15 service failed
+       known change                reported event                 current state
+```
+
+A **hypothesis** is a testable explanation: “The service points to a path that does not exist.” A useful test would inspect the configured path and the file's presence on an authorized system. If the file exists, the hypothesis needs revision; perhaps the service account cannot traverse its parent directory. Good troubleshooting lets evidence change your mind.
+
+## 4. Read-only checks before a fix
+
+Here are examples from earlier chapters. Run only checks relevant to an **authorized** system and problem:
+
+| Symptom | First read-only observation | What it can tell you |
+| --- | --- | --- |
+| Cannot open a practice file | `pwd`, `ls -l FILE`, `whoami` | Path, owner, and basic mode bits |
+| Service does not start | `systemctl status NAME.service --no-pager` | Current unit state, if systemd exists |
+| Service error happened earlier | `journalctl -u NAME.service -n 10 --no-pager` | Recent accessible entries for that unit |
+| System feels slow | `top` (quit with `q`) | Changing CPU and memory view |
+| Remote destination fails | `ip -brief address`, `ip route show` | Interface address and route clues |
+
+Replace `FILE` and `NAME.service` with a file or service you are authorized to inspect; do not paste those placeholders literally into a critical workflow. A missing or inaccessible journal is not proof that no event happened. Package updates, rebooting, killing a process, changing permissions, changing a route, or restarting a service are **changes**, not initial observations. They need a reason, authorization, and a recovery plan.
+
+## 5. Test one explanation at a time
+
+If the owner authorizes a fix, state the expected result **before** applying it. Change one thing, observe again, and record whether the symptom changed. If several things change at once, you may not know which one helped or harmed. A fix that seems to work once may not persist after restart or may break another function. Verification should include the original symptom and any important neighboring function.
+
+For this course, you will **not apply a real system fix**. Instead, select a next read-only check and explain what each possible result would mean. That practices the reasoning without risking a learner's machine.
+
+## 6. Three worked cases
+
+**Case A: a note says permission denied.** First confirm the working directory with `pwd`, the file path with `ls -l`, and the account with `whoami`. Check the parent directory's traversal permission too. A missing owner read bit could explain failure, but a wrong path or another access control is also possible. Do not add `sudo` until the actual access requirement is understood.
+
+**Case B: a service reports failed.** Check its current status and nearby, accessible journal entries. Compare times with a recent configuration or package change. A “port already in use” message points toward checking what is listening; a “file not found” message points toward the path. Neither justifies immediately stopping an unfamiliar process. If the machine is remote, changing the SSH or network service could disconnect you.
+
+**Case C: a site fails by name.** Check whether the interface has an address and whether a route exists. If an authorized test by IP works but the name does not, investigate name resolution next. If both fail, DNS alone may not explain the problem. A firewall, VPN, service outage, or application error could still be involved. Never scan a third-party host as part of this exercise.
+
+## 7. Write a useful incident note
+
+A short report separates observation, hypothesis, test, and result:
+
+```text
+Symptom: Practice service stopped at 09:15; other practice services respond.
+Evidence: Status is failed. At 09:14 the service reported a missing config path.
+Hypothesis: The configured path is absent or inaccessible.
+Next read-only check: Confirm that exact path and its parent permissions.
+Limit: No change has been made; the log does not identify who caused the issue.
+```
+
+This is fictional. On a real system, keep sensitive paths, logs, and account information within the authorized team. A useful handoff includes what you checked and what you still do not know.
+
+## Guided practice
+
+For each statement, label it **observation** or **hypothesis**:
+
+1. “The service status says failed at 09:15.”
+2. “The new configuration path is wrong.”
+3. “The interface has an IPv4 address, but no default route appears.”
+4. “DNS must be the only cause of the outage.”
+
+Now choose one read-only next check for a service that reports “configuration file not found.”
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>Statements 1 and 3 report observations. Statements 2 and 4 are explanations that need testing; the word “must” in 4 is especially unsupported. For the missing-file message, check the exact configured path and its parent directory permissions on an authorized system. Do not restart or edit the service merely to gather that evidence.</p>
+</details>
+
+## Independent assignment
+
+Choose one fictional case above. Write a five-line incident note using the template in section 7. Name one possible alternative explanation and one observation that would help distinguish it. The paper path is fully valid. Do not submit real hostnames, logs, private paths, usernames, or credentials.
+
+## Supporting and bonus reading
+
+The linked **Serverspace Linux Troubleshooting Guide** gives a broader process. Read **Basics of Troubleshooting** and **Step-by-Step Troubleshooting Process** for the method. Its later examples include `sudo apt upgrade -y`, service restarts, and other state-changing actions; **do not run those for this chapter**. The linked **Ubuntu Viewing and monitoring log files** tutorial is optional bonus reading if you want to revisit one evidence source. The original CyberPath cases above contain everything assessed here.
+
+## Knowledge check
+
+1. How is a symptom different from a cause?
+2. What four facts should a precise problem statement include?
+3. Why check one hypothesis at a time?
+4. Why does one error entry not prove who caused a failure?
+5. What should a useful handoff say about uncertainty?
+
+Next, basic Linux hardening will turn these observation habits into careful prevention choices.

@@ -1,0 +1,99 @@
+# PowerShell Scripting for Security
+
+## What you will learn
+
+You will open PowerShell on your own Windows computer, distinguish a command from a script, read a small invented text file, count exact labels, and explain why the file is treated as data. You need no administrator account, network target, or real log.
+
+## 1. Start in a safe practice folder
+
+Open the Windows Start menu, search for **PowerShell**, and open the normal, non-administrator window. Windows PowerShell is enough for this lesson. PowerShell 7 is optional; if you want it later, use the official [PowerShell installation guide](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows). Do not install an unknown copy from a search result.
+
+Run `$PSVersionTable.PSVersion`. It should display a version. Run `Get-Location` to see your current folder. Create a folder you own, such as `Documents\CyberPathPractice`, using File Explorer, then run `Set-Location "$HOME\Documents\CyberPathPractice"`. If your Documents folder is redirected, copy the actual folder path from File Explorer and use that path instead. `Get-Location` should now show your practice folder. No `Run as administrator` step is needed.
+
+On Linux or macOS, this lesson requires an installed `pwsh` interpreter. The assessed exercise can instead be completed by reading the script and predicting its output if PowerShell is unavailable.
+
+## 2. A command, an object, and a script
+
+PowerShell is a shell: you type a command, and it gives you a result. Many PowerShell commands are **cmdlets** with a Verb-Noun name. `Get-Location` is one example. PowerShell can pass structured **objects** between commands, rather than only lines of text. An object can have properties such as a name or a count. In this chapter we keep the input deliberately simple: one text label per line.
+
+A **script** is a plain-text `.ps1` file holding commands to run in order. Read a script before running it. A `.ps1` file is code; our `sample_events.txt` file is data.
+
+```text
+sample_events.txt (data) -> read lines -> compare exact labels -> count -> display summary
+summarize_events.ps1 (code) --------------------------------------^
+```
+
+## 3. Make and inspect invented input
+
+In your practice folder, use a plain-text editor to create `sample_events.txt` containing exactly:
+
+```text
+ALLOW
+DENY
+UNKNOWN
+DENY
+```
+
+Save it as plain text, not `sample_events.txt.txt`. Run `Get-Content -LiteralPath .\sample_events.txt` to display it. `-LiteralPath` treats the name literally. If the file cannot be found, check `Get-Location` and its extension in File Explorer.
+
+Predict: How many `DENY` lines are there? How many lines are neither `ALLOW` nor `DENY`? The answers are two and one.
+
+## 4. Build a read-only summary
+
+Create `summarize_events.ps1` beside the text file. Type or paste this code, then inspect each line:
+
+```powershell
+$file = '.\sample_events.txt'
+$denied = 0
+$invalid = 0
+
+if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+    Write-Output "Missing practice file: $file"
+    return
+}
+
+foreach ($line in Get-Content -LiteralPath $file) {
+    switch -CaseSensitive -Exact ($line) {
+        'DENY'  { $denied += 1 }
+        'ALLOW' { }
+        default { $invalid += 1 }
+    }
+}
+
+Write-Output "Denied: $denied"
+Write-Output "Invalid: $invalid"
+```
+
+`$file` is a variable holding a fixed path. `Test-Path` checks that the path names a file; `-not` reverses its result. If it is missing, the script prints a message and returns. `Get-Content` reads the lines; `foreach` visits each one. The `switch` compares the line with allowed labels. `-CaseSensitive` makes `deny` different from `DENY`; `-Exact` uses literal matching. `default` counts unexpected labels, including `UNKNOWN`. `+= 1` adds one to a counter. `Write-Output` reports the result. The script does not modify the input file or evaluate its lines as code.
+
+## 5. Run or trace it
+
+First run `Get-ExecutionPolicy`. Execution policy controls whether Windows loads script files; it is a safety feature, **not** a complete security boundary. If your own locally written script is allowed, run `.\summarize_events.ps1`. If your machine blocks it, do **not** change organization policy or run a bypass command. Use the paper trace below, or ask the computer owner or administrator what is permitted. Do not use `Set-ExecutionPolicy` just to finish this lesson.
+
+Expected output:
+
+```text
+Denied: 2
+Invalid: 1
+```
+
+Paper trace: start both counters at zero. `ALLOW` changes neither. First `DENY` makes denied one. `UNKNOWN` makes invalid one. Second `DENY` makes denied two. This trace is a complete no-install alternative for the learning goal.
+
+## Guided practice
+
+In the invented file only, add `DENY` and `OTHER`. Predict `Denied: 3` and `Invalid: 2`, then run or trace the script. Restore the four-line sample. Temporarily rename only this practice file and observe the missing-file message.
+
+## Assignment
+
+Explain in two sentences why a text file from a real incident should not be pasted into a script or treated as commands. Do not upload a screenshot or a real log.
+
+Take the chapter exam after you can explain the file check, loop, exact comparison, and output. Pass at 80% or higher and mark the lesson complete before the current course final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Microsoft Learn: Getting started with PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started) explains opening PowerShell and checking its version.
+- **Bonus:** [Microsoft Learn: about_Execution_Policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies) explains script policy and its limits. Reading it is optional; no policy change is required here.
+
+## Knowledge check
+
+What is the difference between `.ps1` code and `.txt` data? Why does `UNKNOWN` count as invalid? What should you do if the script is blocked by policy?

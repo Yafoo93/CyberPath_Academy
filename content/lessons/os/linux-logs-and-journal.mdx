@@ -1,0 +1,116 @@
+# Read Linux logs and the journal
+
+## Introduction
+
+The previous chapters showed the system's current processes, services, packages, and network settings. A **log** adds a time dimension: it records what a program or system component reported happened. Logs help answer “when did this start?” and “what happened just before the error?” They are evidence to interpret, not an automatic explanation or a verdict.
+
+This chapter reads real logs without changing them. One optional exercise creates a new fictional file in your own practice folder. Logs can contain usernames, addresses, paths, tokens, or application data. Keep real output private. Use the paper exercise if your environment has no journal or you lack access to the relevant entries.
+
+## Learning goals
+
+Explain a log entry's timestamp, source, and message; distinguish file logs from the systemd journal; inspect recent entries without changing the system; narrow a search by time and service; and state the limits of a log-based conclusion.
+
+## 1. What one log entry tells you
+
+Imagine a visitor sign-in book. Each line records a time, a source, and a note. It can help reconstruct events, but an entry may be missing, wrong, delayed, or written by software that does not know the whole story. A Linux log entry often has the same three parts:
+
+```text
+Nov 27 09:14:05 practice-host example-service[321]: connection attempt failed
+| timestamp        | host         | source and PID       | message
+```
+
+This is **fictional**. The timestamp tells you when the logging system recorded the event. The source identifies the program or service that wrote it. The message describes what that source reported. The `321` is an example process ID, not an error code. One failed connection does not prove an attack; it may be an ordinary network or configuration problem. Time zones and clocks matter when comparing entries from two machines.
+
+## 2. File logs and the systemd journal
+
+Some applications write text files, often under `/var/log`. Ubuntu's log tutorial describes several examples, but exact files differ by release and installed services. Do not assume `/var/log/auth.log` or `/var/log/syslog` exists everywhere. The **systemd journal** stores structured entries collected by `systemd-journald`; `journalctl` reads the entries you are allowed to see. The journal may be stored only for the current boot or kept across reboots, depending on configuration.
+
+```text
+application or service -> log file in /var/log, journal, or both
+                                   |
+                         authorized reader
+```
+
+The same event may appear through more than one logging path. A file's existence does not mean it contains every event, and an empty journal query does not prove nothing happened.
+
+## 3. Inspect a practice file without needing system logs
+
+In your own Linux practice directory, create a **new** fictional log file. Check the filename first so you do not overwrite an existing file:
+
+```bash
+cd ~/cyberpath-linux-practice
+pwd
+ls -l practice-events.log
+```
+
+If `practice-events.log` already exists, choose another filename. If `ls` reports “No such file,” the name is available. Then create the harmless example:
+
+```bash
+printf '09:00 example started\n09:02 example warning: retrying\n09:03 example ready\n' > practice-events.log
+cat practice-events.log
+tail -n 2 practice-events.log
+```
+
+`>` **replaces** file contents, so only use it after checking the name and only in your practice folder. `cat` displays all three lines. `tail -n 2` displays the last two lines. This is a fabricated exercise file, not a real system log. It teaches how to read a sequence without exposing private entries. If your practice directory does not exist, use the fictional output in the guided practice below.
+
+## 4. Read recent journal entries where available
+
+If your Linux environment runs systemd, you can ask for a small number of accessible journal entries:
+
+```bash
+ps -p 1 -o comm=
+journalctl -n 10 --no-pager
+```
+
+Run `journalctl` only if the first command prints `systemd` and the command exists. `-n 10` limits the result to ten recent entries; `--no-pager` prints them directly rather than opening a viewer. The command only reads entries your account is permitted to see. A permission message or “no entries” is a valid outcome; **do not add `sudo`** to make this assignment work.
+
+If you have access to a relevant service's logs on an authorized practice machine, `journalctl -u NAME.service -n 10 --no-pager` narrows to that unit. Replace the name with a service visible on **your** machine. Never assume an example service is installed. You can also narrow a query by time with `--since '1 hour ago'`, but your local time and available history affect results. The paper path covers these filters without requiring a service.
+
+## 5. Read severity as a clue
+
+Some journal entries carry a **priority** such as info, warning, or error. `journalctl -p warning -n 10 --no-pager` asks for recent entries at warning priority **and more severe**. It does not necessarily show every important event; software may assign priorities inconsistently or fail before logging. Conversely, a warning can be routine. Keep the event's context, neighboring entries, and affected service in mind.
+
+For a beginner investigation, narrow gradually: identify the symptom and time, inspect a short recent window, then filter by the likely service. Record your observation in words. Do not delete logs to make an error disappear, and do not treat the absence of entries as proof that a system is safe.
+
+## Worked example: a service did not start
+
+Ravi sees a service status of `failed` at 09:15. A fictional journal line at 09:14 says “configuration file not found.” What can Ravi infer? The service reported a missing configuration file shortly before its failed state. That is a useful lead to inspect the expected path and deployment steps. It is not proof that a person deleted the file, and Ravi should not change production configuration without authorization. Another service or a clock mismatch could complicate the timeline.
+
+## Guided practice
+
+Use this fictional sequence:
+
+```text
+09:00 service-A: starting
+09:01 service-A: warning: retrying connection
+09:03 service-A: ready
+```
+
+1. Which entry is latest?
+2. Does the warning alone prove the service stayed broken?
+3. Why would `tail -n 2` omit the first line?
+4. Which `journalctl` option limits output to ten recent entries?
+5. Why might another learner see fewer journal entries than an administrator?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The 09:03 ready entry is latest. The warning shows a retry at 09:01, but the later entry suggests the service recovered; a live status check would add context. <code>tail -n 2</code> selects the final two lines. <code>-n 10</code> limits the journal output. Journal access depends on the account's permissions, so learners may see only a subset.</p>
+</details>
+
+## Independent assignment
+
+Read the fictional sequence or create the practice file above. Write a two-sentence incident note: one sentence stating **what the entries actually show**, and one sentence stating **what you would check next**. If you have systemd, optionally inspect up to ten accessible journal entries and privately note one source and timestamp. Do not submit raw logs, screenshots, account names, addresses, or paths from a real system.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu Viewing and monitoring log files** tutorial gives a beginner tour of log locations and file-reading tools. Its named files are examples, not a guarantee for every system. The optional **Ubuntu `journalctl` manual** explains the journal filters used here. The exam tests interpretation and safe reading, not memorization of every log file.
+
+## Knowledge check
+
+1. Which parts of a log entry answer when, where, and what?
+2. Why may the journal and `/var/log` show different information?
+3. What does `journalctl -n 10 --no-pager` do?
+4. Can one warning or missing entry prove an attack did or did not happen?
+5. Why should real logs stay private?
+
+Next we will learn SSH as a controlled way to connect to another machine, starting with identity and trust checks.

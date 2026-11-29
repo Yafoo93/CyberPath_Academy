@@ -1,0 +1,96 @@
+# Network time: keep clocks useful
+
+## Introduction
+
+Imagine two Linux systems recording the same incident. One log says 10:02; the other says 09:55. Which event happened first? You cannot answer from those timestamps alone until you know whether the clocks and time zones agree. **Network Time Protocol (NTP)** helps computers keep their clocks aligned over a network. In this chapter you will use that idea to read logs carefully and understand why a badly wrong clock can affect certificate checks.
+
+The exercise uses fictional logs. It does not require installing a time service or changing your computer's clock. If you have an Ubuntu system you own, an optional read-only observation appears below.
+
+## Learning goals
+
+Explain why clock synchronization matters; distinguish clock time, time zone, offset, drift, and network delay; trace a simple NTP client request; interpret a read-only synchronization status; and avoid treating one timestamp as proof of event order.
+
+## 1. Separate the clock from its display
+
+A computer maintains a system clock. A **time zone** changes how that time is displayed to a person. For example, 10:00 UTC and 15:30 at UTC+05:30 describe the **same instant**. Changing the time zone label does not repair a clock that is seven minutes wrong.
+
+```text
+Same instant: 10:00 UTC = 15:30 UTC+05:30
+Wrong clock: machine says 10:07 UTC when real time is 10:00 UTC
+```
+
+An **offset** is the difference between a machine's clock and a reference. A clock **drifts** when that difference grows over time. Network messages also take time to travel, so a client cannot simply copy a server's displayed time without considering delay. NTP client software estimates the difference and adjusts the local clock carefully. You do not need to calculate its full algorithm for this lesson.
+
+## 2. Follow a basic NTP exchange
+
+An NTP client asks an approved time server for timing information. Conventional NTP uses UDP destination port 123. The client compares the timing information with its own observations, estimates offset and delay, and adjusts its clock over repeated exchanges.
+
+```text
+Client clock -> UDP request to time server:123
+Client clock <- timing response from server
+Client estimates offset and delay -> keeps clock aligned
+```
+
+The server does not directly set the client's clock by remote command. The local time service decides how to adjust it. One reply also does not prove perfect accuracy; a reliable service watches time over multiple exchanges. An unreachable server, unsuitable source, or incorrect configuration can prevent useful synchronization.
+
+## 3. Why cyber learners need accurate time
+
+**Incident timelines:** Logs from a laptop, router, and server are easier to compare when their clocks are synchronized and their time zones are recorded. A timestamp is evidence of what a machine recorded, not by itself proof of the exact real-world instant.
+
+**Certificate checks:** TLS certificates have validity periods. If a device's clock is far outside the correct time, browser validation may fail even when the certificate and site have not changed. A certificate warning still needs investigation; do not bypass it just because the clock is a possible cause.
+
+**Automation and operations:** Jobs scheduled for a time, access logs, and alerts can become confusing when clocks disagree. The useful goal is a known, monitored time source and clear time-zone handling, not manually forcing every machine's clock to look the same on screen.
+
+## 4. Read status without changing anything
+
+On a systemd-based Ubuntu machine you are authorized to inspect, `timedatectl status` displays local time, universal time, time zone, and synchronization indicators. It is a **read-only status check** when used without configuration arguments:
+
+```bash
+timedatectl status
+```
+
+Look for a line such as `System clock synchronized: yes`, but do not overread it. It describes the system's current reported status; it does not certify every old log entry or guarantee that all other devices agree. Ubuntu versions can use different time clients, such as chrony or systemd-timesyncd. This chapter does not depend on one being installed. If `timedatectl` is unavailable, use the fictional status and logs below.
+
+Do not run `timedatectl set-time`, install a daemon, or edit time-server configuration for this exercise. Changing time on a shared machine can affect jobs, logs, and certificate checks.
+
+## 5. Work a two-host timeline
+
+Fictional incident: a web server logs a failed login at `10:02 UTC`. A laptop logs a browser request at `15:31 UTC+05:30`. Convert the laptop time: `15:31 - 05:30 = 10:01 UTC`. If both clocks are accurate, the browser request preceded the failed login by one minute. But the laptop status says its clock may be two minutes fast. Its event could have happened near `09:59 UTC` instead. You can say the records are **consistent with** a request before the failure, but you should record the clock uncertainty before claiming exact order or cause.
+
+```text
+Web server: 10:02 UTC                 (clock status known)
+Laptop:    15:31 UTC+05:30 = 10:01 UTC (clock possibly +2 minutes)
+```
+
+Now imagine a third system recorded `10:00 UTC` but has no synchronization status. Place it on a draft timeline with a question mark. Do not silently treat its time as authoritative. Gather time-source and offset information, and note the time zone of every record.
+
+## 6. Know the security boundary
+
+Ordinary NTP is a time synchronization protocol, not a blanket guarantee that the time source is authenticated. A deployment should use an approved source and consider protections such as Network Time Security (NTS) where supported. NTS is a later operational topic; you do not need to configure it here. The practical beginner habit is to inspect status, record uncertainty, and ask who controls the time source before relying on timestamps for a serious conclusion.
+
+## Guided practice
+
+1. Are `08:00 UTC` and `13:30 UTC+05:30` the same instant?
+2. A machine is seven minutes fast. Is changing its displayed time zone a fix?
+3. What does a single `System clock synchronized: yes` report tell you, and what does it not prove?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>1: yes. 2: no; a time zone changes display, while the clock offset remains. 3: it reports the local system's current synchronization state; it does not prove every historical event or another device's clock was accurate.</p>
+</details>
+
+## Independent assignment
+
+Make a table for the fictional three-system case with columns **system**, **recorded time**, **time zone**, **converted UTC**, **clock uncertainty**, and **safe conclusion**. Write a two-sentence incident note that distinguishes observed timestamps from a claimed event order. The paper route is complete. Do not submit real system logs, hostnames, or private user data.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu: About time synchronization** page explains NTP's purpose and why client software must account for network delay. Read its overview and “How time synchronization works.” The linked **Ubuntu: Synchronize time using chrony** page is optional bonus reading for status examples. It also contains configuration steps, which are **not** part of this lesson. CyberPath's original timeline contains everything assessed.
+
+## Knowledge check
+
+1. How is a wrong clock different from a different time zone?
+2. What does an NTP client estimate before adjusting time?
+3. Which conventional transport and port does NTP use?
+4. Why can an inaccurate clock confuse TLS certificate checks?
+5. Why should two log timestamps be compared with clock uncertainty noted?

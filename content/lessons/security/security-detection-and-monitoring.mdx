@@ -1,0 +1,109 @@
+# Security detection and monitoring: read the signal carefully
+
+## Why this matters
+
+Good prevention can fail. A school needs a way to notice unusual activity, ask what happened, and respond. Yet an alert is not the same as proof: a learner who mistypes a password may trigger the same rule as someone guessing credentials. This chapter teaches how logs, IDS, IPS, and SIEM help people investigate without jumping to conclusions.
+
+The practice uses a fictional timeline. You will not install a monitoring product, inspect private logs, or capture network traffic.
+
+## Learning goals
+
+Explain what events and alerts are; compare IDS and IPS; describe the role of a SIEM; distinguish false positives from false negatives; and make a cautious first triage decision from a small timeline.
+
+## 1. Start with an event
+
+An **event** is something a system records, such as “sign-in failed,” “file read,” or “service restarted.” A **log** is a collection of recorded events. Useful entries may include time, system, account, action, result, and a source identifier. Logs can be incomplete, and their timestamps depend on clocks and time zones, as you learned in Networking Foundations.
+
+```text
+10:00 UTC  portal  learner-A  sign-in failed
+10:01 UTC  portal  learner-A  sign-in failed
+10:02 UTC  portal  learner-A  sign-in succeeded
+```
+
+These three fictional lines show a pattern, but do not reveal the person at the keyboard. It could be a learner correcting a typo, an automated retry, or an unauthorized attempt. More context is needed.
+
+## 2. Turn events into alerts carefully
+
+A **detection rule** looks for a pattern worth attention. For example, several failed sign-ins within a short period might raise an **alert**. The rule helps humans find important events among many ordinary records. The alert is a lead for investigation, not a final verdict.
+
+A **false positive** is an alert on benign activity. A **false negative** is harmful activity that the rule misses. Tuning a rule to reduce noisy alerts can increase missed events if done carelessly. Good monitoring requires suitable data, relevant rules, and human review.
+
+### Make a prediction
+
+If no alert appears after a suspicious event, have you proved that no harm occurred?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. The needed event might not have been logged, the rule might not cover it, or the alert might be delayed. No alert is limited evidence, not proof of safety.</p>
+</details>
+
+## 3. IDS and IPS: observe versus act
+
+An **intrusion detection system (IDS)** observes traffic or host activity and alerts when it matches a suspicious pattern. An **intrusion prevention system (IPS)** can also take an action, such as blocking matched traffic. Both depend on placement, visibility, rules, and updates. A network sensor may not see traffic inside an encrypted application exchange; a host sensor may see different details.
+
+```text
+Traffic → IDS observes → alert for review
+Traffic → IPS inspects → allow or block based on policy
+```
+
+The diagram shows the main distinction: a detection alert does not itself block the traffic; a prevention action can. A false positive in an IPS can interrupt legitimate traffic, so changes to blocking rules need testing and monitoring. Neither tool alone replaces secure configuration, access control, or backups.
+
+## 4. SIEM: connect records from many places
+
+**Security information and event management (SIEM)** is a way to collect, search, correlate, and alert on security-relevant records from multiple sources. Imagine a portal log showing a successful sign-in, a server log showing many file reads, and an account log showing an MFA reset. Looking at one source alone may miss the sequence. A SIEM can bring them together for an analyst.
+
+```text
+Portal log ─┐
+Server log ─┼─→ SIEM collection and rules ─→ analyst reviews evidence
+MFA log ────┘
+```
+
+This is a workflow diagram, not a promise that a SIEM understands every event. If a source does not send logs, clocks disagree, a rule is poorly designed, or records are too short-lived, the picture can be misleading. The analyst must consider data quality and privacy.
+
+## 5. Triage a fictional timeline
+
+Consider these invented events. All times are UTC and the clocks are synchronized for this exercise.
+
+```text
+09:00  portal   learner-A  failed sign-in
+09:01  portal   learner-A  failed sign-in
+09:03  portal   learner-A  successful sign-in
+09:04  portal   learner-A  opened own course page
+09:05  portal   learner-A  attempted learner-B result read → denied
+```
+
+The denied result read merits investigation because learner A should not access learner B's private result. But the log does not prove malicious intent; a copied link, browser mistake, or probing could explain it. A careful note says **what happened** (“the server denied a cross-user read”) and **what remains unknown** (“why the request was made”). Review related events and follow the organization's response process. Do not open another learner's result to “check” it.
+
+## 6. Preserve context and privacy
+
+Record the time zone, source system, rule that fired, and uncertainty. Limit access to real logs because they can contain account identifiers, addresses, and sensitive activity. For training, use fictional or properly sanitized data. Avoid uploading raw workplace logs, private captures, session tokens, or passwords. A later incident response chapter will cover escalation and evidence handling in more depth.
+
+## Guided practice
+
+Using the fictional timeline above:
+
+1. Which lines are raw events, and which could trigger an alert?
+2. What does the denied read prove? What does it not prove?
+3. Give one possible false-positive explanation for a “multiple failures” rule.
+4. What additional **authorized** context would help you decide whether to escalate?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>All five lines are events. The sign-in pattern and denied cross-user read could trigger alerts. The final line proves the server denied a request by learner A for B's result, not why A tried. The failures may be simple password typos. Authorized session, account, and access logs could help; the analyst should follow the response process rather than accessing B's private result without a need.</p>
+</details>
+
+## Independent assignment
+
+Write a five-line **fictional** log timeline for a community library. Include one alert that turns out to be benign and one event that deserves further review. For each, state what is observed, what is inferred, and what remains unknown. Use invented identifiers only; do not export real logs.
+
+## Supporting and bonus reading
+
+The linked **Microsoft: What is SIEM?** page gives a beginner explanation of central log collection and correlation. Read its definition and main functions. The linked **Cisco IDS/IPS profile guide** is optional bonus reading for the detection versus blocking distinction. The original timeline contains everything assessed in this chapter.
+
+## Knowledge check
+
+1. Why is an alert a lead rather than proof of an incident?
+2. How does an IPS differ from an IDS in prevention mode?
+3. What can a SIEM combine that a single log cannot show?
+4. What are false positives and false negatives?
+5. Why must time zones, clock quality, and privacy be considered during triage?

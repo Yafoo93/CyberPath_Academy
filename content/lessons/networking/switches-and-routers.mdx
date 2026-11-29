@@ -1,0 +1,77 @@
+# Switches and routers
+
+## Introduction
+
+Two computers can share a room but belong to different networks. Two computers can be far apart yet exchange packets through routers. The important question is how a frame moves on a local link and how a packet moves between networks. This lesson connects the subnet and layer ideas you have already learned.
+
+## Lesson goals
+
+You should be able to explain what an Ethernet switch does with MAC addresses, what a router does with IP addresses, why a host uses a default gateway, and how VLANs can separate local networks.
+
+## 1. The local journey: frames and MAC addresses
+
+An Ethernet network sends **frames** across a local link. Each network interface has a **MAC address** used for local delivery. A basic Ethernet switch has ports for devices and learns which source MAC addresses it sees on which ports. It builds a forwarding table from those observations. When it knows the destination MAC's port, it sends the frame there rather than to every port.
+
+When the destination is unknown, a switch may **flood** the frame within the relevant VLAN so it can reach the destination. It also forwards appropriate broadcast frames within that local broadcast domain. These are normal behaviors, not proof that the switch is malfunctioning.
+
+A MAC address is for the current link; an IP address identifies the network destination across links. The same packet can be carried inside different link-layer frames as it travels through routers.
+
+## 2. The inter-network journey: routers and IP addresses
+
+A **router** connects IP networks. It reads a packet's destination IP address and consults a **routing table** to select an outgoing interface or next hop. A host also has routing information. For a destination outside its local subnet, it normally sends the packet to a configured default gateway, which is an IP address on its own local subnet.
+
+The host does not “send to the internet” as one magical step. It sends to the next router. That router may deliver the packet directly to a connected network or send it to another router. Routing is the work of choosing each next step.
+
+## 3. Work through two LANs
+
+Consider these two ordinary `/24` networks:
+
+```text
+LAN A: 192.168.10.0/24                  LAN B: 192.168.20.0/24
+Host A: 192.168.10.10                   Host B: 192.168.20.10
+Gateway A: 192.168.10.1                 Gateway B: 192.168.20.1
+          └──────── router with one interface in each LAN ────────┘
+```
+
+Host A calculates that `192.168.20.10` is outside `192.168.10.0/24`. It sends the IP packet toward its gateway at `192.168.10.1`. On LAN A, the Ethernet frame is addressed to the router's local MAC address, but the packet's destination IP is still `192.168.20.10`. The router receives the frame, reads the IP destination, and forwards the packet through its LAN B interface. It creates a suitable new local frame for LAN B. Host B's reply follows a route back, usually through its own gateway.
+
+If Host A can reach another device on LAN A but cannot reach Host B, the local switch may be working. Check Host A's mask and gateway, the router's interfaces and routes, and Host B's address, gateway, and firewall. Do not blame one device before gathering evidence.
+
+## 4. What a VLAN changes
+
+A **VLAN** makes a switch treat selected ports or traffic as separate logical local networks. Two hosts may plug into the same physical switch yet be in different VLANs. A basic switch does not forward ordinary local frames freely between those VLANs. Each VLAN is commonly assigned its own IP subnet. To communicate between them, a router or a switch with routing capability performs **inter-VLAN routing** under the network's policy.
+
+The word “switch” alone does not tell you every feature a device has. Some switches also route. In this beginner lesson, “switching” means local Ethernet forwarding and “routing” means moving packets between IP networks.
+
+## 5. Learn to ask the right troubleshooting question
+
+- **Only one device cannot reach its local neighbor:** Check its link, address, mask, and local switch connection.
+- **Local neighbors work, but another subnet fails:** Check the default gateway and routing path.
+- **Two hosts are on the same physical switch but cannot communicate:** Check whether they are in separate VLANs, then confirm addresses and policy.
+- **A router forwards one way but replies fail:** Check the return route and host gateway, not only the forward path.
+
+These are starting points. A firewall or access rule can also block communication even when switching and routing are correct.
+
+## Guided practice
+
+Draw Host A, a switch, a router, another switch, and Host B using the two-LAN example. Label each host's address and gateway. Draw one arrow for Host A's frame to the router and a second for the router's frame to Host B. What stays the same at the IP layer, and what changes at the link layer?
+
+<details>
+  <summary>Show the key idea</summary>
+  <p>The packet is still intended for Host B's IP address, <code>192.168.20.10</code>. The local frame used on LAN A is addressed to the router's LAN A interface. The router then creates a frame suitable for LAN B. Link-layer addressing changes at the router.</p>
+</details>
+
+## Independent assignment
+
+Sketch two hosts plugged into the same switch but assigned to different VLANs and IP subnets. Explain why a routing function is still needed for them to exchange IP traffic. Then list three settings you would inspect if the communication failed. This paper exercise is enough; do not change a real workplace switch.
+
+## Knowledge check
+
+1. What does a basic Ethernet switch learn from source MAC addresses?
+2. Which address does a router use to choose a path between IP networks?
+3. Why must Host A's default gateway be reachable on LAN A?
+4. Can two VLANs be separated on one physical switch? What joins them when communication is allowed?
+5. Why does local connectivity not prove that routing to another subnet works?
+
+The next lesson explains two services that make networks easier to use: DHCP for configuration and DNS for names.
+

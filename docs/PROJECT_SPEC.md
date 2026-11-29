@@ -7,9 +7,13 @@ A self-paced, beginner-to-advanced cybersecurity academy combining the approacha
 CyberPath Academy uses violet and white as its primary brand colors. Violet should provide the recognizable brand accent, while white should keep learning surfaces clear and readable. The interface must use accessible contrast ratios and may introduce neutral shades and semantic success, warning, error, and information colors where needed; these supporting colors must not replace the violet-and-white identity.
 
 ## Core experience
+Teaching should prioritize clarity and a gentle learning curve. When accurate resources cover the same objective, prefer the one that explains it most simply for the learner's current stage.
+
+Lessons should feel inviting and active. Use relevant pictures, diagrams, demonstrations, and brief hands-on challenges when they improve understanding. Provide accessible text alternatives, and never rely on a visual alone to convey required information.
+
 1. A learner signs up, signs in, and sees their dashboard, roadmap, progress and next lesson.
 2. Course > module > chapter > lesson, with explicit prerequisites and ordered progression.
-3. Lesson contains objectives, original plain-language explanation, analogy, correct technical detail, examples, diagrams, optional video links, reading resources, knowledge checks, and labs where appropriate.
+3. Lesson contains objectives, original plain-language explanation, analogy, correct technical detail, examples, diagrams, selected reading or video resources, knowledge checks, and labs where appropriate. Place resources after the main explanation. Clearly distinguish core supporting resources, optional bonus reading, and short required reading or watching assignments for important adjacent topics that do not need a full lesson.
 4. Exam has question bank, randomized selection, server-side grading, explanations and retakes. Default pass 80%.
 5. Completion requires a passed exam and any mandatory lab gate. For MVP Packet Tracer labs, the learner confirms the required observed outputs, and the server records a learner-confirmed checklist before unlocking; this does not independently validate the `.pkt` file.
 6. Progress and attempts persist across devices.
@@ -19,6 +23,8 @@ CyberPath Academy uses violet and white as its primary brand colors. Violet shou
 
 ## MVP scope
 Authentication and learner registration; dashboard; roadmap; course and lesson navigation; original introductory Fundamental IT Skills and Operating Systems lessons before one fully written networking chapter; links to vetted resources; a 10-question exam; a Packet Tracer lab rubric; persistent attempts and unlock logic; one demonstrative Network+ preparation recommendation using rule-based readiness; responsive UI.
+
+Linux is a substantial part of the Operating Systems course, not a passing mention. The introductory MVP lesson is only a starting point; curriculum expansion will teach Linux use, administration, troubleshooting, and security through guided practice before expecting Linux fluency in later cyber pathways.
 
 ## Deferred
 Public paid academy, instructor marketplace, live cloud labs, in-browser VMs, automatic grading of Packet Tracer binary files, AI-generated grading, uploaded video storage, certificate accreditation, and automated external exam bookings.

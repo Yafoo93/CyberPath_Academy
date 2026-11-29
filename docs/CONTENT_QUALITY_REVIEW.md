@@ -1,0 +1,62 @@
+# Lesson quality review
+
+The teaching template in `curriculum/CURRICULUM_MAP.md` is the review standard. A structural check of the 50 published MDX lessons on 2026-11-28 found that each file has a learning-goal section, guided practice, an independent assignment or exercise, and a knowledge check. The lesson page places database-backed supporting and bonus resources after the original lesson; some older MDX files therefore have no separate resource heading.
+
+This structural check is only a starting point. It does not prove that a beginner can follow every explanation, that calculations show every step, that a visual has a useful text equivalent, or that a linked resource is still the clearest available choice. Keep the broader content-quality checklist open until those reviews are done lesson by lesson.
+
+## Review one lesson as a newcomer
+
+1. Read the lesson in curriculum order. List any term used before it is defined and any step that assumes an unstated tool or prior skill.
+2. Perform the worked example using only the stated inputs. Confirm the expected result and the written alternative when a tool is unavailable.
+3. Check that guided practice leads into an independent assignment, then verify every assessed question is answerable from the original explanation.
+4. Check diagrams, screenshots, and demonstrations for a text equivalent. Confirm that external supporting and bonus resources appear after the explanation and remain optional unless a required assignment says otherwise.
+5. Open each exact external link, record its review date, and verify its topic, access conditions, and usefulness. If no suitable resource is found, ask the project owner to help locate one rather than publishing a guessed link.
+6. Record the reviewed lesson and any fixes in the development checklist. A heading alone does not complete this review.
+
+The 2026-11-28 pass clarified the guided practice and assignment headings in JavaScript Data and Safe Output, PowerShell Scripting for Security, and Incident Response Basics. Their existing exercises and assessments did not change.
+
+## Reviewed lesson: Hardware and Troubleshooting
+
+Reviewed on 2026-11-28 against the ten original chapter questions. The lesson now defines the application and operating system before using them together; shows the storage-to-RAM-to-CPU journey in a text diagram; introduces DNS and gateway before the website example; and walks through an observation, hypothesis, and safe check using invented data. The independent assignment gives Windows, macOS, and Ubuntu routes plus a paper alternative and avoids requiring a storage type when the device does not show it. The chapter questions remain answerable from the original lesson.
+
+Platform-specific supporting guides were checked at their exact pages on 2026-11-28: Microsoft Support's Windows device information, Apple's System Information User Guide, and Ubuntu Help's hardware information page. They appear as reviewed supporting resources after the lesson. The existing IBM storage page remains optional bonus reading.
+
+## Reviewed lesson: Wireless Connections
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now distinguishes a Wi-Fi network name from its password, a Bluetooth pairing from a current connection, and a local wireless link from later network and internet steps. It adds a phone-to-website and phone-to-printer worked journey, a text troubleshooting flow for headphones, and a three-question format for the independent assignment. The exercise remains possible without wireless equipment or changing settings.
+
+The exact Cisco Wi-Fi, Microsoft Bluetooth pairing, and NFC Forum pages were opened and checked on 2026-11-29. They remain supplemental to the original explanation. No exam questions changed.
+
+## Reviewed lesson: Software Basics
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now defines file-type registration and background services before using them in an installation decision. It expands the fictional PDF case into a six-step decision path with a text diagram and gives a clear observation-only guided exercise. The independent assignment asks learners to apply those steps and distinguish an installation from a backup. No installation is required.
+
+The exact Microsoft installation and Australian Cyber Security Centre update pages were opened on 2026-11-29. Apple's app-download page appeared in official search results but returned a rate-limit response when opened, so its earlier 2026-11-27 review date was retained. Recheck it directly when access is available; do not present it as newly verified.
+
+## Reviewed lesson: Virtualization Basics
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now works through a fictional 8 GB host and 4 GB guest memory budget, separates the installer ISO from the guest's virtual disk, clarifies snapshot and backup limits, and shows typical NAT, bridged, and host-only paths in text. Its guided and independent exercises ask the learner to label those parts without installing a VM. The next Linux lesson is linked for later step-by-step setup.
+
+The exact IBM virtualization overview and Oracle VirtualBox 7.2 VM-creation pages were opened on 2026-11-29. They remain supplemental; Oracle's setup page is optional and does not require the learner to install a VM in this chapter.
+
+## Reviewed lesson: Files, Terminals, and Permissions
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now traces absolute and relative paths in a text diagram, gives a first-terminal opening route and paper alternative, checks the practice folder before creation, separates the PowerShell parent/subfolder commands, breaks down a sample Linux permission string, and traces a missing-path error one check at a time. The independent exercise gives platform-specific inspection steps without changing permissions or removing files.
+
+The exact Ubuntu command-line tutorial was opened on 2026-11-29. Its first terminal and navigation sections fit this chapter; later sections are optional and not needed for the exam.
+
+## Reviewed lesson: Linux First Steps
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now checks the practice folder before any write, distinguishes the setup and location-changing commands from read-only inspection, explains each `printf` newline, shows expected and variable outputs for `cat`, `file`, and `ls`, and traces both a matching and nonmatching `grep` search. The independent exercise now walks the learner from invented input to predicted outputs while requiring them to choose their own lines and search word. A paper route remains available.
+
+The exact Ubuntu command-line tutorial was opened again on 2026-11-29. Its opening and file-navigation sections support this chapter; later commands are optional.
+
+## Reviewed lesson: Linux Users and Permissions
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now shows how Linux selects owner, group, or others bits, works through numeric `600` and `755`, and gives before/after permission strings and a `cat` check for the one-file `chmod` exercise. It tells learners to stop if the file is not theirs and keeps a paper route for learners without Linux. The Ubuntu supporting tutorial was opened on 2026-11-29; its users, groups, and permissions section supports this lesson, while its VM, administrator, and removal commands are outside this exercise.
+
+## Reviewed lesson: Linux Processes and Services
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now traces a `ps` process from launch to exit, shows how to find its parent using PID and PPID columns, gives a two-refresh `top` observation, and breaks a fictional service status into loaded, active, enabled, and Main PID meanings. It gives a paper route if systemd is absent and keeps all live commands read-only. The exact Ubuntu `ps` and `systemctl` manpages were opened on 2026-11-29. The main reading is scoped to `ps` Description and Examples; the optional reading is scoped to `systemctl` list-units and status.
+
+The remaining 42 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

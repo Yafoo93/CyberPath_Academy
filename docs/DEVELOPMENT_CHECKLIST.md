@@ -96,43 +96,44 @@ The first working release is complete when a learner can:
 
 ### Database connection
 
-- [ ] Create a Neon PostgreSQL development database or document a compatible local PostgreSQL option.
-- [ ] Add placeholder `DATABASE_URL` configuration to `.env.example`.
-- [ ] Configure Prisma for serverless-safe database access.
-- [ ] Ensure Prisma is initialized once and safely reused during development.
-- [ ] Document how development, test, preview, and production databases are separated.
+- [x] Create a Neon PostgreSQL development database or document a compatible local PostgreSQL option.
+- [x] Add placeholder `DATABASE_URL` configuration to `.env.example`.
+- [x] Configure Prisma for serverless-safe database access.
+- [x] Ensure Prisma is initialized once and safely reused during development.
+- [x] Document how development, test, preview, and production databases are separated.
 
 ### Core learning schema
 
-- [ ] Create the `User` model and required Auth.js adapter models.
-- [ ] Create `Path`, `Course`, `Module`, `Chapter`, and `Lesson` models.
-- [ ] Create parent-scoped slug and ordering constraints.
-- [ ] Create the `Prerequisite` model.
-- [ ] Prevent self-referencing prerequisites.
-- [ ] Add a strategy for detecting prerequisite cycles.
-- [ ] Create the `Resource` model.
-- [ ] Create the initial `LessonProgress` model.
-- [ ] Add indexes for foreign keys, slugs, ordering, user progress, and common reads.
+- [x] Create the `User` model and required Auth.js adapter models.
+- [x] Create `Path`, `Course`, `Module`, `Chapter`, and `Lesson` models.
+- [x] Create parent-scoped slug and ordering constraints.
+- [x] Create the `Prerequisite` model.
+- [x] Prevent self-referencing prerequisites.
+- [x] Add a strategy for detecting prerequisite cycles.
+- [x] Create the `Resource` model.
+- [x] Create the initial `LessonProgress` model.
+- [x] Add indexes for foreign keys, slugs, ordering, user progress, and common reads.
 
 ### Seed data
 
-- [ ] Seed a Cybersecurity Foundations path.
-- [ ] Seed original introductory Fundamental IT Skills and Operating Systems lessons before networking.
-- [ ] Seed the Networking Foundations course hierarchy.
+- [x] Prepare a Cybersecurity Foundations path seed record.
+- [x] Prepare original introductory Fundamental IT Skills and Operating Systems lessons before networking.
+- [x] Prepare the Networking Foundations course hierarchy seed records.
 - [ ] Seed one complete networking chapter.
-- [ ] Seed ordered lessons and prerequisite relationships.
-- [ ] Seed curated resource metadata with review dates.
-- [ ] Make the seed process idempotent.
-- [ ] Ensure seed data contains no fake claims or real credentials.
+- [x] Prepare ordered lesson and prerequisite seed records.
+- [x] Seed curated resource metadata with review dates.
+- [x] Make the seed process idempotent.
+- [x] Ensure seed data contains no fake claims or real credentials.
 
 ### Migration and database tests
 
-- [ ] Create and apply the initial Prisma migration.
-- [ ] Run the seed successfully against a clean database.
-- [ ] Run the seed twice without duplicate records.
-- [ ] Test hierarchy ordering.
-- [ ] Test slug uniqueness within the correct parent scope.
-- [ ] Test prerequisite validation.
+- [x] Create the initial Prisma migration with prerequisite database guards.
+- [x] Apply the initial Prisma migration to a fresh development database.
+- [x] Run the seed successfully against a clean database.
+- [x] Run the seed twice without duplicate records.
+- [x] Test hierarchy ordering.
+- [x] Test slug uniqueness within the correct parent scope.
+- [x] Test prerequisite validation.
 
 ### Result
 
@@ -144,32 +145,35 @@ The first working release is complete when a learner can:
 
 ### Authentication
 
-- [ ] Select and document a supported Auth.js provider.
-- [ ] Configure Auth.js without inventing provider credentials.
-- [ ] Add placeholder auth variables to `.env.example`.
-- [ ] Create the sign-in page.
-- [ ] Create a learner registration page and validated account-creation action.
-- [ ] Prevent duplicate accounts and restrict user-controlled role fields.
-- [ ] Create the sign-out action.
-- [ ] Persist sessions securely.
-- [ ] Configure secure cookie behavior for production.
+- [x] Select and document a supported Auth.js provider.
+- [x] Configure Auth.js without inventing provider credentials.
+- [x] Add placeholder auth variables to `.env.example`.
+- [x] Create the sign-in page.
+- [x] Create a learner registration page and validated account-creation action.
+- [x] Prevent duplicate accounts and restrict user-controlled role fields.
+- [x] Create the sign-out action.
+- [x] Persist sessions securely using Auth.js JWT cookies; local sign-in and sign-out flow confirmed.
+- [x] Configure secure cookie behavior for production.
 - [ ] Handle authentication errors without leaking account details.
 
 ### Authorization
 
-- [ ] Add reusable server-side session checks.
-- [ ] Protect learner routes that require authentication.
-- [ ] Protect every write on the server.
-- [ ] Prevent one learner from reading or changing another learner's progress.
-- [ ] Define learner and administrator roles without trusting client-supplied roles.
-- [ ] Validate redirect destinations to prevent open redirects.
-- [ ] Add rate limiting to authentication writes as feasible for the deployment architecture.
+- [x] Add reusable server-side session checks.
+- [x] Protect the initial learner dashboard route with authentication.
+- [x] Validate and execute the current registration and authentication writes on the server.
+- [ ] Enforce server-side authorization on future learner progress and assessment writes.
+- [x] Keep the current dashboard progress read scoped to the signed-in learner.
+- [ ] Prevent one learner from changing another learner's progress once progress writes exist.
+- [x] Define learner and administrator roles without trusting client-supplied roles.
+- [x] Use fixed server-side redirect destinations so user input cannot create open redirects.
+- [x] Add database-backed per-email limits to sign-in and registration attempts.
 
 ### Tests
 
-- [ ] Test authenticated access to protected pages.
-- [ ] Test anonymous users are redirected appropriately.
-- [ ] Test unauthorized users cannot access another user's records.
+- [x] Test authenticated access to the protected dashboard.
+- [x] Test anonymous users are redirected appropriately.
+- [x] Test the dashboard progress read with two isolated synthetic learner records.
+- [ ] Test future progress and assessment write routes for cross-user access.
 - [ ] Test server actions and route handlers reject missing sessions.
 - [ ] Test role restrictions for administrative operations.
 
@@ -183,26 +187,26 @@ The first working release is complete when a learner can:
 
 ### Shared UI
 
-- [ ] Create an accessible violet-and-white brand palette with documented primary, hover, active, subtle, surface, and foreground tokens.
-- [ ] Add neutral shades and semantic success, warning, error, and information colors without weakening the violet-and-white identity.
+- [x] Create an accessible violet-and-white brand palette with documented primary, hover, active, subtle, surface, and foreground tokens.
+- [x] Add neutral shades and semantic success, warning, error, and information colors without weakening the violet-and-white identity.
 - [ ] Verify text, controls, links, focus indicators, and status states meet WCAG contrast requirements.
 - [ ] Create accessible design tokens for typography, spacing, borders, shadows, and focus states.
 - [ ] Create reusable buttons, links, form controls, cards, alerts, badges, and progress indicators.
-- [ ] Create loading, empty, error, and not-found states.
-- [ ] Create a responsive application shell.
-- [ ] Create desktop navigation.
-- [ ] Create keyboard-accessible mobile navigation.
-- [ ] Add skip navigation and visible focus styles.
+- [x] Create loading, empty, error, and not-found states for the current learning routes.
+- [x] Create a responsive application shell.
+- [x] Create desktop navigation.
+- [x] Create keyboard-accessible mobile navigation.
+- [x] Add skip navigation and visible focus styles.
 - [ ] Respect reduced-motion preferences.
 
 ### Main routes
 
-- [ ] Create `/` with a clear description and sign-in/continue action.
-- [ ] Create `/dashboard`.
-- [ ] Create `/roadmap`.
-- [ ] Create `/courses/[courseSlug]`.
-- [ ] Create `/learn/[lessonSlug]` or the chosen nested lesson route.
-- [ ] Create accessible breadcrumbs for the learning hierarchy.
+- [x] Create `/` with a clear description and sign-in/continue action.
+- [x] Create `/dashboard`.
+- [x] Create `/roadmap`.
+- [x] Create `/courses/[courseSlug]`.
+- [x] Create `/learn/[lessonSlug]` or the chosen nested lesson route.
+- [x] Create accessible breadcrumbs for the learning hierarchy.
 
 ### Responsive and accessibility checks
 
@@ -222,12 +226,12 @@ The first working release is complete when a learner can:
 
 ### Roadmap
 
-- [ ] Read roadmap data from PostgreSQL in a Server Component.
-- [ ] Display stages, courses, modules, chapters, and lessons in pedagogical order.
+- [x] Read roadmap data from PostgreSQL in a Server Component.
+- [x] Display stages, courses, modules, chapters, and lessons in pedagogical order.
 - [ ] Show locked, available, in-progress, and completed states.
 - [ ] Show prerequisite information for locked content.
-- [ ] Ensure the roadmap is a curriculum navigator, not a copy of roadmap.sh's interface.
-- [ ] Make the roadmap usable on small screens without horizontal confusion.
+- [x] Ensure the roadmap is a curriculum navigator, not a copy of roadmap.sh's interface.
+- [x] Make the roadmap usable on small screens without horizontal confusion.
 
 ### Dashboard
 
@@ -256,33 +260,41 @@ The first working release is complete when a learner can:
 
 ### Content pipeline
 
-- [ ] Configure MDX for repository-authored lesson content.
-- [ ] Allow MDX compilation only from trusted repository paths.
+- [x] Configure MDX for repository-authored lesson content.
+- [x] Allow MDX compilation only from trusted repository paths.
 - [ ] Reject arbitrary learner-supplied MDX or executable content.
-- [ ] Map database lesson records to versioned MDX files.
-- [ ] Handle missing or invalid lesson files safely.
+- [x] Map database lesson records to versioned MDX files.
+- [x] Handle missing or invalid lesson files safely.
 - [ ] Add reusable MDX components for callouts, examples, commands, diagrams, exercises, and warnings.
 
 ### First networking chapter
 
-- [ ] Write introductory IT and operating-system lessons and connect their progression to networking.
+- [x] Write introductory IT and operating-system lessons and connect their progression to networking.
 
-- [ ] Write original lesson content for IPv4 addressing and subnetting.
-- [ ] Write original lesson content for OSI and TCP/IP models.
-- [ ] Write original lesson content for switch and router roles.
-- [ ] Write original lesson content for DNS and DHCP.
-- [ ] Write original lesson content for the TCP handshake.
-- [ ] Give each lesson clear objectives.
-- [ ] Explain each subject first in plain language.
-- [ ] Add precise technical detail after the plain-language explanation.
-- [ ] Add worked examples and practical exercises.
-- [ ] Add knowledge checks where appropriate.
-- [ ] Add curated authoritative reading or video links.
-- [ ] Record when each external resource was last reviewed.
+- [x] Write original lesson content for IPv4 addressing and subnetting.
+- [x] Write original lesson content for OSI and TCP/IP models.
+- [x] Write original lesson content for switch and router roles.
+- [x] Write original lesson content for DNS and DHCP.
+- [x] Write original lesson content for the TCP handshake.
+- [x] Give each lesson clear objectives.
+- [x] Explain each subject first in plain language.
+- [x] Expand each introductory outline into a complete, sequential beginner lesson before calling its content finished.
+- [ ] Review each lesson as a newcomer: define new terms before using them and show every step in worked calculations or commands.
+- [x] Add precise technical detail after the plain-language explanation.
+- [x] Add worked examples and practical exercises.
+- [ ] Add relevant pictures, annotated diagrams, or demonstrations where they clarify difficult ideas; use original or properly licensed assets.
+- [ ] Give meaningful visuals text alternatives and demonstrations captions or equivalent written steps.
+- [x] Include short learner predictions, observations, or hands-on challenges to keep lessons engaging.
+- [x] Add knowledge checks where appropriate.
+- [x] Add curated authoritative reading or video links.
+- [ ] Select and review particular YouTube videos where a visual explanation helps; include a reading alternative when practical.
+- [ ] Present supporting resources, optional bonus reading, and any required reading/watch assignment after the original explanation.
+- [ ] Give required external assignments a stated outcome and an original check for understanding; opening a link alone does not complete them.
+- [x] Record when each published external resource was last reviewed.
 
 ### Lesson experience
 
-- [ ] Display lesson hierarchy and estimated position.
+- [x] Display lesson hierarchy and estimated position.
 - [ ] Display objectives and prerequisites.
 - [ ] Render code and command examples accessibly.
 - [ ] Provide previous and next navigation without bypassing locks.
@@ -305,26 +317,36 @@ The first working release is complete when a learner can:
 
 ### Assessment schema
 
-- [ ] Create `Question` and `AnswerOption` models.
-- [ ] Create `ExamAttempt` and `ExamResponse` models.
-- [ ] Add question and exam versioning.
-- [ ] Add objective mapping support where needed.
-- [ ] Ensure correct-answer fields are never serialized before submission.
+- [x] Create `Question` and `AnswerOption` models.
+- [x] Create `ExamAttempt` and `ExamResponse` models.
+- [x] Add question and exam versioning.
+- [x] Add objective mapping support where needed.
+- [x] Ensure correct-answer fields are never serialized before submission.
 
 ### Networking exam
 
-- [ ] Write an original networking question bank.
-- [ ] Provide enough questions to support a 10-question attempt.
-- [ ] Include plausible distractors.
-- [ ] Add an explanation for every answer.
-- [ ] Randomize selection and/or order without breaking reproducibility needed for review.
-- [ ] Submit answers through a validated server write.
-- [ ] Grade exclusively on the server.
-- [ ] Store immutable attempt and response records.
-- [ ] Use the default 80% pass threshold.
-- [ ] Show score, pass/fail state, and explanations only after submission.
-- [ ] Support retakes without overwriting attempt history.
-- [ ] Add feasible rate limits for exam submission.
+- [x] Write an original networking question bank.
+- [x] Provide enough questions to support a 10-question attempt.
+- [x] Include plausible distractors.
+- [x] Add an explanation for every answer.
+- [x] Randomize selection and/or order without breaking reproducibility needed for review.
+- [x] Submit answers through a validated server write.
+- [x] Grade exclusively on the server.
+- [x] Store immutable attempt and response records.
+- [x] Use the default 80% pass threshold.
+- [x] Show score, pass/fail state, and explanations only after submission.
+- [x] Support retakes without overwriting attempt history.
+- [x] Add feasible rate limits for exam submission.
+
+### Chapter and final exam coverage
+
+- [x] Seed a chapter exam for every currently seeded chapter in Fundamental IT Skills, Operating Systems, and Networking Foundations.
+- [x] Seed a separate final exam for each of these courses.
+- [x] Show each chapter exam after its lessons and the final exam after the course modules.
+- [x] Require the signed-in learner to pass every chapter exam before the final exam can be submitted.
+- [x] Verify all six exams and their question banks in the local development database.
+- [ ] Manually verify locked and unlocked final exams with two learner accounts.
+- [ ] Expand the final question banks as new chapters are written; current one-chapter courses reuse their chapter banks.
 
 ### Integrity and authorization tests
 
@@ -346,26 +368,29 @@ The first working release is complete when a learner can:
 
 ### Lab schema and UI
 
-- [ ] Create `Lab` and `LabSubmission` models.
-- [ ] Distinguish learner-confirmed checklist completion from independently verified lab results.
-- [ ] Store rubric and checklist definitions safely.
-- [ ] Create a lab instruction page.
-- [ ] Create a validated checklist submission form.
-- [ ] Allow small optional text metadata or notes.
-- [ ] Do not execute uploaded files or learner-provided commands.
-- [ ] Avoid file uploads in the MVP unless a clear storage, validation, privacy, and cost design is approved.
+- [x] Create `Lab` and `LabSubmission` models.
+- [x] Distinguish learner-confirmed checklist completion from independently verified lab results.
+- [x] Store rubric and checklist definitions safely.
+- [x] Create a lab instruction page.
+- [x] Create a validated checklist submission form.
+- [x] Allow small optional text metadata or notes.
+- [x] Do not execute uploaded files or learner-provided commands.
+- [x] Avoid file uploads in the MVP unless a clear storage, validation, privacy, and cost design is approved.
 
 ### Packet Tracer lab
 
-- [ ] Write an original two-LAN routing exercise.
-- [ ] Provide a topology description or original diagram.
-- [ ] Provide device and addressing requirements.
-- [ ] Provide configuration steps appropriate to the learning level.
-- [ ] Provide verification commands.
-- [ ] Provide troubleshooting prompts.
-- [ ] Create a clear scoring rubric.
-- [ ] Create a learner self-verification checklist.
-- [ ] Automatically mark the MVP lab gate satisfied after authenticated submission of all required output confirmations; clearly label the result learner-confirmed.
+- [x] Give learners a step-by-step setup guide for the current practice tools, including an installation check and a link from the lab.
+- [x] Teach first-time Packet Tracer users the canvas, devices, cables, IP settings, and ping in a smaller warm-up before the graded topology.
+- [ ] Add equally specific setup and verification steps when later sections introduce new tools.
+- [x] Write an original two-LAN routing exercise.
+- [x] Provide a topology description or original diagram.
+- [x] Provide device and addressing requirements.
+- [x] Provide configuration steps appropriate to the learning level.
+- [x] Provide verification commands.
+- [x] Provide troubleshooting prompts.
+- [x] Create a clear scoring rubric.
+- [x] Create a learner self-verification checklist.
+- [x] Automatically mark the MVP lab gate satisfied after authenticated submission of all required output confirmations; clearly label the result learner-confirmed.
 
 ### Tests
 
@@ -385,32 +410,34 @@ The first working release is complete when a learner can:
 
 ### Progression rules
 
-- [ ] Define lesson eligibility in one server-side progression service.
-- [ ] Require prerequisite lessons to be complete.
-- [ ] Require a passing exam when the lesson or chapter specifies one.
-- [ ] Require mandatory lab submission status according to the configured rule.
-- [ ] Compute completion from database evidence.
-- [ ] Never accept a client-side completion flag as authority.
-- [ ] Make completion writes idempotent.
-- [ ] Record completion timestamps.
-- [ ] Re-evaluate eligibility when prerequisites, assessment versions, or required labs change.
+- [x] Define lesson eligibility in one server-side progression service.
+- [x] Require prerequisite lessons to be complete.
+- [x] Require a passing exam when the lesson or chapter specifies one.
+- [x] Require mandatory lab submission status according to the configured rule.
+- [x] Compute completion from database evidence.
+- [x] Never accept a client-side completion flag as authority.
+- [x] Make completion writes idempotent.
+- [x] Record completion timestamps.
+- [x] Re-evaluate eligibility when prerequisites, assessment versions, or required labs change.
 
 ### Learner experience
 
-- [ ] Explain unmet completion requirements clearly.
-- [ ] Enable the completion action only when server requirements are satisfied.
-- [ ] Unlock the next eligible lesson after successful completion.
-- [ ] Update the roadmap and dashboard after completion.
-- [ ] Preserve completed work across sessions and devices.
+- [x] Explain unmet completion requirements clearly.
+- [x] Enable the completion action only when server requirements are satisfied.
+- [x] Unlock the next eligible lesson after successful completion.
+- [x] Update the roadmap and dashboard after completion.
+- [x] Preserve completed work across sessions and devices.
 
 ### Tests
 
-- [ ] Test a failed exam does not unlock progression.
-- [ ] Test a passed exam without a required lab does not unlock progression.
-- [ ] Test all satisfied requirements unlock the correct next lesson.
-- [ ] Test learners cannot skip prerequisites by calling an endpoint directly.
-- [ ] Test repeated completion requests do not duplicate or corrupt progress.
-- [ ] Test one user's evidence cannot unlock another user's lesson.
+- [x] Test a failed exam does not unlock progression.
+- [x] Test a passed exam without a required lab does not unlock progression.
+- [x] Test all satisfied requirements unlock the correct next lesson.
+- [x] Test learners cannot skip prerequisites by calling the completion action directly.
+- [x] Test repeated completion requests do not duplicate or corrupt progress.
+- [x] Test one user's evidence cannot unlock another user's lesson.
+
+Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow still needs local browser verification before this stage is marked complete.
 
 ### Result
 
@@ -422,23 +449,24 @@ The first working release is complete when a learner can:
 
 ### Security
 
-- [ ] Validate all form, action, and route-handler input with Zod or an equivalent schema.
-- [ ] Review every write for authentication and authorization.
+- [x] Validate current form and action input with Zod or equivalent server checks.
+- [x] Review every current write for authentication and authorization.
 - [ ] Apply CSRF protections where the chosen write mechanism requires them.
-- [ ] Review session and cookie settings.
-- [ ] Review redirect and URL handling.
-- [ ] Add security headers appropriate to the application.
-- [ ] Add rate limiting to sensitive writes as feasible.
+- [x] Review session and cookie settings for the local MVP.
+- [x] Review redirect and URL handling.
+- [x] Add security headers appropriate to the application.
+- [x] Add rate limiting to auth and exam writes; idempotency bounds lesson and lab writes.
 - [ ] Confirm no correct answers, secrets, or private records enter client bundles.
-- [ ] Run dependency and secret scans.
-- [ ] Add authorization regression tests.
+- [x] Run a local repository secret-pattern scan; only `.env.example` placeholders matched.
+- [ ] Run a current dependency audit before deployment.
+- [x] Add authorization regression tests for exam and lesson writes.
 
 ### Quality
 
-- [ ] Run lint successfully.
-- [ ] Run type checking successfully.
-- [ ] Run all unit and integration tests successfully.
-- [ ] Run the production build successfully.
+- [x] Run lint successfully.
+- [x] Run type checking successfully.
+- [x] Run unit tests and the focused progression and exam-write database checks successfully.
+- [x] Run the production build successfully.
 - [ ] Test the complete vertical slice manually.
 - [ ] Test keyboard-only usage.
 - [ ] Test accessible feedback for exam and lab results.
@@ -448,13 +476,14 @@ The first working release is complete when a learner can:
 
 ### Documentation
 
-- [ ] Document local installation and environment setup.
-- [ ] Document database migration and seeding.
-- [ ] Document test and build commands.
-- [ ] Document how to create or update trusted MDX content.
-- [ ] Document known limitations.
-- [ ] Add user-verifiable acceptance steps.
-- [ ] Add a milestone summary of changed files.
+- [x] Provide a consolidated local MVP acceptance guide in [MVP_ACCEPTANCE.md](MVP_ACCEPTANCE.md).
+- [x] Document local installation and environment setup.
+- [x] Document database migration and seeding.
+- [x] Document test and build commands.
+- [x] Document how to create or update trusted MDX content.
+- [x] Document known limitations.
+- [x] Add user-verifiable acceptance steps.
+- [x] Add a milestone summary of changed files.
 - [ ] Capture screenshots if possible.
 
 ### Result
@@ -467,30 +496,31 @@ The first working release is complete when a learner can:
 
 ### Data and rules
 
-- [ ] Create `Certification`, `CertificationObjective`, and `ObjectiveLesson` models.
-- [ ] Create readiness, enrollment, and mock-attempt models when required.
-- [ ] Version certification objectives and calculations.
-- [ ] Implement deterministic, explainable readiness rules.
-- [ ] Keep “ready to prepare” separate from “ready to book.”
-- [ ] Prevent certification prompts from blocking the main learning path.
-- [ ] Support accept, snooze, and decline behavior.
+- [x] Create `Certification`, `CertificationObjective`, and `ObjectiveLesson` models.
+- [x] Create readiness and enrollment models; defer mock-attempt records until original mock exams exist.
+- [x] Version internal preparation skill mappings and readiness calculations.
+- [x] Implement deterministic, explainable preview readiness rules.
+- [x] Keep “ready to prepare” separate from “ready to book.”
+- [x] Prevent preparation prompts from blocking the main learning path.
+- [x] Support accept, snooze, and decline behavior.
 
 ### Initial Network+ demonstration
 
 - [ ] Verify the current official certification version and objectives before publication.
-- [ ] Map relevant networking lessons and labs to objectives.
-- [ ] Create a simple diagnostic assessment.
-- [ ] Show the evidence used to calculate readiness.
-- [ ] Avoid guarantees of exam success or provider affiliation.
+- [x] Map the five current networking lessons to clearly labelled internal preview skills, without presenting them as official objectives.
+- [x] Map relevant networking lessons and the two-LAN lab to clearly labelled internal preview skills. Official objective mapping still awaits provider verification.
+- [x] Create a simple optional diagnostic for the five internal networking skills, with server scoring, explanations, attempt history, and lesson review links.
+- [x] Show the evidence used to calculate preview readiness.
+- [x] Avoid guarantees of exam success or provider affiliation.
 - [ ] Link only to verified official booking and policy information.
 
 ### Tests
 
-- [ ] Test readiness thresholds.
-- [ ] Test missing mandatory labs prevent readiness when configured.
-- [ ] Test objective-version changes trigger recalculation.
-- [ ] Test snoozing does not block course progression.
-- [ ] Test readiness records remain isolated per learner.
+- [x] Test preview readiness thresholds.
+- [x] Test missing mandatory labs prevent preview readiness.
+- [x] Test objective-version changes trigger recalculation.
+- [x] Test snoozing does not block course progression.
+- [x] Test readiness records remain isolated per learner.
 
 ### Result
 
@@ -502,22 +532,77 @@ The first working release is complete when a learner can:
 
 ### Curriculum stages
 
-- [ ] Expand Fundamental IT Skills beyond the introductory MVP lessons.
-- [ ] Expand Operating Systems beyond the introductory MVP lessons.
-- [ ] Expand Networking Knowledge.
-- [ ] Add Security Skills and Knowledge.
-- [ ] Add Cloud Skills.
-- [ ] Add Programming for Security.
-- [ ] Define explicit prerequisites between courses and pathways.
-- [ ] Allow suitable programming topics to run in parallel with networking.
-- [ ] Mark Go and C++ as optional unless a later pathway requires them.
+- [x] Expand Fundamental IT Skills beyond the introductory MVP lessons with four ordered chapters and current chapter/final exams.
+  - [x] Add a Wireless Connections chapter covering Wi-Fi, Bluetooth, and NFC with an original beginner lesson, reviewed supporting links, ten-question chapter exam, and versioned two-chapter final bank.
+  - [x] Add a Software Basics chapter covering applications, safe installation, permissions, updates, and support status, with original questions and reviewed sources.
+  - [x] Add Virtualization Basics with host/guest, hypervisor, resources, virtual networking, safe practice, original questions, and reviewed resources.
+- [x] Expand Operating Systems beyond the introductory MVP lessons.
+  - [x] Add Linux First Steps with a safe terminal setup route, detailed file and text inspection practice, original chapter questions, and a versioned two-chapter OS final.
+  - [x] Add an optional Ubuntu Desktop virtual-machine setup route before Linux practice, with official downloads, guest installation, and first-run checks.
+  - [x] Add Linux Users and Permissions with account/group inspection, mode bits, one-file `chmod` practice, original questions, and a versioned three-chapter OS final.
+  - [x] Add Linux Processes and Services with read-only process/service observation, original questions, and a versioned four-chapter OS final.
+  - [x] Add Linux Packages and Updates with read-only APT inspection, original questions, and a versioned five-chapter OS final.
+  - [x] Add Linux Network Observation with read-only interface, address, route, and DNS inspection, original questions, and a versioned six-chapter OS final.
+  - [x] Add Linux Logs and the Journal with timeline reading, safe journal filters, privacy guidance, original questions, and a versioned seven-chapter OS final.
+  - [x] Add SSH: A Safe First Connection with client/server roles, host-key verification, user keys, original questions, and a versioned eight-chapter OS final.
+  - [x] Add Bash Basics with streams, pipes, redirection, variables, quoting, a small inspected script, original questions, and a versioned nine-chapter OS final.
+  - [x] Add Linux Troubleshooting with symptom-first diagnosis, read-only evidence, controlled verification, original questions, and a versioned ten-chapter OS final.
+  - [x] Add Basic Linux Hardening with layered controls, least privilege, exposure, safe access changes, backups, original questions, and a versioned eleven-chapter OS final.
+- [x] Build a substantial Linux sequence with guided command-line, users/permissions, services, packages, networking, logs, SSH, Bash, troubleshooting, and basic hardening exercises.
+- [x] Expand Networking Knowledge.
+  - [x] Add a LAN, WAN, WLAN, and VLAN chapter with an original diagram-led lesson, reviewed readings, a ten-question chapter exam, and a versioned two-chapter networking final.
+  - [x] Add Private Addressing and NAT with IANA ranges, PAT packet journeys, original questions, reviewed readings, and a versioned three-chapter networking final.
+  - [x] Add Protocols and Ports with client/server journeys, common defaults, source/destination ports, original questions, and a versioned four-chapter networking final.
+  - [x] Add TLS and HTTPS with handshake, certificate validation, protected traffic, original questions, and a versioned five-chapter networking final.
+  - [x] Add Network Time Synchronization with NTP, time zones, clock offsets, log timelines, original questions, and a versioned six-chapter networking final.
+  - [x] Add Network Storage with NAS/SAN file and block access, access and backup decisions, original questions, and a versioned seven-chapter networking final.
+  - [x] Add guided packet observation with Wireshark's official HTTP sample and a complete paper capture, original questions, and a versioned eight-chapter networking final.
+- [x] Add Security Skills and Knowledge.
+  - [x] Add Security Goals and Risk with an original CIA/asset/threat/control lesson, reviewed CISA and NIST readings, a ten-question chapter exam, a course final, and a Networking final prerequisite.
+  - [x] Add Defense in Depth and Zero Trust with an original layered-control and access-decision lesson, reviewed supporting resources, a ten-question chapter exam, and a two-chapter versioned security final.
+  - [x] Add Identity and Access with original password, MFA, session, authorization, and least-privilege instruction, a ten-question chapter exam, and a three-chapter versioned security final.
+  - [x] Add Cryptography Basics with hashing, encryption, key pairs, and HTTPS/TLS limits, a ten-question chapter exam, and a four-chapter versioned security final.
+  - [x] Add Common Attacks and Malware with safe recognition and response examples for phishing, social engineering, ransomware, and DDoS, a ten-question chapter exam, and a five-chapter versioned security final.
+  - [x] Add Vulnerability Management Basics with asset inventory, applicability, prioritization, remediation, mitigation, and verification using a fictional advisory, a ten-question chapter exam, and a six-chapter versioned security final.
+  - [x] Add Security Detection and Monitoring with logs, IDS/IPS, SIEM, false positives/negatives, a fictional triage timeline, a ten-question chapter exam, and a seven-chapter versioned security final.
+  - [x] Add Incident Response Basics with preparation, analysis, containment, eradication, recovery, and lessons learned through a fictional tabletop, a ten-question chapter exam, and an eight-chapter versioned security final.
+  - [x] Add Digital Forensics Basics with authority, preservation, hashes, chain of custody, timeline uncertainty, and a fictional evidence note, a ten-question chapter exam, and a nine-chapter versioned security final.
+  - [x] Add Threat Intelligence and ATT&CK Basics with indicator, behavior, tactic, technique, attribution limits, and a fictional defensive note, a ten-question chapter exam, and a ten-chapter versioned security final.
+  - [x] Add Security Frameworks and Ethics with NIST CSF 2.0, authorization, scope, privacy, and honest reporting, a ten-question chapter exam, and an eleven-question final that covers all eleven chapters.
+- [x] Add Cloud Skills.
+  - [x] Add Cloud Services and Shared Responsibility with original beginner instruction, a paper responsibility map, reviewed readings, a ten-question chapter exam, and a course final gated by the current Security Skills final.
+  - [x] Add Cloud Storage and Data Protection with original object/file/block instruction, fictional access and recovery exercises, reviewed readings, a ten-question chapter exam, and a versioned two-chapter Cloud Skills final.
+  - [x] Add Cloud Identity and Access with a fictional permission map, human and workload identities, MFA, least privilege, access lifecycle, reviewed readings, a ten-question chapter exam, and a three-chapter versioned final.
+  - [x] Add Cloud Compute and Serverless with VM, managed platform, and function comparisons, a fictional deployment decision, reviewed readings, a ten-question chapter exam, and a four-chapter versioned final.
+  - [x] Add Infrastructure as Code and Deployment Flow with a fictional plan review, version control and drift concepts, reviewed readings, a ten-question chapter exam, and a five-chapter versioned final.
+  - [x] Add Cloud Providers, Regions, and Service Choices with a vendor-neutral category map, a paper region and zone exercise, reviewed AWS/Azure/Google resources, a ten-question chapter exam, and a six-chapter versioned final.
+- [x] Add Programming for Security with six gated beginner chapters, chapter exams, and a current-version course final.
+  - [x] Add Python Foundations for Security with local Python setup guidance, an invented log-counting exercise, reviewed beginner readings, a ten-question chapter exam, and a gated course final.
+  - [x] Add Python Files, Functions, and Safe Parsing with a read-only invented file exercise, explicit UTF-8, missing-file feedback, original questions, and a versioned two-chapter final.
+  - [x] Add Python Dictionaries and JSON with invented structured events, shape and value checks, original questions, reviewed Python references, and a versioned three-chapter final.
+  - [x] Add Bash Scripting for Security with a Linux VM practice script, exact-label counting, read-only invented input, reviewed Bash references, original questions, and a versioned four-chapter final.
+  - [x] Add PowerShell Scripting for Security with a safe Windows practice folder, read-only invented input, a paper-trace alternative, original questions, and a versioned five-chapter final.
+  - [x] Add JavaScript Data and Safe Output with an invented console counting exercise, paper trace, original questions, reviewed MDN resources, and a versioned six-chapter final.
+- [x] Define explicit final-exam prerequisites for all six current foundation courses, including the Python parallel entry point; reject a newly published course without a gate rule.
+- [ ] Define and implement final-exam prerequisites for each future intermediate and advanced pathway when those pathways are built.
+- [x] Allow the three Python chapters after the current Operating Systems final while Networking is in progress; keep later scripting chapters behind the current Cloud Skills final.
+- [x] Mark Go and C++ as optional unless a later pathway requires them.
 
 ### Content quality
 
+- [x] Run a structural review of all 50 current MDX lessons for learning goals, guided practice, independent work, and knowledge checks; document the deeper newcomer review in [CONTENT_QUALITY_REVIEW.md](CONTENT_QUALITY_REVIEW.md).
+- [x] Review Hardware and Troubleshooting as a newcomer; expand the component journey, define new network terms, add platform-specific system-info steps and a paper alternative, and verify exact supporting guides.
+- [x] Review Wireless Connections as a newcomer; clarify Wi-Fi, Bluetooth, and NFC journeys, add a stepwise troubleshooting flow, and recheck exact supporting links.
+- [x] Review Software Basics as a newcomer; expand the paper installation decision, define new terms, and clarify the guided inspection and assignment. Apple's linked guide still needs a fresh direct check.
+- [x] Review Virtualization Basics as a newcomer; add worked resource accounting, ISO/disk and network-mode diagrams, and a clear path to later VM setup.
+- [x] Review Files, Terminals, and Permissions as a newcomer; add first-terminal and paper routes, worked path and permission examples, and safe platform-specific practice steps.
+- [x] Review Linux First Steps as a newcomer; clarify each command's effect and output, add a safe file precheck and no-match example, and scaffold the independent text-file exercise.
+- [x] Review Linux Users and Permissions as a newcomer; explain category selection and numeric modes, show expected `chmod` output, and confine practice to a new owned file.
+- [x] Review Linux Processes and Services as a newcomer; trace process creation and exit, show how to read PID/PPID and service status, and clarify the read-only observation steps.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.
-- [ ] Add Packet Tracer, Wireshark, Linux, Windows, and scripting labs where appropriate.
+- [ ] Add Packet Tracer, Wireshark,Nmap, Linux, Windows, and scripting labs where appropriate.
 - [ ] Maintain reviewed dates for external resources.
 - [ ] Add a broken-link review process.
 - [ ] Confirm all content is original or appropriately linked.

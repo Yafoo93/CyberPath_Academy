@@ -1,0 +1,99 @@
+# Digital forensics basics: preserve what the evidence can say
+
+## Why this matters
+
+After a suspected incident, someone may ask, “What happened?” A rushed answer can be wrong if a log clock was off, a file was changed during inspection, or a gap in records was treated as proof that nothing happened. **Digital forensics** uses a careful, documented process to examine digital information and report findings with their limits.
+
+This is a beginner paper exercise with invented evidence. You will not image a device, collect private records, or investigate another person's account.
+
+## Learning goals
+
+Explain authorization and scope; distinguish original evidence from a working copy; describe how hashes and custody records support integrity; build a cautious timeline; and write observations separately from inferences.
+
+## 1. Start with authority and a question
+
+A forensic task needs a defined question and permission to examine the relevant systems or data. In a school case, the question might be, “Did the portal record a successful read of another learner's result during the reported period?” That is narrower and more answerable than “Who is the attacker?”
+
+An authorized responder should know which accounts, systems, time window, and data sources are in scope. A learner does not gain authority to inspect a classmate's account just because the classmate appears in an example. If a real event is suspected, report it through the organization's response route and follow its evidence and privacy rules.
+
+## 2. Preserve sources before interpreting them
+
+**Evidence** is information that may help answer the question: an application log, file, configuration record, or authorized capture. Digital information can be copied or changed easily. Good handling records the source, collection time, responsible person, and any transformation. When a source must remain unchanged, an authorized examiner works on a controlled **working copy** and protects the original or master copy.
+
+```text
+Original source ──authorized collection──→ preserved master
+                                             │
+                                             └──→ working copy for analysis
+```
+
+The diagram shows why the analysis copy is separate. A working copy can still be mishandled, so the examiner records where it came from and what was done to it. Do not make your own copy of real private data for a course exercise.
+
+## 3. Understand hashes and chain of custody
+
+From Cryptography Basics, a **cryptographic hash** is a fixed-length digest of data. Comparing a recorded digest of a source with a later digest of a copy can support a claim that their contents match. A matching hash does not prove the source was truthful, who created it, or that no earlier change occurred. The trustworthiness of collection and records still matters.
+
+A **chain-of-custody record** tracks who controlled evidence, when it moved, and why. For a fictional file, it might say: “09:30 UTC, response lead collected `portal-log.txt`; 09:35 UTC, analyst received a working copy for timeline review.” The purpose is accountability and traceability, not an automatic guarantee that every conclusion is correct.
+
+### Make a prediction
+
+If two copies have matching hashes, have you proved that the timestamps inside their log lines are accurate?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. Matching hashes support matching contents. The system clock, time zone, and log-generation process still need separate assessment.</p>
+</details>
+
+## 4. Build a timeline with uncertainty
+
+Here is a **fictional** case. The portal clock is known to be two minutes fast. The help-desk clock uses UTC and is synchronized.
+
+```text
+Portal log: 10:06 UTC  learner-A session requests learner-B result → denied
+Help desk:  10:05 UTC  learner-A reports clicking an old class link
+```
+
+Adjust the portal time: `10:06 - 00:02 = about 10:04 UTC`. The denied request may have preceded the help-desk report by about one minute. But the phrase “two minutes fast” may itself be an estimate, and the logs do not show every action. A careful note records both original and adjusted times, the offset source, and the remaining uncertainty.
+
+```text
+Observed: portal recorded a denied request at displayed 10:06 UTC.
+Adjusted estimate: about 10:04 UTC, based on a +2 minute clock offset.
+Unknown: who initiated the request and whether relevant events are missing.
+```
+
+An **observation** describes a record or action directly seen. An **inference** is a reasoned explanation that goes beyond the record. “Learner A intended to steal a result” is not supported by the denied-request line alone. Keep such possibilities labelled as hypotheses until evidence supports them.
+
+## 5. Respect gaps and privacy
+
+An absent log entry means only that it is absent from the available records searched. Logging might have been disabled, a file might have rolled over, a search window might be too narrow, or the action might not produce that kind of record. Do not turn “we found no successful read in these logs” into “no successful read could have happened anywhere.”
+
+Real logs can contain names, addresses, session identifiers, and sensitive activity. Minimize collection, limit access, and report only what is needed. Legal and organizational rules vary; a real examination needs the appropriate trained team and policy. This chapter teaches reasoning, not legal procedure or specialized imaging technique.
+
+## Guided practice
+
+Use the fictional two-line case above:
+
+1. What is the displayed portal time, and what is the adjusted estimate?
+2. Which statement is observed, and which would be an inference?
+3. What does a matching hash of two log copies support? What does it not support?
+4. What should a custody note record when the working copy changes hands?
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>The portal displays 10:06 UTC; with a +2 minute offset, the estimated event time is about 10:04 UTC. The denied request is observed in a log; the reason for it is an inference. Matching hashes support matching file contents, not clock accuracy or motive. The custody note records the people, times, source, transfer, and purpose.</p>
+</details>
+
+## Independent assignment
+
+Write a one-page **fictional** evidence note with a question, scope, two source records, original and adjusted times, one possible hypothesis, two unknowns, and a custody entry. Use the invented case above or make up your own. Do not copy real logs, image a device, or inspect someone else's account.
+
+## Supporting and bonus reading
+
+The linked **NIST digital forensics glossary** gives a formal definition emphasizing proper authority, preservation, analysis, and reporting. Read that definition for comparison with this lesson. The linked **NIST SP 800-86** is optional advanced reading about integrating forensics into incident response; it is an older detailed guide and not a step-by-step requirement here. The fictional case contains everything assessed.
+
+## Knowledge check
+
+1. Why must a forensic question have scope and authority?
+2. What is the purpose of a preserved master and a working copy?
+3. What does a matching hash say, and what does it not say?
+4. How does a known clock offset affect a timeline?
+5. Why is “no event found in this log” narrower than “the event never happened”?

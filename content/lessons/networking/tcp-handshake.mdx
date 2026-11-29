@@ -1,0 +1,92 @@
+# The TCP handshake
+
+## Introduction
+
+Finding a website's IP address does not open the website by itself. The browser must communicate with a service at that address. Many web connections use **TCP**, which starts with a three-message handshake. This lesson explains what those messages do, where ports fit, and how to read a failed attempt without confusing it with DNS or an application error.
+
+## Lesson goals
+
+You should be able to identify client and server, source and destination ports, the SYN → SYN-ACK → ACK sequence, the meaning of a completed connection, and the limits of what the handshake proves.
+
+## 1. From address to service
+
+An IP address identifies a network destination. A **port number** identifies a service endpoint at that destination. For example, a browser commonly connects to TCP destination port 443 for HTTPS. The client also uses a temporary **source port** so replies can be associated with its particular connection. A connection is described using the source and destination IP addresses and ports, together with the transport protocol.
+
+The server has to listen on the destination port. A correct DNS answer and a reachable IP address are not enough if that service is not listening or a network rule blocks traffic.
+
+## 2. The three opening messages
+
+TCP begins a connection with a three-way handshake:
+
+```text
+Client                                      Server
+  | ------ SYN ----------------------------> |
+  | <----- SYN + ACK ----------------------- |
+  | ------ ACK ----------------------------> |
+  |           connection established         |
+```
+
+1. **SYN:** The client asks to start a TCP connection and provides an initial sequence number.
+2. **SYN-ACK:** The server acknowledges the client's request and sends its own synchronization request and initial sequence number.
+3. **ACK:** The client acknowledges the server's response. Both sides now have the information needed to begin their TCP byte streams.
+
+The names stand for **synchronize** and **acknowledge**. Sequence and acknowledgment numbers help TCP track which bytes have been sent and received. You do not need to calculate those numbers here; understand why both sides need to agree on a starting point.
+
+The handshake is about the TCP connection. It is not an account login, an HTTPS certificate check, or proof that the website content is correct.
+
+## 3. Place the handshake in a website visit
+
+For a typical HTTPS visit, the broad order is:
+
+1. The browser obtains an IP address for the hostname, often through DNS.
+2. It uses IP routing and local links to reach the destination network.
+3. It opens a TCP connection to the service, commonly destination port 443, using SYN → SYN-ACK → ACK.
+4. A TLS handshake normally follows to establish encrypted communication and authenticate the server under the browser's trust rules.
+5. The browser sends an HTTP request and receives an HTTP response over that protected connection.
+
+This is a simplified common path. Some modern web traffic uses HTTP/3 over QUIC/UDP instead of TCP; that variation does not make the TCP handshake wrong for the TCP-based case we are studying.
+
+## 4. What packet observations can and cannot tell you
+
+Suppose a client sends SYN repeatedly and no SYN-ACK appears in a capture taken at the client. The TCP handshake did not complete. Possible explanations include a missing route, filtering, a silent server, packet loss, or an observation point that missed replies. The capture alone does not prove which one.
+
+Suppose a server answers with **RST** instead of SYN-ACK. That often indicates the connection was refused, perhaps because no service is listening on that port or a device deliberately rejected it. Again, investigate the actual path and policy.
+
+Suppose the three messages complete, but the browser shows an error. TCP connectivity exists, but TLS negotiation, authorization, HTTP processing, or application behavior may still fail. A successful handshake narrows the investigation; it is not proof of a healthy website.
+
+## 5. TCP is not UDP
+
+TCP provides an ordered byte stream with connection setup and reliability mechanisms. UDP sends individual datagrams without this TCP handshake. DNS often uses UDP, while an ordinary HTTPS connection using HTTP/1.1 or HTTP/2 commonly uses TCP. Do not look for SYN packets in a UDP exchange. Later lessons can explore retransmissions, flow control, and QUIC in more detail.
+
+## Worked example
+
+Your browser resolves `example.com`, then tries the returned address on TCP port 443. You observe SYN, SYN-ACK, and ACK. That tells you a TCP connection formed. If the page still fails, ask what happened next: Was TLS accepted? Was an HTTP request sent? What response code or browser error appeared? If the first SYN never receives a reply, investigate the network path and service availability before blaming DNS, because name resolution already supplied the address.
+
+## Guided practice
+
+Draw three arrows between a client and server. Label the direction and flags. Put a DNS lookup before the arrows and a TLS handshake after them. Which step can fail even if the TCP arrows all complete?
+
+<details>
+  <summary>Show a sample answer</summary>
+  <p>Client → server: SYN. Server → client: SYN-ACK. Client → server: ACK. TLS negotiation or the later HTTP request can still fail after TCP connects. DNS usually provides the address before the TCP attempt in this example.</p>
+</details>
+
+## Independent assignment
+
+If you have a permitted local practice service and packet-capture tool, capture **only traffic you own or are authorized to inspect**. Find one TCP connection and identify the three opening messages, source port, and destination port. Do not capture workplace or other people's traffic for this assignment. If a packet capture is unavailable, annotate the diagram above with example client and server ports and explain the same sequence in writing. Both routes teach the objective.
+
+## Knowledge check
+
+1. Why does a TCP connection need both an IP address and a port?
+2. Which side sends the first SYN? Which side sends SYN-ACK?
+3. What does the final ACK confirm?
+4. What might repeated SYN packets without a visible reply suggest, and what do they **not** prove?
+5. Why does a completed TCP handshake not prove that a user may view a web page?
+6. Why would you not expect this handshake in a UDP exchange?
+
+## Chapter practice: two connected LANs
+
+In a local Cisco Packet Tracer project, create `192.168.10.0/24` and `192.168.20.0/24` as separate LANs connected through a router. Give each host a valid address, mask, and gateway in its own subnet. Confirm local and cross-LAN pings. If a ping fails, inspect the address and gateway before changing the topology. Then explain where DHCP, DNS, and a TCP web connection would fit if you added those services.
+
+Continue with the dedicated two-LAN routing lab linked below this lesson. If Packet Tracer is new to you, complete the two-PC warm-up at the start of the lab first. The lab then provides an addressing plan, setup steps, verification commands, a rubric, and a learner-confirmed checklist. The academy does not inspect or automatically validate a `.pkt` file.
+

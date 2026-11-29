@@ -1,0 +1,107 @@
+# Linux packages and updates
+
+## Introduction
+
+You have inspected files, permissions, processes, and services. How did the programs on the machine get there, and how do they receive fixes? On Ubuntu, many programs arrive as **packages** managed by APT. A package contains software and information about it; a **package manager** helps find, install, update, and remove packages while tracking their dependencies.
+
+This lesson uses read-only inspection. You do not need administrator rights or an internet connection to complete the practice. Use [the Linux setup guide](/tool-setup#linux) if you want a terminal, or use the written output exercise.
+
+## Learning goals
+
+Explain packages, repositories, dependencies, package indexes, and versions; distinguish `apt update` from `apt upgrade`; inspect package information; and describe how to review a proposed change before authorizing it.
+
+## 1. A package is more than one executable
+
+Imagine a bicycle repair kit. The kit has parts plus a label explaining what fits and what else is needed. A software package similarly has files and metadata: name, version, description, and **dependencies** (other packages it needs). One application may need shared libraries. The package manager can resolve those relationships, but you must still review what it proposes to add or remove.
+
+A **repository** is a configured source of package metadata and downloadable packages. Your Ubuntu release and configured repositories determine which versions are offered. A random website download is not automatically equivalent to a package from a configured, trusted source. Check the origin and instructions before adding repositories or copying installation commands.
+
+```text
+Configured repository -> local package index -> proposed package/download
+                                             -> installed files and dependencies
+```
+
+The arrow from the repository to the index represents fetching current metadata. Looking up a package in an old index does not guarantee the repository still offers the same version.
+
+## 2. Separate the index from installed software
+
+APT maintains a local **package index**, a list of versions available from configured repositories. `apt update` refreshes that list. It does **not** itself upgrade installed packages. `apt upgrade` compares installed versions with the index and proposes upgrades. These commands are different steps:
+
+```text
+sudo apt update   -> refresh available-package information
+sudo apt upgrade  -> propose and, after confirmation, install package upgrades
+```
+
+These are explanatory examples, **not commands to run for this chapter**. Both can contact repositories; upgrade can change system packages, use bandwidth, restart services, or require a reboot. The word “update” is easy to misunderstand because everyday speech uses it for both refreshing a list and changing software. In APT, read the specific subcommand.
+
+An **upgrade within an Ubuntu release** is also different from moving to a **new Ubuntu release**. A release upgrade changes the operating system release and needs separate planning. We do not perform either action here.
+
+## 3. Inspect an installed package without changing it
+
+On an Ubuntu terminal, try:
+
+```bash
+apt --version
+apt list --installed bash
+apt show bash
+```
+
+`apt --version` checks that APT exists. `apt list --installed bash` asks whether the `bash` package is installed and shows its version if present. `apt show bash` displays metadata such as description and dependencies from package information available locally; its output and version vary by Ubuntu release. If `bash` is absent under that package name, use another familiar installed package shown by `apt list --installed`, or use the paper example below. These commands do not install or upgrade anything.
+
+Read the result slowly. In a line like `bash/noble-updates 5.2.x amd64 [installed]`, `bash` is the package name, the release/source label identifies where the listed version came from, `5.2.x` is a **fictional shortened version**, `amd64` is an architecture label, and `[installed]` indicates local installation. Do not expect this exact line or version on your machine.
+
+An installed package may have a newer version available in a repository. That observation alone does not tell you whether your package index is current or whether an upgrade is safe to perform immediately. In a managed system, follow the owner's update policy and maintenance window.
+
+## 4. What installation and removal would do
+
+`apt install NAME` asks APT to install a named package, possibly adding dependencies. `apt remove NAME` asks it to remove a package; related packages or configuration can also be affected. `apt purge NAME` can remove associated configuration. These commands are **concepts for now**, not exercises. A broad `autoremove` or `full-upgrade` may propose removal of packages you still care about. Never approve a change from a command copied without understanding its summary.
+
+When an administrator plans a change, a sensible sequence is: identify the correct package and trusted source, inspect its description and version, review dependencies and proposed additions/removals, check backup and recovery needs, choose a suitable time, then confirm and verify the result. A package name that looks familiar is not proof of provenance or safety.
+
+## 5. Why updates matter to security
+
+Software contains defects. Maintainers may publish versions that fix security issues, reliability problems, or both. Delaying fixes can leave known weaknesses in place. Installing every change blindly can also disrupt a critical service. Good maintenance combines timely patching with an understanding of what will change. Keep the OS release supported, use trustworthy repositories, and record failures rather than hiding them.
+
+Package managers are not the only way software reaches a machine. A browser download, language package manager, container image, or vendor installer may follow a different update path. An APT check does not prove that every application on the computer is current. We will return to software inventory and vulnerability management later.
+
+## Worked example: confusing update and upgrade
+
+Mina says, “I ran `apt update`, so all my installed programs now have security fixes.” What can you tell her? `apt update` refreshed the **list** of available package versions. It did not install those versions. An authorized administrator must review and apply appropriate upgrades, then verify the result. If Mina is on a managed computer, she should follow its maintenance process rather than applying `sudo` commands herself.
+
+## Guided practice
+
+Consider this fictional result:
+
+```text
+bash/example-release 5.2.x amd64 [installed]
+Description: GNU Bourne Again SHell
+Depends: base-files, libc6
+```
+
+1. Which part is the package name? Which part indicates it is installed?
+2. What does `Depends` tell you?
+3. Would `apt update` alone replace the installed package?
+4. Why should you read a proposed removal list before confirming a package action?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>The package name is <code>bash</code>; <code>[installed]</code> marks the local installation. <code>Depends</code> lists other packages required by this package. <code>apt update</code> refreshes package information, not installed files. A proposed action may remove software or dependencies you still need, so review it before authorizing a change.</p>
+</details>
+
+## Independent assignment
+
+If you have Ubuntu, run only the three read-only inspection commands above. Privately write the package name, one version shown, and one dependency or description. Explain the difference between index refresh and package upgrade in your own words. If APT is unavailable, use the fictional output. Do not share a full machine inventory, install anything, add a repository, or use `sudo` for this assignment.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu Managing your software** tutorial provides an illustrated walk-through of package metadata, installation, and updates. Read its APT overview and index-versus-upgrade sections; its installation commands are examples for an authorized practice machine later. The optional **Install and manage packages** guide is a concise command reference. The exam assesses the explanation and safe decision process in this lesson, not memorization of every APT flag.
+
+## Knowledge check
+
+1. What are packages, repositories, and dependencies?
+2. What changes when `apt update` runs? What changes when an upgrade is confirmed?
+3. Which inspection command can show whether `bash` is installed?
+4. Why does an APT package list not cover all software on a machine?
+5. What should you inspect before approving an install, removal, or upgrade?
+
+Next we will inspect Linux network settings using the same observe-first approach.

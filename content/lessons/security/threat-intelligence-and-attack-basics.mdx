@@ -1,0 +1,108 @@
+# Threat intelligence and ATT&CK: clues, behavior, and decisions
+
+## Why this matters
+
+A report says attackers used a suspicious domain and created new accounts after signing in. Should a school block the domain, search its logs, or announce that a named group attacked it? The report may be useful, but only when the school checks whether the information applies to its own systems and separates clues from conclusions.
+
+This lesson uses an invented report and invented records. You will not contact a suspicious domain, scan a site, or inspect private logs.
+
+## Learning goals
+
+Explain what threat intelligence is for; distinguish an indicator from behavior; describe ATT&CK tactics and techniques; note why attribution requires more evidence; and turn a fictional report into a cautious defensive question.
+
+## 1. Begin with the decision
+
+**Threat intelligence** is information about possible threats, interpreted so a defender can make a decision. A useful report tells you its source, when the information was observed, what behavior occurred, and why it might matter to an asset you protect. A list of alarming words without context is less useful.
+
+Suppose a school operates a course portal. A fictional report says some organizations saw unauthorized accounts created after an attacker obtained valid credentials. The school first asks: Does our portal allow account creation? Who can create accounts? Do our logs record it? The report suggests questions. It does not prove the school was attacked.
+
+## 2. Indicators are clues with expiry dates
+
+An **indicator** is an observable detail that may help find related activity, such as a domain, address, file hash, or account name. An indicator needs context. A domain seen in a report might later change owners or be shared by legitimate services. A file hash can identify exact bytes but does not explain why they appeared on a device.
+
+```text
+Report: suspicious.example.invalid appeared in several cases
+Local question: do authorized logs show this domain in the relevant period?
+Possible result: a match needs context; no match depends on log coverage
+```
+
+The domain above is invented and uses an invalid training suffix. Do not browse it. A matching clue is not an incident verdict. A missing clue is not proof that every system is safe. Record the report date, source, observation period, and confidence.
+
+### Make a prediction
+
+If a school log contains the same domain as a report, can the analyst name the person behind the activity?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>No. A domain match is a lead. The analyst needs authorized context about the request, timing, user, and other evidence before drawing conclusions, and attribution may still be impossible.</p>
+</details>
+
+## 3. Behaviors often outlast one indicator
+
+A domain can be replaced quickly. A behavior such as creating an unauthorized account or repeatedly requesting another learner's result is often more useful for designing a detection rule. Behavior still needs context: an administrator may legitimately create a new account, and a learner may click an old link by mistake.
+
+The defender's question becomes, “Which account-creation events were unusual, and did the creating account have authority?” That can lead to a log review, an access-control check, or a change in alerting. It does not require copying a reported attack step or testing a third-party service.
+
+## 4. Read MITRE ATT&CK as a map of behavior
+
+**MITRE ATT&CK** is a public knowledge base of adversary behaviors observed in real-world operations. It organizes actions into **tactics** and **techniques**. A tactic describes the attacker's goal or **why**. A technique describes a method or **how** that goal may be pursued. A sub-technique can describe a more specific method.
+
+```text
+Tactic: why might an adversary act?        Example: keep access
+Technique: how might they pursue it?      Example: misuse account changes
+Observation: what did our records show?   Example: new account created
+```
+
+This is a teaching example, not an exact ATT&CK technique label. To use the real matrix, start at the linked MITRE “Get Started” page, read the tactic/technique definitions, and then explore the Enterprise Matrix as optional reading. ATT&CK does **not** prove who performed a particular action, that every technique happened, or that a matching event is malicious. The matrix is updated over time; avoid memorizing a fixed number of columns or techniques.
+
+## 5. Walk through a fictional report
+
+Fictional report: “Several schools saw unknown accounts created after unusual sign-ins to administrator accounts. Some cases also contacted `suspicious.example.invalid`.”
+
+Fictional local records:
+
+```text
+09:00 UTC  admin-1  successful sign-in
+09:04 UTC  admin-1  created helper-7 account
+09:06 UTC  helper-7  signed in
+```
+
+These records show account creation and sign-in. They do not show a domain request, whether admin-1 was authorized to create helper-7, or who controlled admin-1 at 09:00. A cautious analyst checks the change request, admin account activity, approved role assignments, and relevant authorized logs. If the action lacks a legitimate explanation, escalate through the incident response process.
+
+Do not label the event “the same attacker” merely because it resembles the report. Many actors can use the same method, and a legitimate administrator can create an account. **Attribution**—identifying an actor—requires much more evidence and often remains uncertain.
+
+## 6. Turn intelligence into a useful action
+
+Write a short note with four parts: source and date; applicable assets; observed local evidence; and a proposed, authorized defensive action. For example, “Review account-creation events on the course portal for the report period and confirm each has an approved owner.” If the product or feature is absent from the inventory, record that finding rather than forcing the report to fit.
+
+Good threat intelligence supports better detection, patch priorities, and response preparation. It is not a reason to run an exploit, collect private data for a class exercise, or publish an unverified accusation.
+
+## Guided practice
+
+Use the fictional report and records above:
+
+1. Name one indicator and one behavior in the report.
+2. State one fact established by the local records and two unknowns.
+3. Which defensive log or approval record would you request through an authorized process?
+4. Write one sentence using “may” or “could” that accurately describes the relationship between report and local records.
+
+<details>
+  <summary>Show one possible answer</summary>
+  <p>The domain is an indicator; account creation after a sign-in is a behavior. The local records show admin-1 created helper-7. We do not know whether the creation was approved or who controlled admin-1. An authorized reviewer could check the approved change request and account audit records. The local sequence may resemble the report's behavior, but the available records do not establish compromise or attribution.</p>
+</details>
+
+## Independent assignment
+
+Write a one-page **fictional** threat-intelligence note with a source and date, one indicator, one behavior, an asset relevance check, two evidence limits, and one authorized defensive follow-up. Use invented domains and accounts only. Do not browse indicators, scan a live target, or upload private logs.
+
+## Supporting and bonus reading
+
+The linked **MITRE ATT&CK Get Started** page explains tactics as “why” and techniques as “how.” Read its Key Concepts section. The linked **Enterprise Matrix** is optional bonus exploration; its size and detail are not required for this exam. The original fictional case contains everything assessed.
+
+## Knowledge check
+
+1. What turns a threat report into useful intelligence for a school?
+2. Why is an indicator a clue rather than proof?
+3. What is the difference between a tactic and a technique in ATT&CK?
+4. Why does a behavior match not identify a threat actor?
+5. What should a defensive follow-up say about unknowns and authorization?

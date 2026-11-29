@@ -1,0 +1,129 @@
+# Wireless connections: Wi-Fi, Bluetooth, and NFC
+
+## Why this matters
+
+Your laptop can join a Wi-Fi network, send audio to headphones over Bluetooth, and tap a phone against an NFC reader. All three use radio, but they solve different problems. Choosing the right one helps you set up devices, explain what a connection does, and troubleshoot safely.
+
+This lesson starts with the devices you already know. You do not need to buy equipment, change router settings, or install an app.
+
+## Learning goals
+
+By the end, you should be able to:
+
+1. Describe what connects to what in a Wi-Fi, Bluetooth, or NFC interaction.
+2. Explain why a working wireless link does not necessarily mean internet access.
+3. Choose the appropriate technology for a familiar task and give a reason.
+4. Check a connection problem without exposing a password or changing shared equipment.
+
+## 1. Start with the job, not the radio
+
+A **connection** is a way for devices to exchange information. A **network** is a group of devices that can communicate. The **internet** connects many networks. These words are related, but they are not interchangeable: two devices can communicate locally even when the internet is unavailable.
+
+Think of a school: Wi-Fi is like a doorway into the school's local hallways. The school's exit to the city is another step. Being inside the school does not prove that the exit is open. Bluetooth is more like a direct conversation with a nearby classmate. NFC is like a brief tap to exchange a small message.
+
+These are analogies. The actual information is carried by radio signals and interpreted by each technology's rules, called **protocols**.
+
+## 2. Wi-Fi joins a local network
+
+In a typical home setup, your phone or laptop is a **client**. It exchanges radio signals with a **wireless access point**. Many home boxes combine an access point, router, and other functions in one device, so people often call the whole box a “Wi-Fi router.” The access point supplies the wireless link; the router can forward traffic toward other networks.
+
+```text
+Laptop  -- Wi-Fi radio -->  access point  -- local network -->  router  -->  internet service
+```
+
+The diagram shows a common path, not a requirement that every network have internet. A local printer, for example, may still be reachable when the internet service is down.
+
+The **SSID** is the network name shown in the Wi-Fi list. Selecting it and entering the correct credentials lets a device attempt to join. A “connected” status means the device has established a wireless connection; it does not prove that it obtained usable network settings, can find websites by name, or can reach the internet. Those later steps are taught in Networking Foundations.
+
+The SSID is a label, not the Wi-Fi password. A password is one way to prove you are allowed to join; the access point may still refuse the connection, and a successful connection may still lack a route to the internet. Do not put a real network name or password in a classroom answer.
+
+### Worked journey: from phone to website
+
+1. Your phone selects the home Wi-Fi network name and connects to the access point. At this point, you have evidence of a **local wireless link**.
+2. The local network supplies settings that let the phone communicate beyond that link. A home router can forward traffic toward the internet service. These are separate steps; Networking Foundations will teach the settings in detail.
+3. Your browser asks for a website. Name lookup and the remote website must also work before a page appears. If the page fails, do not immediately conclude that the Wi-Fi radio is broken.
+
+Now change only the final destination: the phone sends a page to a printer on the same home network. The first step still matters, but the path may stay local. This is why printing can work during an internet outage.
+
+**Try predicting:** Your phone can print over home Wi-Fi, but no websites open. Which part of the diagram could still work? The phone-to-access-point link and local printer path could work while the internet path fails.
+
+## 3. Bluetooth connects nearby devices
+
+Bluetooth commonly connects a phone or computer to headphones, a mouse, a keyboard, or another nearby device. Many Bluetooth devices communicate directly without a Wi-Fi access point. **Pairing** is the setup process in which devices discover and establish a trusted relationship. After pairing, they may reconnect automatically when available.
+
+Bluetooth does not by itself mean internet access. A headset can keep playing locally stored music while the phone is offline. Some devices use Bluetooth to exchange small amounts of data or control messages. Different Bluetooth modes and products have different range, power use, and capabilities; do not assume one fixed distance for every device.
+
+**Paired** means the devices have completed their introduction and remember each other. **Connected** means they are currently communicating. A remembered headset may be paired but disconnected because it is off, out of reach, or connected to a different phone. If the headset is connected but silent, the phone may be sending sound to another output. Check these states in that order before changing settings.
+
+When pairing, check the device name and any displayed code before accepting. Pair only a device you intend to connect. If an unfamiliar device appears, you do not need to pair with it.
+
+## 4. NFC is a deliberate, very close tap
+
+**Near Field Communication (NFC)** exchanges a small amount of information when compatible devices are brought within a few centimeters. Common examples include tapping a phone at a payment or transit reader and reading an NFC tag. The short distance makes accidental interactions less likely, but proximity alone does not make every NFC action safe. Check what the phone or reader asks you to approve.
+
+An NFC tag might hold a web address. Your phone can read that address with NFC, but opening the website then needs a separate network connection, such as Wi-Fi or mobile data. NFC may also help start a Bluetooth or Wi-Fi setup; the technologies still have separate jobs.
+
+If you have no NFC device, do the paper exercise below. The learning goal is to explain the connection, not to make a payment or scan an unknown tag.
+
+## 5. Compare the three without memorizing a distance chart
+
+- **Reach a local printer or internet service from home:** choose Wi-Fi to join the local network through an access point.
+- **Connect headphones to a phone:** choose Bluetooth for the nearby audio accessory.
+- **Tap a transit reader or read a nearby tag:** choose NFC for the brief, very close interaction.
+
+Range and speed vary by product, obstacles, configuration, and radio conditions. The examples are about typical purpose, not a promise that any particular device supports a feature.
+
+## 6. Troubleshoot one layer at a time
+
+Suppose headphones will not play sound. First ask whether the headphones are on and have power. Check whether Bluetooth is enabled and the intended device is selected. Then check whether they are paired and connected. Finally check the computer's audio output selection. Reinstalling drivers or resetting every connection is not a useful first step.
+
+Use this short evidence trail before deciding on a fix:
+
+```text
+Headphones powered on?
+  ↓ yes
+Bluetooth enabled on the phone or computer?
+  ↓ yes
+Correct accessory paired and currently connected?
+  ↓ yes
+Correct audio output selected and volume audible?
+```
+
+If a step is “no” or “unknown,” inspect that step before moving on. A paired device that is not connected points to a different check than a connected device with the wrong audio output. The diagram is a reasoning aid; do not change a shared device or accept an unfamiliar pairing request.
+
+Suppose Wi-Fi says “connected” but a website will not load. Compare another website, another app, or another device on the same network. Record what works. A working local connection with failing websites suggests you should investigate later steps rather than assuming the radio itself failed. Do not share your Wi-Fi password in a screenshot or support message.
+
+For an NFC tap that does nothing, check whether both devices support NFC and whether the correct tap area is being used. Do not test with a real payment or access credential just for this exercise.
+
+## Guided practice: trace a task
+
+Draw three boxes labelled **phone or laptop**, **nearby device or access point**, and **other network**. For each situation below, write the radio technology between the first two boxes and whether the third box is necessary. First identify the two devices that exchange radio signals; then decide whether the task also needs a path beyond them:
+
+1. Phone sends audio to paired headphones.
+2. Laptop joins home Wi-Fi and opens a local printer page.
+3. Phone reads an NFC tag that contains a website address, then opens the site.
+
+<details>
+  <summary>Show a sample answer</summary>
+  <p>1. Bluetooth connects phone and headphones; another network is not needed for locally stored audio. 2. Wi-Fi connects laptop to the access point; internet is not necessary for a local printer. 3. NFC reads the tag; opening its website needs a separate network path such as Wi-Fi or mobile data.</p>
+</details>
+
+## Independent assignment
+
+Without changing any settings, look at the connection controls on your own device. Record which of Wi-Fi, Bluetooth, and NFC it supports and name one everyday use for each supported feature. If you have access to a Bluetooth accessory you own, you may inspect its paired/connected status; pairing it is optional. If you lack a device, use the examples in this lesson.
+
+For each example, write three short answers: **What connects to what?** **Is internet access needed for the stated task?** **What is the first safe check if it fails?** For a phone playing a downloaded song through Bluetooth headphones, the answers are phone-to-headphones, no internet needed, and check headset power or connection status. Keep network names, device identifiers, and credentials out of anything you submit.
+
+## Supporting resources
+
+Read the focused resources linked below this lesson after the main explanation. Cisco's Wi-Fi overview explains the access point and router roles. Microsoft's pairing guide shows the steps on Windows; use it only if you have a Windows device. The NFC Forum explains the everyday “tap” model. They supplement the original lesson; the chapter exam checks the concepts taught here.
+
+## Knowledge check
+
+1. What does “connected to Wi-Fi” prove, and what does it leave unproven?
+2. Why can Bluetooth headphones work while the phone is offline?
+3. An NFC tag holds a website address. Which connection reads the tag, and which connection might open the site?
+4. Why should you verify the device name or code when pairing?
+5. What would you check first if a wireless connection fails: shared router settings or the observed symptom and device status? Why?
+
+You are ready for the chapter exam when you can answer these in your own words. If a question is unclear, revisit the numbered section before taking the exam.

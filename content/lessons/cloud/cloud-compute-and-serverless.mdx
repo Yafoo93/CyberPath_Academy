@@ -1,0 +1,75 @@
+# Cloud Compute and Serverless
+
+## What you will learn
+
+You will choose a sensible way to run code in the cloud: a virtual machine, a managed application platform, or an event-driven function. You will explain what the provider manages, what the customer still manages, and how cost and scaling affect the choice. This chapter uses a fictional school and requires no cloud account.
+
+## 1. Storage holds data; compute does work
+
+The school now stores event photos and controls access to them. It wants a program to make small preview images after each upload. Storage keeps the image. **Compute** runs the program that transforms it. A compute service supplies processing capacity; the service model determines how much infrastructure the school operates itself.
+
+```text
+Photo upload → stored image → compute runs preview code → stored preview
+                                   ↑
+                         Who manages this runtime?
+```
+
+The diagram shows a sequence, not a particular vendor product. A preview operation may fail; the school must decide how to detect that and retry safely.
+
+## 2. Option one: a virtual machine
+
+A cloud **virtual machine (VM)** behaves like a computer with a guest operating system. The school chooses an OS, installs its application, and runs it. It usually handles guest OS updates, installed software, application bugs, access rules, and data. The provider operates the underlying physical infrastructure.
+
+A VM is useful when the program needs a particular OS or system configuration. It also creates administration work. Even if the photo program runs only briefly, a VM left running may continue to consume paid capacity. Turning off one VM may not remove every associated charge, such as storage; check the service's actual pricing and cleanup steps.
+
+## 3. Option two: a managed application platform
+
+A **managed application platform** lets developers deploy their web application without managing the underlying guest OS. The provider operates more of the runtime. The school still maintains its code, application settings, user permissions, data, and recovery plan.
+
+This fits a website that needs to answer requests throughout the day. It can be easier to operate than a VM, though the platform may limit supported runtimes or system-level customization. “Managed” does not mean secure by default: a bug in the school’s code or an overly broad service identity remains the school's problem.
+
+## 4. Option three: an event-driven function
+
+A **function** is a small unit of code that runs when triggered by an event or schedule. In the photo example, an upload event can trigger preview creation. The provider operates the underlying servers and starts execution when needed. This is often called **serverless**. Servers still exist; the school does not administer them for that service.
+
+The school still writes and tests the function, limits its permissions, handles errors, protects input, and understands runtime and billing limits. A function may be a poor choice for work that must run for a very long time or needs unusual system access; exact limits depend on the provider and product.
+
+```text
+VM                     Managed app              Function
+School manages OS      Provider manages OS      Provider manages runtime
+School manages code    School manages code      School manages code
+Always-on possible     Web requests possible    Event/schedule trigger
+```
+
+These are common patterns, not a universal ranking. First describe the task, then choose a service.
+
+## 5. Capacity, availability, and cost
+
+**Scaling** means adjusting capacity as demand changes. A VM might need more instances or a larger size. A managed platform or function may offer automatic scaling, but the school should still know service limits and set suitable usage and cost controls. More capacity does not repair broken code or an access mistake.
+
+Availability asks whether the program continues when one component fails. The school needs to know how a failed preview job is noticed and retried, and whether duplicate events could create duplicate previews. A provider's managed service helps with infrastructure work, but the school's application behavior still needs planning.
+
+## Guided exercise: choose for three tasks
+
+On paper, choose a starting compute option for each fictional task and name one customer responsibility:
+
+1. The school needs a legacy program that requires a particular guest OS configuration.
+2. The school deploys a web portal it wrote and wants the provider to manage the underlying OS.
+3. The school creates a thumbnail whenever an event photo is uploaded.
+
+**Check your reasoning:** A VM fits task 1, a managed application platform fits task 2, and an event-driven function is worth evaluating for task 3. In every case, the school still protects its code, data, and access. A different choice can be reasonable if you explain its requirements and tradeoffs.
+
+## Assignment: a deployment decision card
+
+For the photo-preview task, draw a four-row decision card: trigger, compute choice, who maintains the runtime, and what can fail. Add a fifth row for one cost question and a sixth for the function or application's minimum storage permission. Use invented data only. Do not deploy anything.
+
+You are done when you can explain why “serverless” does not mean “no servers” or “no customer responsibilities.” Then take the ten-question chapter exam. Pass at 80% and mark the lesson complete before the current Cloud Skills final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Microsoft Learn: Describe Azure compute services](https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/) compares VMs, managed application hosting, and functions in a beginner module. Focus on the compute options; vendor setup is not required.
+- **Bonus:** [Google Cloud: What is serverless computing?](https://cloud.google.com/discover/what-is-serverless-computing) explains provider-managed execution and event-driven use cases. Treat product examples as optional.
+
+## Knowledge check
+
+If a function creates a preview with the wrong permissions, which party must correct the function's access? If the provider operates the servers, does that remove the need to test the function's behavior?

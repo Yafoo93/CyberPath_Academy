@@ -1,0 +1,140 @@
+# Python Dictionaries and JSON
+
+## What you will learn
+
+You will recognize a Python dictionary, read a small JSON file, check that its shape and values match what your program expects, and summarize invented events. This builds on the previous lessons' loops, functions, and read-only file handling. Use only the fictional data below.
+
+## 1. From a label to an event
+
+So far, a log line contained just `ALLOW` or `DENY`. A useful event may need more information, such as where it came from. Python can keep related values in a **dictionary**:
+
+```python
+event = {"status": "DENY", "source": "web"}
+print(event["status"])
+```
+
+The braces contain key-value pairs. The key `"status"` points to `"DENY"`; the key `"source"` points to `"web"`. The print statement displays `DENY`. A dictionary is data, not a permission rule or executable command.
+
+```text
+event
+ ├─ status → DENY
+ └─ source → web
+```
+
+The diagram shows one event's fields. A list can hold several such dictionaries.
+
+## 2. JSON is a way to store structured data
+
+**JSON** is a text format for values such as objects, arrays, strings, numbers, booleans, and null. A JSON object resembles a Python dictionary; a JSON array resembles a Python list. The syntax is not identical to Python: JSON uses double-quoted strings and has its own literal spellings. Do not paste JSON text into Python source and assume it is Python code.
+
+In your local practice folder, create `events.json` as UTF-8 text with exactly this invented data:
+
+```json
+[
+  {"status": "ALLOW", "source": "web"},
+  {"status": "DENY", "source": "vpn"},
+  {"status": "UNKNOWN", "source": "web"},
+  {"status": "DENY", "source": "web"}
+]
+```
+
+The outer square brackets are an array of four objects. The first object has two fields. Every comma and quotation mark matters. No real usernames, addresses, passwords, or student records are needed.
+
+## 3. Decode the file, then check its shape
+
+Python's standard `json` module can decode the file. Create `summarize_json.py` in the same folder:
+
+```python
+import json
+
+with open("events.json", "r", encoding="utf-8") as source:
+    events = json.load(source)
+
+print(type(events).__name__)
+```
+
+Run `py summarize_json.py` on Windows or `python3 summarize_json.py` on Linux/macOS. You should see `list`. `json.load` **parses data** from the open file; it does not execute the contents. `with` closes the file, and `"r"` leaves it unchanged.
+
+A file can be valid JSON but have the wrong shape. For example, `{"status": "DENY"}` is one JSON object, not the list this exercise expects. Before looping, check `isinstance(events, list)`. Before calling dictionary methods on each item, check `isinstance(event, dict)`. These checks make the program's assumptions visible.
+
+## 4. Validate the field you use
+
+Even a dictionary might lack `status`, or hold a number instead of a text label. After confirming it is a dictionary, `event.get("status")` returns the value if present and `None` if missing. The program then accepts only the exact strings `"ALLOW"` and `"DENY"`. Anything else counts as invalid. It does not guess or run unfamiliar text.
+
+Here is the complete script. Replace your short script with it:
+
+```python
+import json
+
+
+def summarize(events):
+    if not isinstance(events, list):
+        raise ValueError("Expected a list of events")
+
+    denied_count = 0
+    invalid_count = 0
+
+    for event in events:
+        if not isinstance(event, dict):
+            invalid_count += 1
+            continue
+
+        status = event.get("status")
+        if status == "DENY":
+            denied_count += 1
+        elif status != "ALLOW":
+            invalid_count += 1
+
+    return denied_count, invalid_count
+
+
+try:
+    with open("events.json", "r", encoding="utf-8") as source:
+        events = json.load(source)
+    denied, invalid = summarize(events)
+except FileNotFoundError:
+    print("events.json was not found in this folder")
+except UnicodeDecodeError:
+    print("events.json is not valid UTF-8 text")
+except json.JSONDecodeError:
+    print("events.json is not valid JSON")
+except ValueError as error:
+    print(error)
+else:
+    print(f"Denied: {denied}")
+    print(f"Invalid: {invalid}")
+```
+
+Read the function from top to bottom. It first rejects a top-level value that is not a list. It starts two counters. For each item, it checks for a dictionary. `continue` skips to the next item after counting a non-dictionary as invalid. For a dictionary, it reads `status` without assuming the key exists. The function returns two counts.
+
+The `try` block reads and summarizes. The `except` blocks give different messages for a missing file, incorrect text encoding, malformed JSON, or wrong top-level shape. With the four sample events, the output should be:
+
+```text
+Denied: 2
+Invalid: 1
+```
+
+The `UNKNOWN` event is invalid. The `source` field is included to show structured data, but this first script does not use it for a decision. Do not claim that it has validated every field.
+
+## 5. Predict one malformed case
+
+Make a backup copy of your invented `events.json`. In `events.json`, remove one comma between objects and run the script. You should see `events.json is not valid JSON`. Restore the original file from your copy afterward. Do not edit a real log or incident file to try this.
+
+## Guided practice
+
+Add `{"status": 7, "source": "web"}` and `{"source": "vpn"}` to the invented array, with commas in the correct places. Predict the counts before running. The denied count remains **2**; the invalid count becomes **3**. The number `7` is not an accepted status string, and the final object has no status key. Restore the four-event sample after checking.
+
+## Assignment
+
+Write a short note explaining the difference between **valid JSON** and **valid data for this program**. Include one example of syntactically valid JSON with the wrong top-level shape, and one event dictionary with an invalid `status`. Then run the invented sample and record the two counts. Keep all files local and fictional.
+
+Take the ten-question chapter exam after you can explain `json.load`, list and dictionary checks, `.get`, `continue`, and the four error paths. Pass with at least 80% and mark this lesson complete before the current Programming for Security final opens.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Python tutorial: Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) explains key-value pairs and `.get`. This lesson contains everything assessed.
+- **Bonus:** [Python standard library: json](https://docs.python.org/3/library/json.html) documents `json.load` and decoding errors in more detail. It is a reference page; you do not need to memorize it.
+
+## Knowledge check
+
+Can a file be valid JSON but still wrong for this program? What happens if one event is a number rather than a dictionary? Why is `json.load` safer than treating file text as Python code?

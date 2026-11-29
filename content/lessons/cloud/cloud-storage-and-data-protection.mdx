@@ -1,0 +1,81 @@
+# Cloud Storage and Data Protection
+
+## What you will learn
+
+You will choose between object, file, and block storage; explain who can access a stored item; and distinguish redundancy, backup, encryption, and deletion. The exercises use invented school files. You do not need a cloud account.
+
+## 1. Follow one school file
+
+The school has a photo from a public event, a private learner report, and an operating-system disk for its website server. All three contain data, but they are used differently. The photo may be downloaded as a whole item. Staff browse reports in folders. The server reads and writes pieces of a disk.
+
+Cloud storage means the data lives on provider-managed infrastructure and is reached through a network or service. The school still chooses what data to upload, who may read it, how long to keep it, and how to recover it.
+
+```text
+Public event photo  → object: item + identifier + metadata
+Staff report folder → file: folders / reports / report.pdf
+Website VM disk     → block: disk-like volume used by an OS
+```
+
+The diagram shows three ways to organize storage, not three security levels. Any of them needs suitable access controls.
+
+## 2. Choose the storage shape
+
+**Object storage** holds separate items called objects. Each object has content, an identifier, and metadata such as content type. Objects commonly live in logical containers called *buckets*. This suits photos, downloads, log archives, and many backups. A bucket is not automatically public; permissions decide who can list or fetch its objects.
+
+**File storage** presents familiar files and folders. A group can work with a shared directory, subject to the service's permissions and network access. This suits team documents and applications that expect paths like `reports/2026/summary.pdf`.
+
+**Block storage** provides a disk-like volume. An operating system can format it with a file system and use it for a VM's system disk or a database workload. You normally do not hand an end user a block volume just to share one photo.
+
+These are patterns, not rigid product labels. A cloud provider may offer several types, and an application may use more than one. First ask how the application needs to read and write data.
+
+## 3. Trace an access decision
+
+Suppose a private learner report is stored in an object bucket. A staff member signs in, the service identifies the account, and a permission rule decides whether that identity may read the report. **Authentication** answers who it is; **authorization** answers whether that identity may perform this action on this item.
+
+```text
+Staff identity → sign in → request report → permission check → allow or deny
+                                               ↑
+                                   school decides who needs access
+```
+
+The school should give the two authorized staff members read access to the needed report, not make the whole bucket public or hand out a permanent full-access key. Public *cloud* means the provider offers services to many customers; it does not mean every stored file is public. Conversely, an accidental public setting can expose a file even when the school intended it to be private.
+
+**Practical rule:** Start with private access, grant the smallest useful permission, review who still needs it, and remove access when the role ends. Check the actual service's access documentation before any real deployment.
+
+## 4. Protect data in several different ways
+
+**Encryption in transit** helps protect data while it moves over a network, commonly using HTTPS/TLS. **Encryption at rest** helps protect stored data. Neither corrects an overly broad permission: an authorized but wrong recipient can still receive readable data.
+
+**Redundancy** keeps additional copies so one hardware failure does not destroy the only copy. It improves durability or availability, depending on the design. If someone deletes a file and the deletion is copied to every replica, redundancy alone may not bring it back.
+
+**Backup or version recovery** keeps a recoverable earlier state. A useful plan states what is backed up, how often, where it is kept, who can restore it, and whether a restore has been tested. A backup that nobody can restore is only a hope. Different services offer different versioning and retention controls, so confirm their behavior before relying on them.
+
+**Retention and deletion** answer how long data is needed. Keeping private learner records forever creates more exposure and cost. The school should follow its own retention rules, delete what is no longer needed, and understand whether backups keep older copies for a further period.
+
+| Problem | Control to investigate first | Why |
+| --- | --- | --- |
+| Wrong person reads a report | Narrow access permissions | Redundancy does not restrict readers |
+| Stored media is obtained without its key | Encryption at rest | It protects stored content under the service's key model |
+| One storage device fails | Redundancy | Another copy may keep data available |
+| A needed file is deleted | Tested backup or version restore | Replicas may carry the deletion |
+
+## Guided exercise: classify and protect
+
+On paper, make three rows: `public-event-photo.jpg`, `learner-report.pdf`, and `website-vm-disk`. For each, write (1) object, file, or block as a reasonable first choice, (2) who should be allowed to read it, and (3) one recovery action after accidental deletion. Then explain why the public event photo and private report should not automatically share the same access rule.
+
+**Check your reasoning:** An object is a good choice for the photo; a shared file system can fit staff reports, though an object could also fit if the application uses it; block suits the VM disk. The private report should be limited to authorized staff. Each important item needs a realistic restore or recreation plan. There may be more than one valid storage choice when the use case is explained.
+
+## Assignment: fictional storage plan
+
+The school wants to store 100 public event photos and 20 private learner reports. Draw a table with columns for data, storage shape, readers, encryption, recovery, and deletion rule. Include at least one difference between redundancy and backup. Describe how a staff member's access would be removed after leaving the school. Use invented file names only.
+
+You have finished when another learner can tell why each permission and recovery choice exists. Take the ten-question chapter exam, then mark the lesson complete. The current Cloud Skills final draws questions from both cloud chapters.
+
+## Supporting and bonus reading
+
+- **Supporting, optional:** [Google Cloud: What is cloud storage?](https://cloud.google.com/learn/what-is-cloud-storage) explains object, file, and block storage in everyday language. Focus on the “Types of Cloud Storage” section; vendor product examples are optional.
+- **Bonus:** [Microsoft Learn: Describe Azure storage services](https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/) introduces storage types and redundancy in more detail. It includes Azure-specific terms that are not required for this exam.
+
+## Knowledge check
+
+Why might a private report be lost even when a provider stores several replicas? Which separate controls would you use to limit who can read it and to restore an accidentally deleted copy?

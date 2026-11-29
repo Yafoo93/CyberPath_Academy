@@ -1,0 +1,106 @@
+# Network storage: NAS and SAN
+
+## Introduction
+
+Your laptop stores a file on its own drive. A school may instead let many learners open files kept on another machine. That is **network storage**: data is reached across a network rather than only through a drive attached to the user's computer. Two names you will meet are **NAS** (network attached storage) and **SAN** (storage area network). Both make storage available over a network, but they usually present it at different levels.
+
+This chapter uses fictional school cases and a paper design exercise. It does not ask you to buy storage hardware, connect a share, or change a real network. The distinctions matter later when you assess access, outages, and backups.
+
+## Learning goals
+
+Explain local versus network storage; distinguish file-level NAS from block-level SAN; trace which device manages files in each case; choose a reasonable design for a simple scenario; and explain why redundancy, access control, and backup solve different problems.
+
+## 1. Start with a file on one computer
+
+When you save `notes.txt` on a laptop's own drive, the operating system manages the local filesystem and finds the file's data on that drive. Another laptop cannot read it just because both are on the same LAN. The owner must deliberately share the file or move it to a service that both can access.
+
+```text
+Laptop -> its filesystem -> its own drive -> notes.txt
+```
+
+This is **direct or local storage** from the laptop's point of view. It is simple, but a class needs a plan if several people must use the same material. A shared folder is one possible answer.
+
+## 2. NAS presents files across a network
+
+A **NAS** provides file-level access. Think of a managed shared folder: clients ask the storage system for a named file or directory. The NAS manages the filesystem behind that share. In our school, a teacher puts worksheets on a NAS and gives students read access to the class folder. Students do not need to manage the NAS's underlying disk blocks.
+
+```text
+Student laptop ---- LAN ---- NAS shared folder ---- worksheets/
+Teacher laptop ---- LAN ----/
+```
+
+Common file-sharing approaches include NFS and SMB, depending on the systems and environment. A NAS may use several disks internally, but “NAS” describes how clients receive **files**, not a promise about a particular number of disks. A network outage can make the share unavailable even if the data remains on the NAS. A permission mistake can expose a folder to the wrong people. Ask who can read, write, and administer each share.
+
+## 3. SAN presents storage blocks to servers
+
+A **SAN** is a storage network that commonly provides **block-level storage** to servers. Instead of asking a NAS for `worksheets/week1.pdf`, a server sees a remote storage volume that behaves more like a disk. The server then manages a filesystem or application data on that volume. SAN designs can use technologies such as Fibre Channel or iSCSI; those details are optional at this stage.
+
+```text
+Student -> school app -> application server -> SAN volume
+                         server manages files   blocks are supplied here
+```
+
+The student usually does not mount a SAN volume directly. The application server uses the storage and presents the app or files to users. Two servers should not write to one ordinary filesystem volume without a design that safely coordinates them; shared block access is an advanced responsibility, not an automatic feature.
+
+## 4. Compare the boundary that matters
+
+| Question | Typical NAS | Typical SAN |
+| --- | --- | --- |
+| What is presented? | Named files and directories | Storage blocks or volumes |
+| Who manages the filesystem? | The NAS system | Usually the consuming server |
+| Who commonly uses it directly? | Client computers or servers accessing shares | Servers using volumes |
+| Example | Shared class folder | Storage volume for a database server |
+
+These are typical designs, not rigid product rules. A system can combine technologies. For a beginner, ask **“Does the client request a file, or does a server receive a volume and manage files itself?”** That question is more useful than memorizing hardware brand names.
+
+## 5. Work through two school choices
+
+**Case A: shared worksheets.** Thirty students need to read PDF worksheets and two teachers need to edit them. A NAS-style file share is a straightforward fit: it presents files directly and can give different permissions to student and teacher groups. The school still needs a plan for authentication, access review, capacity, and backup.
+
+**Case B: application database.** A school application server needs a storage volume for its database. A SAN-style block volume may fit an environment that already operates such storage. The server's filesystem and database software decide how data is organized. The SAN does not by itself make the database safe, correctly backed up, or available to every student.
+
+The right answer in a real organization also depends on scale, cost, expertise, performance, and recovery requirements. You are not expected to choose a vendor or build a SAN in this lesson.
+
+## 6. Separate three safety questions
+
+**Access control:** Who may read, change, or administer the data? A share that everyone can write is not made safe by moving it to a NAS. A SAN volume still needs server-side access controls and careful storage permissions.
+
+**Availability:** What happens if one disk, device, network link, or server fails? Redundant disks or paths can reduce some outages, but each adds only the protection it was designed for. A network share may become unreachable during a network failure.
+
+**Backup and restore:** Can you recover an older or clean copy after accidental deletion, corruption, or ransomware? Redundancy is **not** a backup: the same deletion may be copied to redundant disks. A backup needs protected copies and a tested restore. If data is sensitive, also ask how it is protected in transit and at rest.
+
+```text
+Redundancy -> keep service running through some failures
+Backup     -> recover a previous usable copy
+Permissions -> limit who can act on the data
+```
+
+## Guided practice
+
+For each description, choose **local storage**, **NAS-style file access**, or **SAN-style block access**:
+
+1. A learner saves `practice.txt` on the laptop's internal drive.
+2. A teacher opens `class/worksheet.pdf` from a shared network folder.
+3. A database server receives a remote volume and creates its own filesystem on it.
+4. The shared folder has two disks that mirror each other. Does that prove an accidentally deleted file can be restored?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>1 is local storage. 2 is NAS-style file access. 3 is SAN-style block access. For 4, no: a deletion may be mirrored too. The school needs a separate protected backup and a tested restore.</p>
+</details>
+
+## Independent assignment
+
+Draw the two fictional school cases from section 5. Label where a **file name** is requested and where a **block volume** is supplied. For each case, write one access-control question, one availability question, and one backup-and-restore question. Then explain in two sentences why redundant disks do not replace backup. The paper route is complete; do not connect to a real school share or submit private files.
+
+## Supporting and bonus reading
+
+The linked **Red Hat: What is network-attached storage?** page gives a beginner-friendly file-level NAS explanation and briefly contrasts SAN block storage. The linked **IBM: SAN vs. NAS** page is optional bonus reading for a side-by-side comparison; its enterprise examples go beyond this lesson. The linked **Ubuntu: Network File System** page is optional if you want to see one way Linux shares files; do not follow its configuration commands for this chapter. CyberPath's cases contain everything assessed here.
+
+## Knowledge check
+
+1. What does a NAS present to a client?
+2. What does a SAN commonly present to a server?
+3. Which system usually manages the filesystem on a SAN volume?
+4. Why might a NAS share disappear during a network outage while its disks are healthy?
+5. Why are redundancy, permissions, and backup separate controls?

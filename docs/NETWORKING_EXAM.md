@@ -1,0 +1,12 @@
+# Chapter and final exams: local verification
+
+Each of the three seeded courses has chapter exams and a separate final course exam. Fundamental IT Skills has four chapters; Operating Systems has eleven; Networking Foundations has eight. Chapter exams and the IT/networking finals present 10 questions; the OS final presents 11, one from each chapter. All require 80% to pass, so the OS final needs at least 9 correct answers. A chapter exam opens after earlier lessons and prerequisites are complete. A final exam opens after the signed-in learner has passed every chapter exam and completed every lesson and required lab in that course. The server checks access again on submission. The IT final uses a version 4 bank across four chapters; the OS final uses a version 11 bank. The networking final uses a version 8 bank sampling all eight chapters.
+
+## Current local check
+
+The seed has been applied to the local development database. Keep PostgreSQL running, start the app with `npm run dev`, sign in, and follow the course order from `/roadmap`. Confirm all eight networking chapter exams appear in order and the final exam appears after all eight chapters. A new learner should see the final exam locked. Submit all 10 answers in each chapter exam; the result should show score, correct answers, explanations, and a saved attempt. After scoring at least 80% in the first chapter, complete the required lab and mark TCP complete. Then complete Network Scope and VLANs, Private Addressing and NAT, Protocols and Ports, TLS and HTTPS, Network Time Synchronization, Network Storage, and Guided Packet Observation, passing each chapter exam. Confirm the networking final is available, submit its ten questions, and verify its separate attempt history. Previously passed versions 1 through 7 of the networking final remain in history but do not satisfy the current gate.
+
+For account isolation, sign in as another learner. Their final exam must remain locked until they satisfy their own course requirements, and they must get 404 when opening the first learner's attempt URL. Run `npm run db:verify:exam-seed` to check the eleven course exams and one optional diagnostic. Stop `npm run dev` before regenerating Prisma on Windows.
+
+Passing an exam does not replace a required lab. Lesson completion and unlocking are now server-controlled; see [PROGRESSION.md](PROGRESSION.md). Do not edit progress rows manually.
+

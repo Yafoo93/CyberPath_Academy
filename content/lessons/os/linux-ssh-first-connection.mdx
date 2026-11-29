@@ -1,0 +1,108 @@
+# SSH: a safe first connection
+
+## Introduction
+
+You can work in a terminal on your own machine. **SSH** (Secure Shell) lets an authorized user open a protected connection to another machine's shell. In cybersecurity, you will see SSH often, but the first skill is not typing a command fast. It is knowing **which machine** you intend to reach, **which account** you are using, and **whether the machine you reached is really the intended one**.
+
+This chapter uses fictional connection output. You do not need a second computer, an SSH server, a new key, or a password. If you have a terminal, `ssh -V` is the only command you need to run; it reports the client version and makes no connection. The [Linux setup guide](/tool-setup#linux) remains available.
+
+## Learning goals
+
+Explain client versus server, user and host, encrypted transport, host-key verification, public versus private keys, and safe responses to first-connection and changed-key warnings.
+
+## 1. Who connects to whom?
+
+The **SSH client** runs on the computer you are using. The **SSH server** runs on the machine accepting authorized connections. An SSH connection protects communication across the network and can authenticate both the server and the user. Encryption matters because network observers should not be able to read the session contents. Encryption does not make an untrusted destination trustworthy by itself.
+
+```text
+your computer                         intended remote machine
+SSH client ---- encrypted channel ---- SSH server
+             verify server identity
+             authenticate your account
+```
+
+The general command shape is `ssh user@host`. Here `user` is the account **on the remote machine**, not necessarily your current local account. `host` can be an approved hostname or address. SSH commonly uses TCP port 22, though an administrator may configure another port. This is a **pattern to understand**, not a prompt to connect to a random host.
+
+## 2. Two identity questions happen in sequence
+
+First, the client must decide whether it is talking to the intended **server**. SSH servers present a **host key**. A fingerprint is a compact representation of that key. On a first connection, the client may show the fingerprint and ask whether to trust it. The learner should compare it with a fingerprint obtained through a trusted, independent channel from the system owner or administrator. A hostname in the prompt is not enough: DNS or routing could point to the wrong machine.
+
+Second, the server checks whether **you** may use the requested account. This can use a password, a public-key method, or another configured method. These are separate questions: accepting a server's host key does not grant permission to log in, and a valid user key should not be sent to an unverified destination.
+
+```text
+1. Is this really the intended server?  -> verify host fingerprint
+2. Am I allowed to use this account?    -> user authentication
+```
+
+## 3. Understand the first-connection prompt
+
+Imagine this fictional prompt for a machine in your own authorized lab:
+
+```text
+The authenticity of host 'lab.example.test' can't be established.
+ED25519 key fingerprint is SHA256:EXAMPLE-FINGERPRINT-NOT-REAL.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+The fingerprint above is deliberately **not real**. Do not type `yes` just because the host name looks familiar. Ask the lab owner for the expected fingerprint through an independent trusted route and compare it. If it matches and you are authorized, you can accept; the client records a trusted host key in `known_hosts` for later comparison. If you cannot verify it, stop and ask. A changed-host-key warning on a later connection can mean legitimate server replacement, but it can also mean redirection or interference. Do not delete `known_hosts` or disable host-key checking merely to suppress the warning. Confirm the change with the owner first.
+
+## 4. Public and private keys have different jobs
+
+For **user authentication**, a key pair has a public key and a private key. The public key can be placed on an authorized server account. The private key stays under the user's control and should be protected, usually with a passphrase where appropriate. The server checks that the connecting client can prove possession of the matching private key. It does not need a copy of that private key.
+
+```text
+client: private key (keep secret) <---- pair ----> public key: authorized server account
+```
+
+This **user key pair** is different from the **server host key** used to verify the machine. Mixing them up leads to dangerous advice such as sending a private key to a server administrator. Never paste a private key, password, or full connection transcript into a public assignment or support chat. We will generate and deploy practice keys in a controlled lab later; this chapter only teaches the roles.
+
+## 5. Check the client without connecting
+
+If your terminal has OpenSSH, run:
+
+```bash
+ssh -V
+```
+
+The output goes to standard error on some clients, but the displayed version is enough. It proves the client program is present; it does **not** prove an SSH server exists, that you have access to one, or that your keys are configured. If the command is unavailable, continue with the fictional examples. Do not install or start a server for this lesson.
+
+## 6. A deliberate connection workflow
+
+Before a real authorized connection, obtain the approved hostname, account, expected fingerprint, access method, and purpose from the owner. Verify the host key when prompted. Authenticate using the approved method. Once connected, confirm the machine and account before changing anything. A remote shell can affect another person's system, so an accidental command can have more consequences than in your own practice folder. At the end, `exit` leaves the remote shell; it does not shut down the server.
+
+If a connection fails, note the exact error without sharing credentials. “Connection refused” may indicate no listener or a policy block; “permission denied” may indicate authentication or authorization trouble. Neither message proves the server is compromised. Return to the network and log observations from earlier chapters before guessing.
+
+## Worked example: a changed host key
+
+Ada connected to her lab machine yesterday. Today SSH warns that the host key changed. Her first thought is to remove the old `known_hosts` entry so she can continue. What should she do instead? Stop and contact the lab owner through an independent channel. Ask whether the machine was rebuilt or its host key intentionally changed and verify the new fingerprint. Only after that confirmation should she update the trusted record. Silencing the warning first would discard the identity check.
+
+## Guided practice
+
+1. In `ssh learner@lab.example.test`, which part names the remote account and which names the host?
+2. Which key must stay private: the user's public key or private key?
+3. What is the host-key fingerprint used to verify?
+4. Does `ssh -V` connect to a server?
+5. What is a safe response to a changed-host-key warning?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p><code>learner</code> is the remote account and <code>lab.example.test</code> is the host. The user's private key stays secret. A host-key fingerprint helps verify the server's identity. <code>ssh -V</code> only reports the client version. A changed-key warning calls for independent confirmation with the system owner before changing trust records.</p>
+</details>
+
+## Independent assignment
+
+Write a short checklist for a fictional lab connection: approved host, remote account, expected host fingerprint and its trusted source, approved authentication method, and one read-only command you would run after connecting. Explain how you would respond if the fingerprint differs. No real host, key, password, screenshot, or connection attempt is required.
+
+## Supporting and bonus reading
+
+The linked **Ubuntu OpenSSH server** guide explains client/server roles and public-key authentication. Its installation and configuration commands are for administrators, **not** this exercise. The optional **Ubuntu `ssh` client manual** describes host-key verification and command syntax in more detail. The exam uses the concepts above; you do not need to memorize the manual's advanced options.
+
+## Knowledge check
+
+1. How does the SSH client differ from the server?
+2. Why verify a host key before authenticating?
+3. How do the user private key, user public key, and server host key differ?
+4. Why is accepting every first-connection prompt unsafe?
+5. What information should you collect before an authorized remote login?
+
+Next, Bash basics will help you combine familiar commands safely in your own practice environment.

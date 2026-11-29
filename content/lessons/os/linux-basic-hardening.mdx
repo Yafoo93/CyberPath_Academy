@@ -1,0 +1,114 @@
+# Basic Linux hardening: reduce what can go wrong
+
+## Introduction
+
+You have learned to observe a Linux machine and troubleshoot a failure. **Hardening** means making deliberate choices that reduce the chance or impact of a security problem. It is an ongoing process, not a single command or a promise that a machine is safe. For example, if a practice server needs a web service and SSH, why leave an unrelated file-sharing service running? If a learner only needs to read a report, why give that account administrator privileges?
+
+This lesson teaches you to make a small, reasoned hardening plan. It does **not** ask you to change your computer, firewall, SSH configuration, accounts, or packages. The paper exercise is enough for the exam. If you want to inspect a Linux machine you own, start with the [Linux setup guide](/tool-setup#linux) and use only the read-only observations below.
+
+## Learning goals
+
+Explain defense in depth and least privilege; identify unnecessary services and exposure; plan updates, protected access, backups, and monitoring; separate an observation from a change; and describe how to verify a change without losing access.
+
+## 1. Understand the machine before changing it
+
+Imagine a small Ubuntu practice server. It hosts a course page on a web service. Its owner connects by SSH to maintain it. A second account reads a report. First list what the system **must** do, who needs access, and where each connection comes from. A hardening decision should preserve those functions.
+
+```text
+Internet learner -> web page
+Owner            -> SSH administration
+Report reader    -> read one report
+                     |
+                     v
+                Ubuntu practice server
+```
+
+The arrows describe **necessary access**, not permission for everyone to reach every service. If you remove the web service, the course page stops working. If you block the only SSH route before arranging another way in, you could lock out the owner. A safe plan starts with an inventory and a recovery route.
+
+## 2. Add layers, each with a purpose
+
+**Defense in depth** means using several controls so one failed control does not decide the whole outcome. On our example server:
+
+| Layer | Question | Example decision |
+| --- | --- | --- |
+| Software | Is it supported and updated? | Plan tested security updates. |
+| Accounts | Who can do what? | Give the report reader read access only. |
+| Services | What is running? | Review whether an unexpected file-sharing service is needed. |
+| Network | Who can reach a service? | Allow only required inbound paths after confirming the owner can still connect. |
+| Recovery | What if data is lost? | Keep a protected backup and practice restoring it. |
+| Detection | How would we notice trouble? | Review relevant service and login events. |
+
+No layer proves that another can be skipped. A firewall does not fix a vulnerable application, and a backup does not stop an intruder from reading data. The point is to reduce both likelihood and impact.
+
+## 3. Give each account only the access it needs
+
+**Least privilege** means granting the minimum access needed for a task, for the time it is needed. A report reader may need read permission on one report, not `sudo` and not write access to all course files. The owner may need administrative access for maintenance, but routine reading should happen through an ordinary account.
+
+Connect this to earlier chapters: `whoami` identifies your current account, `id` shows its groups, and `ls -l` shows basic file ownership and mode bits. These are clues, not a complete permission audit: parent directories and other access controls can matter too. On an authorized machine, you can inspect your own context with:
+
+```bash
+whoami
+id
+```
+
+Neither command changes the system. Do not solve every access problem with `sudo` or broad `chmod` changes. State exactly which account needs which action on which resource first.
+
+## 4. Keep software supported and minimize exposure
+
+An **update** can repair known vulnerabilities, but installing it is a change. The responsible sequence is: identify the system and packages; learn which updates are available; review compatibility and backup/recovery needs; schedule the authorized update; then check the application afterward. An old release outside its support period needs a planned upgrade, not just a belief that it is patched. Adding unknown third-party repositories can also increase risk.
+
+An **attack surface** is the set of reachable services and functions an attacker could try. If the fictional server does not need file sharing, investigate the unexpected service and its owner before removing it. Removing an unused package or disabling a service may reduce exposure, but either can break a dependency. On your own Linux lab, `systemctl list-units --type=service --state=running --no-pager` can show running systemd services; if systemd is unavailable, use the fictional inventory below. A running service is not automatically reachable from the Internet. Network listeners, routes, and filtering also affect exposure.
+
+## 5. Protect remote access carefully
+
+SSH gives the owner a protected remote connection, but the owner still needs to verify the **server's host key** on first connection. A matching host key on later connections helps detect a changed server identity. The owner's **private key** stays private; the corresponding public key can be installed on the server. These are different roles: host keys identify the server, while a user's key can authenticate the user.
+
+Hardening SSH might include limiting who may sign in and how, but an incorrect change can lock out a remote administrator. On a real server, first confirm the authorized access policy, a second recovery route, and a way to test a new session **before closing the existing one**. Do not paste a hardening command from a guide into your only remote session.
+
+## 6. Plan recovery and observation
+
+A **backup** is useful only if it contains the needed data, is protected from unauthorized access or deletion, and can be restored. For our course page, ask which content, configuration, and database data matter. Note where the backup is kept, who can access it, and when the last restore was tested. A copy stored only on the same failing disk is a weak recovery plan.
+
+Logs can show failed sign-ins, service errors, and changes, but a missing log entry is not proof that nothing happened. Use the timeline skills from Linux Logs and Troubleshooting to compare expected maintenance with observed events. Keep any real security logs private and within the authorized team. A monitoring plan should say who reviews what and what happens when an alert is raised.
+
+## 7. Worked hardening plan
+
+The fictional server inventory says: web page works; SSH works from the owner's network; report reader has `sudo`; an old file-sharing service is running; no one has tested restoring the backup. Rank actions without touching the server:
+
+1. **Confirm purpose and owner.** Ask whether file sharing supports a hidden requirement. Record what would break if it stopped.
+2. **Review excessive access.** Confirm the report reader's actual task and the smallest file permissions that support it. Plan to remove unnecessary admin rights through an authorized change.
+3. **Review exposure.** Check which services listen and which sources can reach them. Plan network filtering only after documenting required web and SSH paths.
+4. **Review software.** Identify support status and available security updates; schedule a tested update with a recovery route.
+5. **Prove recovery.** Restore the relevant data in an isolated practice environment and check that the page works.
+6. **Observe afterward.** Confirm required access still works and relevant logs look as expected.
+
+The words **review** and **plan** matter. A running file-sharing service is evidence to investigate, not proof of an attack or permission to disable it. A backup file existing is not proof that recovery works.
+
+## Guided practice
+
+Choose the best first response for each scenario:
+
+1. The report reader requests `sudo` because one file says “permission denied.” What facts should you gather before changing privileges?
+2. The owner wants to enable a firewall on a remote server reached only by SSH. What must be planned first?
+3. A backup job says “success,” but nobody has restored its data. What remains unknown?
+
+<details>
+  <summary>Show the reasoning</summary>
+  <p>For 1, identify the account, exact file and parent directories, required task, and current permissions. For 2, identify required inbound paths, confirm a recovery route, and test access before closing the current session. For 3, whether the backup contains the needed data and can actually be restored remains unknown.</p>
+</details>
+
+## Independent assignment
+
+Use the fictional server in section 7. Write a six-row hardening table with **asset or access**, **observed fact**, **risk or uncertainty**, **proposed change**, **owner approval needed**, and **how to verify and recover**. Include at least one action for accounts, software, services, network, backups, and monitoring. Put observations before changes. You may do this entirely on paper. Do not submit real hostnames, usernames, keys, logs, or configuration files.
+
+## Supporting and bonus reading
+
+Read the linked **Ubuntu Security suggestions** page, concentrating on “Keep your system up-to-date,” “Access Control,” and “Network security.” It gives concrete Ubuntu examples after the concepts taught here. Some commands on that page install packages or change firewall settings; reading them is enough for this lesson. The linked **Ubuntu Introduction to security** page is optional bonus reading on layered security. CyberPath's original case and explanations contain everything assessed.
+
+## Knowledge check
+
+1. Why does a hardening plan start with required functions and a recovery route?
+2. What does least privilege mean for the report reader?
+3. Why can a running service still be unreachable from the Internet?
+4. Why does a successful backup job not prove recovery is possible?
+5. What should you verify after an authorized SSH or firewall change?

@@ -1,0 +1,139 @@
+# Linux first steps: inspect files and text
+
+## Introduction
+
+In the first Operating Systems chapter, you met directories, paths, and permissions. Now you will use a Linux shell to answer a practical question: **what is in this practice folder, and what does this text file say?** This is the start of a longer Linux sequence, not a claim that a handful of commands makes you a Linux administrator.
+
+You can follow the exact commands in a Linux terminal, Ubuntu on Windows through WSL, or Ubuntu Desktop in a virtual machine. The [Linux terminal setup guide](/tool-setup#linux) explains each route, including a step-by-step VirtualBox setup. A macOS terminal can rehearse several of the same commands, but macOS is not Linux. If you do not yet have a Linux environment, use the predicted-output exercise and written checks; the chapter exam tests understanding, not proof of an installation.
+
+## Learning goals
+
+By the end, you should be able to recognize a shell prompt; explain command, option, and argument; inspect a safe practice folder with `pwd`, `ls`, and `file`; read short text with `cat` and `head`; search lines with `grep`; and explain why you should check a path before running a command that changes files.
+
+## 1. Read the prompt before typing
+
+A terminal displays a **prompt** when the shell is ready. Its appearance varies. It may show your account, computer, and current directory. A prompt is not part of the command to copy. For example, in the line below, type only `pwd`:
+
+```text
+learner@machine:~$ pwd
+/home/learner
+```
+
+The shell reads your command and asks the operating system to do the work. The line after `pwd` is the **output**. Your home path will be different. The `~` symbol is shorthand for your own home directory in many Linux shells.
+
+**Pause and predict:** If the prompt already ends in `~`, what do you expect `pwd` to show? An absolute path to that account's home directory, such as `/home/learner`.
+
+## 2. Separate a command from its options and arguments
+
+Consider `ls -l notes.txt`. `ls` is the **command**. `-l` is an **option** that asks for a long listing. `notes.txt` is an **argument**, the item to list. A command can have no arguments, one argument, or several, depending on its design. Do not assume every command accepts the same options.
+
+The shell interprets spaces as separators. A file called `lesson notes.txt` needs quoting when supplied as one argument: `ls "lesson notes.txt"`. This is why copying commands without reading their punctuation can have unexpected effects.
+
+Use `pwd` to learn where you are before using a relative path. `ls` lists visible names in the current directory. `ls -la` gives more details and includes hidden names. Hidden files often begin with a dot, such as `.profile`; “hidden” is a display convention, not a security barrier.
+
+## 3. Make a practice area in your own home directory
+
+These commands only create and inspect a named practice folder under your own account. Check the `pwd` output before continuing. If a folder with this name already contains important work, use a different new name.
+
+Before typing the block, open your home folder in the file manager and check whether `cyberpath-linux-practice` already exists. If it contains files you care about, do not reuse it for the `signals.txt` write below. Choose a fresh folder name and replace it consistently in every later command, or use the paper exercise. You should not treat an existing folder as disposable merely because its name includes “practice.”
+
+```bash
+mkdir -p ~/cyberpath-linux-practice
+cd ~/cyberpath-linux-practice
+pwd
+ls -la
+```
+
+`mkdir -p` creates the folder if it does not already exist. `cd` changes the shell's current directory; it does not move the folder. `pwd` should end in `/cyberpath-linux-practice`. `ls -la` may show only `.` and `..` in a new folder. The two dots mean “parent directory.” The single dot means “this directory.”
+
+Read the block from top to bottom: the first two commands **change** the folder setup and current location; `pwd` and `ls -la` only **report** what is there. If `pwd` shows a different folder, stop before the file-writing step. The shell prompt's appearance may change after `cd`; the `pwd` output is the check you should trust.
+
+Do not use `sudo` for this exercise. You own your home practice folder. If you see a permission error, stop and inspect your location rather than adding administrator rights.
+
+## 4. Put predictable text in one file
+
+To give every learner the same harmless input, create a small text file. The command below writes exactly three lines to `signals.txt` in the current practice folder:
+
+```bash
+printf 'wifi connected\nbluetooth paired\nnfc ready\n' > signals.txt
+```
+
+The `>` symbol redirects output into a file and **replaces that file's previous contents**. Before running it, check `pwd` and `ls` and confirm `signals.txt` is not an existing file you want to keep. The command is safe only because you are using a new disposable folder and a known filename. For later work, never paste a redirect command into an unknown directory.
+
+`printf` creates the text to be written. Each `\n` means “start a new line,” so the one command produces three lines. The spaces inside the quoted text are part of the data; they are not separate shell arguments. The file is an invented practice note, not a real network log. If you are tracing on paper, draw an empty `signals.txt` box and write the three lines into it in order.
+
+Now inspect without changing the file:
+
+```bash
+ls -l signals.txt
+file signals.txt
+cat signals.txt
+```
+
+`ls -l` shows metadata such as size and permissions. `file` gives a best-effort description of the file's content type. `cat` prints the entire short text file. **A filename extension does not guarantee content type**; inspecting with `file` can help you notice a mismatch, but it does not prove a file is safe to execute. Avoid `cat` on large or binary files because the output may be unreadable.
+
+Your `cat` result should be the three invented lines in the same order. The wording from `file` can vary between Linux systems; look for a description of text rather than memorizing an exact phrase. `ls -l` may show different dates, sizes, and account names on different computers. Those differences are normal and are not exam answers.
+
+## 5. Read only what you need
+
+For a long text file, `head` shows the first lines instead of flooding the terminal. With our three-line file:
+
+```bash
+head -n 2 signals.txt
+```
+
+You should see `wifi connected` and `bluetooth paired`. The `-n 2` option asks for two lines. To find a line containing `bluetooth`, use:
+
+```bash
+grep 'bluetooth' signals.txt
+```
+
+`grep` searches text and prints matching lines. Its first argument is a **pattern**; the second is the file. This basic search does not change the file. Patterns can become more powerful later, but a simple word is enough now. If there is no match, `grep` may print nothing; that alone is not a reason to change permissions.
+
+For this file, `grep 'bluetooth' signals.txt` prints only `bluetooth paired`. Try predicting `grep 'missing' signals.txt`: it prints no matching line and returns to the prompt. That quiet result does not mean the file was erased; `cat signals.txt` should still show all three original lines. The simple word search here is case-sensitive, so `Bluetooth` would not match lowercase `bluetooth` in this example.
+
+## 6. Work out where a command will act
+
+From inside `~/cyberpath-linux-practice`, `cat signals.txt` reads the file in that folder. `cat ../signals.txt` asks for a file in the parent folder instead. The same relative name can refer to different files after `cd` changes your current directory. You can use an absolute path when you need to be unambiguous.
+
+Before a command that writes, removes, moves, or changes permissions, ask: **Where am I? Which exact file will this affect? What output should I see? How can I reverse a mistake?** That habit is more valuable than memorizing many commands quickly.
+
+## Worked example: “file not found”
+
+Suppose `cat signals.txt` says the file does not exist. First run `pwd`. If you are in `~/cyberpath-linux-practice`, run `ls -la` and check the spelling. If you moved into another folder, return with `cd ~/cyberpath-linux-practice` and try again. A “file not found” message does not mean you should use `sudo` or reinstall Linux.
+
+If `file` is unavailable in a very small Linux environment, skip that one command and complete the text inspection with `ls`, `cat`, `head`, and `grep`. Do not install packages merely to pass this lesson.
+
+## Guided practice
+
+In your practice folder, predict each result before running it:
+
+1. What will `pwd` show after `cd ~/cyberpath-linux-practice`?
+2. What will `head -n 1 signals.txt` print?
+3. What will `grep 'nfc' signals.txt` print?
+4. If you run `cd ..`, where will `cat signals.txt` look?
+
+<details>
+  <summary>Show the expected reasoning</summary>
+  <p>The path ends in cyberpath-linux-practice. The first line is “wifi connected.” The matching NFC line is “nfc ready.” After moving to the parent, a relative signals.txt path points to a different location and may report that no such file exists.</p>
+</details>
+
+## Independent assignment
+
+Create a second disposable text file named `practice2.txt` in your practice folder with three lines about a fictional network. First write down the three invented lines you plan to use and one word you will search for. Check `pwd` and `ls` so you know where the file will be written and whether that name already exists. Adapt the `printf 'line one\nline two\nline three\n' > signals.txt` pattern from section 4 by replacing the lines and filename; do not paste this template unchanged. Then use `head -n 2 practice2.txt` and `grep 'your-word' practice2.txt` with your actual chosen word. Predict both outputs before running the read commands. Keep the file small and invented; do not use a real log.
+
+If `practice2.txt` already exists, choose a different new filename and use it in all three commands. If you have no Linux terminal yet, write the commands and predicted outputs on paper using your invented lines; the assessment does not require a screenshot. Do not submit your real username, private paths, network credentials, or file contents from outside the practice folder.
+
+## Supporting and bonus reading
+
+The Ubuntu command-line tutorial linked below gives another beginner walkthrough with screenshots and many later commands. Read only its opening and navigation/file sections for now; the remaining sections are optional bonus reading. The Microsoft WSL installation guide is linked from the setup page for Windows learners who choose to use WSL. CyberPath's explanations and exercise above stand on their own.
+
+## Knowledge check
+
+1. Which part of `ls -l signals.txt` is the command, which is the option, and which is the argument?
+2. Why should you check `pwd` before writing to a relative filename?
+3. What is the difference between `cat` and `head` for a long text file?
+4. What does `grep 'nfc' signals.txt` do if the line exists? What if it does not?
+5. Why is `>` more consequential than `cat` in this exercise?
+
+The chapter exam checks these ideas and provides explanations after submission. The next Linux lessons will add users, permissions, services, packages, logs, SSH, and Bash in a careful order.
