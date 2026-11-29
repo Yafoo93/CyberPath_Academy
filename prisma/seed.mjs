@@ -175,7 +175,7 @@ const courses = [
             title: "Cloudflare: What is the OSI model?",
             url: "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
             kind: "BONUS_READING",
-            lastReviewedAt: resourceReviewedAt,
+            lastReviewedAt: new Date("2026-11-29T00:00:00.000Z"),
           },
         ],
       },

@@ -14,6 +14,8 @@ Imagine typing a website address. The browser creates an HTTP request. A transpo
 
 Each stage depends on lower stages, but a lower stage working does not guarantee the higher one works. A laptop can be connected to Wi-Fi while DNS fails. It can reach a server's IP address while the web server returns an error.
 
+Before a browser can send a request to a named site, it usually needs an address for that name. A DNS lookup can provide one. Then the browser uses a transport protocol, IP, and the current local link to send data. DNS and HTTP are both application-layer activities, but they answer different questions: **what address?** and **what page or response?**.
+
 ## 2. The practical TCP/IP model
 
 The TCP/IP model is commonly taught in four layers, from the application down:
@@ -24,6 +26,17 @@ The TCP/IP model is commonly taught in four layers, from the application down:
 4. **Link (network access):** Delivery across the current local connection, such as Ethernet or Wi-Fi. It uses local framing and hardware/link addresses. The electrical, radio, or optical signal is part of the real link, too.
 
 Read the list from top to bottom when imagining data leaving a device. For received data, think from link back up to application. A packet can cross many different local links while retaining an IP destination across the route.
+
+Use one request to place the pieces:
+
+```text
+Application: HTTP request for a page
+Transport:   TCP carries this example conversation to a service port
+Internet:    IP names the source and destination network addresses
+Link:        Wi-Fi or Ethernet carries a frame to the next local device
+```
+
+This is one TCP web example. Not every web connection uses TCP, and the model is a guide to the jobs involved rather than a requirement that all applications use the same transport.
 
 ## 3. The OSI model as a more detailed map
 
@@ -56,6 +69,8 @@ This mapping is a learning aid, not a law that forces every real protocol into e
 As data moves downward, each layer adds information needed for its job. This is **encapsulation**. A simple web example is: HTTP message → TCP segment → IP packet → Ethernet frame. At the receiver, each layer reads its relevant information and passes the remainder upward. Wi-Fi has different local framing from Ethernet, but the IP packet can still travel across both types of link.
 
 Do not worry yet about every header field. Remember the purpose: each layer contributes information for delivery or interpretation at its scope.
+
+Trace a packet across a router: the laptop sends a local frame containing an IP packet. The router reads the IP destination, chooses a next hop, and sends the packet in a **new frame** for its next link. The local frame can change at each hop while the packet is routed toward the destination. At the server, the data moves upward through link, internet, transport, then application so the web service can read the request.
 
 ## 5. Work a failure from the bottom up
 
@@ -90,6 +105,10 @@ Draw the four TCP/IP layers on paper. Place Wi-Fi, IP, TCP, DNS, and HTTP on the
 3. What is encapsulation in the web-request example?
 4. Why does a successful ping not prove that HTTPS works?
 5. Why should you avoid treating the OSI model as an exact description of every modern protocol?
+
+## Supporting and bonus reading
+
+The optional [Cloudflare OSI model guide](https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/) has a seven-layer visual and another data-flow example. Read its layer list and compare it with the four-layer map above. Some of its examples simplify how real protocols behave; use this lesson's TCP/IP request and troubleshooting checks as the basis for the chapter exam.
 
 In the next lesson, we will look at two devices that perform different jobs in these layers: switches and routers.
 

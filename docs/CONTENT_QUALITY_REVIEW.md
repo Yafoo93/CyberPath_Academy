@@ -91,4 +91,8 @@ Reviewed on 2026-11-29 against its ten original chapter questions. The lesson no
 
 Reviewed on 2026-11-29 against the IPv4 questions in the original Networking Foundations bank. The lesson already had a chronological `/24` to `/26` explanation; this pass adds a block-start self-check for `.70` and `.130`, traces why `.65` can be a configured gateway for `.70` while `.1` is outside that subnet, and adds a scoped optional-reading section. The exact Cloudflare subnet article was opened on 2026-11-29. Its historical address-class discussion is explicitly marked as background because this lesson uses CIDR. The optional PowerCert YouTube page could not be fetched for direct verification; its resource review date remains unset and the lesson does not depend on it.
 
-The remaining 34 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: OSI and TCP/IP Models
+
+Reviewed on 2026-11-29 against the network-model questions in the original Networking Foundations bank. The lesson now separates DNS lookup from the HTTP request, maps one TCP web example across the four TCP/IP layers, and traces an IP packet through a router while the local frame changes. It keeps the OSI mapping conceptual and notes that not every web connection uses TCP. The exact Cloudflare OSI guide was opened on 2026-11-29 as optional visual reading; its simplifications are not used as exam authority.
+
+The remaining 33 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
