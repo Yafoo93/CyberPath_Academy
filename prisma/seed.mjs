@@ -190,7 +190,7 @@ const courses = [
             title: "Cloudflare: What is a router?",
             url: "https://www.cloudflare.com/learning/network-layer/what-is-a-router/",
             kind: "BONUS_READING",
-            lastReviewedAt: resourceReviewedAt,
+            lastReviewedAt: new Date("2026-11-29T00:00:00.000Z"),
           },
         ],
       },

@@ -95,4 +95,8 @@ Reviewed on 2026-11-29 against the IPv4 questions in the original Networking Fou
 
 Reviewed on 2026-11-29 against the network-model questions in the original Networking Foundations bank. The lesson now separates DNS lookup from the HTTP request, maps one TCP web example across the four TCP/IP layers, and traces an IP packet through a router while the local frame changes. It keeps the OSI mapping conceptual and notes that not every web connection uses TCP. The exact Cloudflare OSI guide was opened on 2026-11-29 as optional visual reading; its simplifications are not used as exam authority.
 
-The remaining 33 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Switches and Routers
+
+Reviewed on 2026-11-29 against the switching and routing questions in the original Networking Foundations bank. The lesson now contrasts a same-LAN frame with a packet sent through a gateway, labels the router's local MAC and Host B's destination IP separately, introduces ARP only as the local-address lookup, and adds a same-switch/different-VLAN prediction. The exact Cloudflare router page was opened on 2026-11-29; its router definition and routing-table explanation are scoped as optional reading.
+
+The remaining 32 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

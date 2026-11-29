@@ -16,6 +16,8 @@ When the destination is unknown, a switch may **flood** the frame within the rel
 
 A MAC address is for the current link; an IP address identifies the network destination across links. The same packet can be carried inside different link-layer frames as it travels through routers.
 
+For a local delivery, imagine Host A sends to a neighbor on LAN A. Its frame names that neighbor's MAC address, and the switch uses its learned table to choose a port. If the switch does not yet know the port, it can flood the frame within that VLAN and learn from later traffic. The switch is making a **local frame** decision; it is not choosing a route to another IP network.
+
 ## 2. The inter-network journey: routers and IP addresses
 
 A **router** connects IP networks. It reads a packet's destination IP address and consults a **routing table** to select an outgoing interface or next hop. A host also has routing information. For a destination outside its local subnet, it normally sends the packet to a configured default gateway, which is an IP address on its own local subnet.
@@ -35,6 +37,15 @@ Gateway A: 192.168.10.1                 Gateway B: 192.168.20.1
 
 Host A calculates that `192.168.20.10` is outside `192.168.10.0/24`. It sends the IP packet toward its gateway at `192.168.10.1`. On LAN A, the Ethernet frame is addressed to the router's local MAC address, but the packet's destination IP is still `192.168.20.10`. The router receives the frame, reads the IP destination, and forwards the packet through its LAN B interface. It creates a suitable new local frame for LAN B. Host B's reply follows a route back, usually through its own gateway.
 
+Put the two addresses side by side as the packet leaves Host A:
+
+```text
+LAN A frame destination MAC: router's LAN A interface
+IP packet destination:       Host B, 192.168.20.10
+```
+
+The host must learn the router interface's local MAC address before sending the frame; on IPv4 Ethernet, ARP commonly helps with that lookup. You do not need to memorize ARP messages yet. At the router, the LAN A frame is removed and a new LAN B frame carries the forwarded packet. The router also needs a route back for replies. This explains why the destination IP and the next local frame destination answer different questions.
+
 If Host A can reach another device on LAN A but cannot reach Host B, the local switch may be working. Check Host A's mask and gateway, the router's interfaces and routes, and Host B's address, gateway, and firewall. Do not blame one device before gathering evidence.
 
 ## 4. What a VLAN changes
@@ -42,6 +53,8 @@ If Host A can reach another device on LAN A but cannot reach Host B, the local s
 A **VLAN** makes a switch treat selected ports or traffic as separate logical local networks. Two hosts may plug into the same physical switch yet be in different VLANs. A basic switch does not forward ordinary local frames freely between those VLANs. Each VLAN is commonly assigned its own IP subnet. To communicate between them, a router or a switch with routing capability performs **inter-VLAN routing** under the network's policy.
 
 The word “switch” alone does not tell you every feature a device has. Some switches also route. In this beginner lesson, “switching” means local Ethernet forwarding and “routing” means moving packets between IP networks.
+
+**Pause and predict:** If Host A and Host B are plugged into the same physical switch but placed in separate VLANs, can ordinary switch forwarding alone deliver an IP packet between them? No. Their logical local networks are separated, so an authorized routing function and policy are needed even though the cables meet at one device.
 
 ## 5. Learn to ask the right troubleshooting question
 
@@ -72,6 +85,10 @@ Sketch two hosts plugged into the same switch but assigned to different VLANs an
 3. Why must Host A's default gateway be reachable on LAN A?
 4. Can two VLANs be separated on one physical switch? What joins them when communication is allowed?
 5. Why does local connectivity not prove that routing to another subnet works?
+
+## Supporting and bonus reading
+
+The optional [Cloudflare router explanation](https://www.cloudflare.com/learning/network-layer/what-is-a-router/) gives another picture of routing between IP networks. Read **What is a router?** and **How does a router work?** after tracing the two-LAN example. Its consumer-router and modem descriptions are background for this lesson; the chapter exam uses the switch, router, and gateway decisions explained above.
 
 The next lesson explains two services that make networks easier to use: DHCP for configuration and DNS for names.
 
