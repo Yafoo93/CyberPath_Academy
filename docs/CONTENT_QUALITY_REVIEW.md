@@ -107,4 +107,8 @@ Reviewed on 2026-11-29 against the DNS and DHCP questions in the original Networ
 
 Reviewed on 2026-11-29 against the TCP questions in the original Networking Foundations bank. The lesson now labels a fictional source and destination IP:port pair, explains what each handshake message establishes, and compares no reply, RST, and a completed setup without treating any as a full website verdict. It adds a scoped optional Wireshark reference and keeps the paper route for learners without capture software. The exact Wireshark User's Guide was opened on 2026-11-29. The Packet Tracer practice remains a separate guided lab with learner-confirmed observations, not automatic `.pkt` validation.
 
-The remaining 30 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: LANs, WANs, WLANs, and VLANs
+
+Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now asks three separate questions about one wireless laptop—local scope, attachment method, and logical group—and follows a student broadcast and a cross-VLAN IP packet as different decisions. It keeps the independent exercise on paper. The exact Cloudflare LAN and WAN pages and Cisco VLAN configuration guide were opened on 2026-11-29; Cisco's definition is used only for optional background, not its switch commands.
+
+The remaining 29 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

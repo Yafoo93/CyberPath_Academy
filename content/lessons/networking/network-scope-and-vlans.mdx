@@ -45,6 +45,8 @@ Laptop ))) Wi-Fi ))) access point ---- switch ---- desktop
 
 The access point provides wireless access to a network; it is not automatically the WAN. Wi-Fi is a connection technology, while LAN describes local scope. A home device often combines an access point, switch, and router in one box, which is why the roles can look like one thing. Separate the **device's functions** when drawing a network.
 
+Ask three separate questions about the same laptop: **Where is this network?** It is part of the school's local area. **How does the laptop attach?** Through a wireless LAN connection. **Which logical group is it in?** The answer depends on the configured VLAN or other segmentation; Wi-Fi by itself does not answer it. One device can therefore be described with several of these terms at once.
+
 ## 4. A VLAN divides a switched network logically
 
 The school wants students and staff to share physical switch hardware but belong to separate groups. A **virtual LAN (VLAN)** is a logical grouping of switch ports or connected devices into separate Layer 2 broadcast domains. A broadcast from a device in the student VLAN is not normally forwarded to ports in the staff VLAN. The groups can use the same physical switch while behaving like separate local networks.
@@ -58,6 +60,8 @@ Student PC ---- [ student VLAN | staff VLAN ] ---- Staff PC
 The vertical line is a **logical boundary**, not a physical wall or an automatic security guarantee. To exchange IP traffic between the two VLANs, a router or Layer 3 switch must route between them. An administrator can then apply access rules at that routing point. A VLAN ID identifies a VLAN in a particular configuration; knowing the number alone does not tell you whether traffic is allowed between groups.
 
 Do not confuse a **VLAN** with an **IP subnet**. A VLAN separates Layer 2 traffic; a subnet divides IP address space at Layer 3. Networks commonly align one IP subnet with one VLAN for clarity, but they are different concepts and a design decision is needed to connect them.
+
+Imagine Student PC broadcasts a local discovery frame. The switch keeps that broadcast inside the student VLAN rather than sending it to staff ports. Now imagine Student PC sends an IP packet to a staff printer's different subnet. It needs a gateway and an allowed route. These are two different decisions: **which local frames stay together?** and **which IP packets may cross to another network?**.
 
 ## 5. Work through one packet journey
 
@@ -101,7 +105,7 @@ Draw two fictional campuses. Put one switch, a wired PC, and a printer in Campus
 
 ## Supporting and bonus reading
 
-The linked **Cloudflare: What is a LAN?** page is a short supporting explanation of local networks and how they relate to WANs. The linked **Cloudflare: What is a WAN?** page is optional bonus reading for larger networks. The linked **Cisco VLAN configuration guide** is optional advanced reading: use only its opening definition of a VLAN and broadcast domain. Its commands target particular Cisco switches and are **not** steps for this lesson. The original CyberPath explanation above contains everything assessed.
+The linked **Cloudflare: What is a LAN?** page is a short supporting explanation of local networks and how they relate to WANs. Read its opening and **How do LANs work?** sections. The linked **Cloudflare: What is a WAN?** page is optional bonus reading; its opening comparison is enough here. The linked **Cisco VLAN configuration guide** is optional advanced reading: use only its opening definition of a VLAN and broadcast domain. Its commands target particular Cisco switches and are **not** steps for this lesson. The original CyberPath explanation above contains everything assessed.
 
 ## Knowledge check
 
