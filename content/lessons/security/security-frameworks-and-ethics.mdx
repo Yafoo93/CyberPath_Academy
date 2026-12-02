@@ -54,6 +54,18 @@ Security learning can involve testing, but **public access is not permission**. 
 
 If a school gives a learner a local practice app to inspect, the learner may work within that stated scope. That permission does not extend to a real school portal, a classmate's account, or a vendor's site. If the scope is unclear, stop the active testing and ask the owner. A fictional paper exercise needs no live target at all.
 
+### Work through a testing request
+
+Imagine a tutor owns an **invented local practice app** and writes: “You may review the supplied app and its synthetic accounts on your own practice machine this week. Do not test the school's public portal, other students' devices, or external services. Report findings to the tutor with invented data.” The learner can inspect the provided code and configuration within that scope. Before running even a vulnerability scanner, the learner should confirm that scanning is among the permitted methods and that any traffic stays on the local practice app. A general invitation to “learn hacking” would not supply those details.
+
+| Activity | What it aims to learn | Boundary in this example |
+| --- | --- | --- |
+| Vulnerability assessment | Identify and validate weaknesses in the permitted app | Review only the supplied local target and methods the tutor approved. |
+| Penetration test | Demonstrate whether an authorized attack path can reach an agreed objective | Requires explicit objectives, methods, stopping conditions, and a response contact before active testing. |
+| Unrequested test of the public school portal | No agreed learning objective or authority | Stop; a public URL does not make the portal part of the exercise. |
+
+These are activities, not permanent labels for people. A defender, assessor, developer, or response lead can all work ethically when their actions have permission and stay within scope. An “ethical hacker” title does not expand the written permission.
+
 ## 5. Protect people and report honestly
 
 **Data minimization** means collecting and sharing only what is needed. A training report can use invented account names, redacted screenshots, and a short reproduction description. Do not upload passwords, session tokens, raw workplace logs, or real learner results.
@@ -61,6 +73,12 @@ If a school gives a learner a local practice app to inspect, the learner may wor
 Honest reporting separates observation, interpretation, and uncertainty. A scanner flag is a **possible finding** until authorized validation establishes the behavior. A denied request does not prove a breach. A certificate or framework alignment statement does not promise a system is perfectly safe. When a finding is real, explain its impact, the conditions required, a practical fix, and how to verify the fix.
 
 Ethical security work also considers service impact. A scan can consume resources; a test can alter data; a poorly handled disclosure can expose users. Stay within the agreed scope, stop when you encounter sensitive information beyond what is necessary, and use the approved reporting route.
+
+For the fictional app, suppose the learner notices that a result page appears to use only the visible result number to choose a record. That is a **possible finding**, not proof that another user's result can be read. A careful report could say:
+
+> **Observation:** The supplied local app displays a result number in its page address. **Question:** Does the server check that the signed-in learner owns the requested result? **Scope and evidence:** Code review of the tutor's supplied practice app; synthetic account names only. **Next step:** Ask the tutor whether a two-account check is permitted, then document the observed outcome. If an ownership check is missing, add it on the server and repeat the same authorized check after the fix.
+
+The report names the asset, uncertainty, safe validation request, remediation idea, and regression check. It does not claim a breach from a page address alone. If testing reveals real private information unexpectedly, stop, avoid copying it into the class report, and use the agreed contact route.
 
 ## Guided practice
 
@@ -70,19 +88,20 @@ A fictional community school wants to reduce the risk of learners reading one an
 2. State the desired access outcome and one server-side control.
 3. A learner proposes scanning the public portal. What authorization and scope information is missing?
 4. Which evidence could be used in a classroom report without exposing real learners?
+5. How would you describe a possible result-access weakness before an authorized two-account check?
 
 <details>
   <summary>Show one possible answer</summary>
-  <p>Govern: assign an owner and privacy rule. Identify: list result data and systems. Protect: enforce record ownership on the server. Detect: review denied reads. Respond: define who investigates and contains an account. Recover: test restoring a backup and access. The outcome is that learners read only their own results. A public URL alone does not authorize scanning; written scope, permitted methods, timing, and reporting are needed. Use fictional accounts and results in class.</p>
+  <p>Govern: assign an owner and privacy rule. Identify: list result data and systems. Protect: enforce record ownership on the server. Detect: review denied reads. Respond: define who investigates and contains an account. Recover: test restoring a backup and access. The outcome is that learners read only their own results. A public URL alone does not authorize scanning; written scope, permitted methods, timing, and reporting are needed. Use fictional accounts and results in class. Before validation, describe result access as a possible issue and request an authorized check using synthetic accounts.</p>
 </details>
 
 ## Independent assignment
 
-Create a one-page **fictional** school security map with six rows, one per CSF function. Give each row an outcome, owner, and one piece of evidence that would show progress. Add a three-sentence rules-of-engagement note for a local practice app. Use invented names and systems. Do not scan any live target or collect real student data.
+Create a one-page **fictional** school security map with six rows, one per CSF function. Give each row an outcome, owner, and one piece of evidence that would show progress. Add a rules-of-engagement note for a local practice app naming the target, permitted methods, time window, stopping conditions, and reporting contact. Finish with a three-sentence possible-finding note: observation, missing evidence, and a proposed fix or verification step. Use invented names and systems. Do not scan any live target or collect real student data.
 
 ## Supporting and bonus reading
 
-The linked **NIST CSF frequently asked questions** explain the six current functions and why the framework describes outcomes rather than prescribing one process. Read the “Framework Components” answer. The linked **CIS Critical Security Controls list** is optional bonus reading for a practical control set. The original school example contains everything assessed.
+The linked **NIST CSF frequently asked questions** explain the six current functions and why the framework describes outcomes rather than prescribing one process. Read the “Framework Components” answers about the Core and outcomes. The linked **CIS Critical Security Controls list** is optional bonus reading; its opening description and first few controls are enough to see a more practical control set. The original school example contains everything assessed.
 
 ## Knowledge check
 

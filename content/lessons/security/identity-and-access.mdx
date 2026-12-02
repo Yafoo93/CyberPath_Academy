@@ -37,7 +37,18 @@ The diagram shows three separate checks. Passing the first two does not automati
 
 After a successful sign-in, a website usually creates a **session** so later requests can be associated with the same account. Otherwise the learner would need to sign in for every page. A session is evidence of an authenticated account, not permission to all data. A stolen session can be misused, so secure session handling, sign-out, expiry, and rechecking sensitive actions matter.
 
+In a common browser setup, the browser stores a **session cookie**, a small value it sends back with later requests to the same site. The server uses that value to find or verify the session and identify the account. The cookie is not the learner's password, but it must still be protected: someone who obtains a usable session value may act as that account until the session is invalidated or expires. A cookie setting alone does not decide whether a learner may read a particular result.
+
 Suppose learner A opens the dashboard, then asks for `/results/42`. The server first identifies A from the session. Next, it loads result 42 and checks its owner or an authorized role. If result 42 belongs to learner B and A has no permission, the server denies the read. Hiding the result link in the browser is helpful for the interface, but the server's check is the protection.
+
+Trace two requests under the rule **“a learner may read only their own result”**:
+
+| Request | Session identifies | Record owner | Server decision |
+| --- | --- | --- | --- |
+| A asks for A's result | Learner A | Learner A | Allow the read. |
+| A asks for result 42 | Learner A | Learner B | Deny the read. |
+
+Both requests carry a valid sign-in session. Changing a number in the URL does not change who owns the record or grant permission. The server must check the requested resource each time, including when the request comes from a copied link or an API call rather than a visible button.
 
 ## 4. Decide who may do what
 
@@ -58,6 +69,8 @@ An account's **role** can help express permissions, but roles need careful scope
 **Least privilege** gives an account only the access needed for its current task. A course helper who reviews one class's exercises does not need database administrator access or every learner's exam history. When the helper moves to another class or leaves, review and remove old permissions. Individual accounts also make activity easier to trace than shared accounts.
 
 An access review is not only a one-time setup task. People change jobs, devices are lost, sessions remain open, and resources gain new sensitivity. Recheck who can do what and revoke access that is no longer justified.
+
+If a mentor leaves the learning club, the club removes the mentor's role or account access and invalidates active sessions according to its procedure. On the next request, an old browser session should no longer authorize the mentor to read assigned progress. Removing the role limits future requests; it cannot erase information the mentor was already allowed to see or saved earlier.
 
 ### Predict the decision
 
@@ -84,11 +97,11 @@ A fictional learning club has members, mentors, and an administrator. Members ma
 
 ## Independent assignment
 
-Make a five-row access table for a **fictional** school with a learner, tutor, teacher, and administrator. Include requester, resource, action, rule, and allow/deny decision. Give one example where authentication succeeds but authorization fails. Use invented records only; no account setup is required.
+Make a five-row access table for a **fictional** school with a learner, tutor, teacher, and administrator. Include requester, resource, action, rule, and allow/deny decision. Put at least one permitted and one denied request by the **same signed-in account** in the table. Give one example where authentication succeeds but authorization fails, and explain what should happen to a tutor's access and active sessions after they leave. Use invented records only; no account setup is required.
 
 ## Supporting and bonus reading
 
-Read the linked **Cloudflare: What is access control?** section comparing authentication and authorization. The linked **CISA MFA tip sheet** is optional bonus reading for steps to enable MFA on accounts you own, outside this lesson. The lesson and exam do not require changing a real account.
+Read the linked **Cloudflare: What is access control?** section comparing authentication and authorization. The linked **CISA MFA tip sheet** is optional bonus reading for steps to enable MFA on accounts you own, outside this lesson. Its PDF could not be opened directly during this review, so the lesson does not depend on it. The lesson and exam do not require changing a real account.
 
 ## Knowledge check
 

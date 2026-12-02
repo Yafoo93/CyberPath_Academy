@@ -42,7 +42,7 @@ Before protected HTTP data flows, the browser and server carry out a **TLS hands
 1. **Client hello.** The browser says which TLS versions and options it supports and begins key agreement. It sends no reusable secret password in this step.
 2. **Server response.** The server chooses compatible parameters and presents evidence of its identity, normally a certificate for the requested site name.
 3. **Identity check.** The browser checks that the certificate is valid for the requested hostname, is within its validity period, and chains to a trusted certificate authority under the browser's trust rules. If that check fails, the browser should warn or stop. Do not bypass a warning merely to finish a lesson.
-4. **Shared protection.** Key agreement lets both sides derive session keys for this connection. They use efficient symmetric encryption and integrity protection for application data. The server's private key is **not sent to the browser**.
+4. **Shared protection.** Key agreement lets both sides calculate matching session keys for this connection. They use efficient symmetric encryption and integrity protection for application data. Neither side sends a completed session key across the network in this simplified TLS 1.3 example, and the server's private key is **not sent to the browser**.
 5. **HTTP exchange.** The browser can now send an HTTP request through the protected channel; the server responds through it.
 
 ```text
@@ -50,7 +50,7 @@ Browser                        Web endpoint
    |---- hello + key share -------->|
    |<--- choice + certificate ------|
    |  validate name and trust       |
-   |<-- agree on session keys ----->|
+   |  each derives matching keys    |
    |<=== protected HTTP messages ===>|
 ```
 
@@ -59,6 +59,8 @@ The diagram is conceptual. Real TLS versions package messages differently. The c
 ## 4. Understand what a certificate says
 
 A **certificate** connects a public key to a domain name and is digitally signed within a trust chain. The server keeps the matching private key. The browser checks whether the certificate covers the name in the address bar, such as `academy.example`. A certificate for `other.example` should not pass for that name. A certificate can also fail because it is expired or lacks a trusted chain.
+
+Work through a fictional check. The address bar says `https://academy.example/lesson`; the server presents a certificate covering `academy.example`, valid for today's date, and signed through a chain the browser trusts. Those facts support accepting the server's identity **for that hostname**. Now change only the certificate name to `other.example`: even a current certificate with a trusted chain fails the requested-name check. Change only the expiry date to yesterday: the correct name still does not make it valid. The browser checks all of these conditions together; one good field cannot cancel a failed one. The certificate's public key helps verify the server's proof, while its private key stays with the server.
 
 Imagine a learner mistypes a site name and lands on a different site that has a perfectly valid certificate **for the different name**. HTTPS can protect that connection while the learner is still on the wrong site. Always read the actual address. A lock icon or HTTPS label says something about the connection to that name; it is not an endorsement of the site's business practices, content, or downloads.
 
@@ -78,7 +80,7 @@ The endpoint might be a reverse proxy or content delivery network rather than th
 
 If the browser shows a certificate warning, pause. It might be a wrong hostname, an expired certificate, an untrusted issuer, a clock problem, or interception. Do not assume which cause it is from the warning alone, and do not enter credentials while bypassing it. On a real system, report the exact warning through an authorized support route.
 
-An HTTPS page that asks to load a script or image over plain HTTP creates **mixed content**. Browsers may block or restrict it because that subresource is not protected in the same way. The page's main HTTPS URL does not magically secure an HTTP subresource. This is one reason web developers serve the page and its dependencies over HTTPS.
+An HTTPS page that asks to load a script or image over plain HTTP creates **mixed content**. For example, `https://academy.example/lesson` requesting `http://academy.example/lesson.js` asks for a script outside the page's protected connection. A browser may block the request or upgrade it to HTTPS, depending on the resource and browser rules; do not assume the HTTP request actually ran. The page's main HTTPS URL does not magically secure an HTTP subresource. This is one reason web developers serve the page and its dependencies over HTTPS.
 
 ## Guided practice
 
@@ -96,11 +98,11 @@ For each statement, say **supported** or **not supported**, then explain why:
 
 ## Independent assignment
 
-Draw the five handshake-and-page stages from section 3. Add a browser, network, and server; place a certificate at the server and a hostname check at the browser. Then write two short incident notes: one for an expired-certificate warning and one for a valid HTTPS page that asks to load an HTTP script. In each, state what you know, what remains uncertain, and the safe next action. Use fictional names only. Do not bypass a real browser warning or install a certificate for this assignment.
+Draw the five handshake-and-page stages from section 3. Add a browser, network, and server; place a certificate at the server and a hostname, date, and trust-chain check at the browser. Mark where each side derives its session keys without drawing a private-key transfer. Then write two short incident notes: one for an expired-certificate warning and one for a valid HTTPS page that asks to load an HTTP script. In each, state what you know, what remains uncertain, and the safe next action. Use fictional names only. Do not bypass a real browser warning or install a certificate for this assignment.
 
 ## Supporting and bonus reading
 
-The linked **MDN Transport Layer Security** page is the supporting explanation for TLS properties, certificates, and mixed content. Read its introduction, handshake, and server-authentication sections. The linked **Cloudflare TLS handshake** article is optional bonus reading if you want a more detailed message sequence. CyberPath's explanation contains everything assessed here.
+The linked **MDN Transport Layer Security** page is the supporting explanation for TLS properties, certificates, and mixed content. Read its introduction, TLS handshake, server authentication, and mixed-content sections. In the optional **Cloudflare TLS handshake** article, read “What is different about a handshake in TLS 1.3?” for extra detail. Its older RSA-handshake walkthrough is historical background, not a procedure to copy or a requirement for the exam. CyberPath's explanation contains everything assessed here.
 
 ## Knowledge check
 

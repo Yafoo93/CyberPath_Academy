@@ -8,7 +8,7 @@ This chapter explains the jobs of hashing, encryption, keys, and TLS. The practi
 
 ## Learning goals
 
-Distinguish hashing from encryption; explain symmetric and public-key cryptography; describe why keys must be managed; trace how HTTPS uses TLS; and identify what cryptography does not guarantee.
+Distinguish hashing from encryption and digital signatures; explain symmetric and public-key cryptography; describe why keys must be managed; trace how HTTPS uses TLS; recognize what IPsec and OpenPGP protect in simple cases; and identify what cryptography does not guarantee.
 
 ## 1. Begin with the security goal
 
@@ -51,6 +51,8 @@ Ciphertext + suitable key → decrypt → plaintext
 
 **Asymmetric cryptography** uses a linked public and private key pair. The public key can be shared; the private key must stay secret. Public-key methods can help establish a secure connection and verify identity. Different algorithms use the pair for different operations, so do not assume every private key “decrypts a message.” The essential beginner idea is that a public key does not reveal its matching private key.
 
+A **digital signature** uses the signer's private key to sign a message or its digest. Someone with the matching public key can check whether the signed content changed and whether it was signed by the holder of that private key. A signature is **not** encryption: other people may still read a signed, unencrypted message. The verifier also needs a trustworthy way to know whose public key it is; a name written beside an unknown key is insufficient proof of identity.
+
 ## 4. Bring the pieces together in HTTPS
 
 You previously learned that **HTTPS** is HTTP carried over **TLS**. When a browser connects, TLS helps the browser authenticate the site using a certificate, agree on fresh connection keys, and protect later traffic with efficient symmetric encryption and integrity checks. A certificate connects a site's name to a public key through a trust chain that the browser validates.
@@ -63,7 +65,27 @@ Browser ↔ site → protected HTTP requests and responses
 
 This is a simplified flow; modern TLS key exchange is more precise than “encrypt the whole session with the site's public key.” TLS protects traffic **in transit between the endpoints**. It does not guarantee that the website tells the truth, that the server stores data safely, or that the user's device has no malware. Do not ignore a certificate warning merely because you expected a secure site.
 
-## 5. Match the tool to the task
+## 5. Place IPsec and OpenPGP on the map
+
+These names answer **where the protection is applied**. You do not need to configure either one to understand the distinction.
+
+**IPsec** is a suite of security protocols for IP traffic. A common use is a VPN between two approved network endpoints, such as a school gateway and a remote office gateway. The gateways establish keys and protect traffic crossing the untrusted network between them. A packet can still need protection before it enters the tunnel or after it leaves the other endpoint. An IPsec tunnel does not by itself prove that a school app is safe or that every person using the remote office is authorized.
+
+```text
+School network -> gateway == IPsec-protected path == gateway -> remote network
+                 protection is between these tunnel endpoints
+```
+
+**OpenPGP** is a standard used by software such as GnuPG for encrypting and signing messages or files; “PGP” is often used as a general name for this approach. If Ada wants only Ben to read a fictional note, she needs Ben's **verified public encryption key** to encrypt it, and Ben uses his private key to decrypt it. If Ada wants Ben to check who signed the note and whether it changed, she signs with **her private signing key**; Ben verifies with Ada's verified public key. Encryption and signing are separate choices. An encrypted message can still be sent to the wrong key if Ada failed to verify whose key she used.
+
+```text
+Confidential note for Ben: encrypt with Ben's public key -> Ben decrypts with his private key
+Signed note from Ada:    sign with Ada's private key  -> Ben verifies with Ada's public key
+```
+
+Real software may combine public-key and symmetric methods under the hood. The diagram shows the roles, not a complete cryptographic implementation. Use invented names here; never create or publish a real private key for this exercise.
+
+## 6. Match the tool to the task
 
 | Task | Helpful tool | Important limit |
 | --- | --- | --- |
@@ -71,6 +93,8 @@ This is a simplified flow; modern TLS key exchange is more precise than “encry
 | Keep a stolen laptop's stored files unreadable | Device encryption | An unlocked session can still expose data |
 | Protect browser traffic to a website | HTTPS/TLS | Endpoint handling and website content can still be unsafe |
 | Store login verifiers | Dedicated password hashing scheme | Account recovery and MFA still need care |
+| Protect IP traffic between two network gateways | IPsec VPN | Protection ends at the tunnel endpoints |
+| Send a private note and let the recipient check its signer | OpenPGP encryption and signature | Recipient and signer public keys must be verified |
 
 Do not copy secrets, private keys, password hashes, or real account data into a lab submission. Later courses will cover safe implementation and key management in more detail.
 
@@ -82,19 +106,20 @@ A fictional training site publishes a file `worksheet.txt` and a digest through 
 2. Which step protects the browser request while it travels across the network?
 3. What could still go wrong if the site itself mishandles the answer after receiving it?
 4. If a private key is copied by an unauthorized person, why does this matter?
+5. Ada wants Ben to read a private note and verify Ada signed it. Which person's public key is used for encryption, and whose private key is used for signing?
 
 <details>
   <summary>Show one possible answer</summary>
-  <p>Compare the file's computed hash with the trusted expected digest. TLS protects the browser-to-site exchange. The site could still store or expose the answer improperly. A stolen private key may let an attacker misuse the associated identity or cryptographic operation, depending on how the key is used.</p>
+  <p>Compare the file's computed hash with the trusted expected digest. TLS protects the browser-to-site exchange. The site could still store or expose the answer improperly. A stolen private key may let an attacker misuse the associated identity or cryptographic operation, depending on how the key is used. Ada encrypts to Ben's verified public encryption key and signs with her own private signing key; Ben needs the appropriate private key to read and Ada's verified public key to check the signature.</p>
 </details>
 
 ## Independent assignment
 
-Draw a three-column table for a **fictional** school: asset, security goal, and cryptographic measure. Include one file-integrity case, one stored-data confidentiality case, and one in-transit case. For each, write one sentence about what the measure cannot prove or prevent. Use invented values only; no actual keys or passwords are needed.
+Draw a three-column table for a **fictional** school: asset, security goal, and cryptographic measure. Include one file-integrity case, one stored-data confidentiality case, one HTTPS in-transit case, one gateway-to-gateway IPsec case, and one signed-and-encrypted OpenPGP note. For each, write one sentence about what the measure cannot prove or prevent. Mark whose public and private keys Ada and Ben need for the note. Use invented values only; no actual keys or passwords are needed.
 
 ## Supporting and bonus reading
 
-The linked **Cloudflare: What is encryption?** page gives a beginner explanation of symmetric and asymmetric keys. Read its definitions and key comparison. The linked **NIST cryptographic hash function glossary** is optional formal reading. The chapter is fully explained and assessed here; the external links add another viewpoint.
+The linked **Cloudflare: What is encryption?** page gives a beginner explanation of symmetric and asymmetric keys. Read its definitions and key comparison. The linked **NIST cryptographic hash function glossary** is optional formal reading. For the two additional examples, the linked **Cloudflare: What is IPsec?** page explains VPN tunnel endpoints; read its opening and “What is an IPsec VPN?” sections only. The optional **GNU Privacy Handbook** explains public-key encryption and digital signatures under “Encrypting and decrypting documents” and “Making and verifying signatures.” Its command samples and key sizes are historical, not instructions for this lesson. The original examples above contain everything assessed here.
 
 ## Knowledge check
 
@@ -103,3 +128,5 @@ The linked **Cloudflare: What is encryption?** page gives a beginner explanation
 3. Why must both key theft and key loss be planned for?
 4. What does a browser validate in a site's TLS certificate?
 5. What does HTTPS protect, and what risks remain at the endpoints?
+6. What changes when Ada encrypts a note for Ben versus when she signs it as Ada?
+7. Where does a gateway-to-gateway IPsec path begin and end?

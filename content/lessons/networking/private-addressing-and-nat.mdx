@@ -53,6 +53,8 @@ This is a simplified picture. Real connections also have protocol and port infor
 
 The port values are invented for explanation. Both devices can start with the same local source port because their private IP addresses differ. The router assigns distinguishable outward mappings. The remote site sees the outward address and port for each connection, not the two private source addresses in this simplified example.
 
+The **source port** is a number the laptop uses to identify this conversation. The **destination port** names the service at the far end. For example, a TCP request to an HTTPS service could target port `443`. The router must keep enough information about the protocol and both ends of the conversation to distinguish replies; the two-column table shows only the part that changes at this edge.
+
 ## 4. The reply follows the saved mapping
 
 When the remote site replies to `203.0.113.10:40001`, the router looks up its translation state. It rewrites the destination back to `192.168.1.25:51000` and forwards the reply to the laptop. A reply to `:40002` belongs to the tablet instead.
@@ -81,6 +83,17 @@ Fictional scenario: PC A is `10.2.0.20/24` with gateway `10.2.0.1`. PC B is `10.
 
 `198.51.100.5` is another documentation-only address. If a reply arrives for `198.51.100.5:41002`, which PC receives it? **PC B**, because that port identifies PC B's mapping. What if the router loses the mapping? The reply may no longer have enough state to reach PC B. This is a connection-state explanation, not a direction to modify any router.
 
+Here is the complete trace for PC A contacting a fictional HTTPS server at `203.0.113.80:443` over TCP. The website address is also documentation-only. Read `IP:port` as one endpoint, and follow the **destination** on each row to see where that packet goes.
+
+| Stage | Source | Destination | Router action |
+| --- | --- | --- | --- |
+| PC A sends | `10.2.0.20:53000` | `203.0.113.80:443` | PC A sends to its gateway because the server is outside `10.2.0.0/24`. |
+| Router sends outward | `198.51.100.5:41001` | `203.0.113.80:443` | Save the TCP mapping, then replace the source IP and port. |
+| Server replies | `203.0.113.80:443` | `198.51.100.5:41001` | Look up the saved mapping for the arriving reply. |
+| Router sends inward | `203.0.113.80:443` | `10.2.0.20:53000` | Replace the destination IP and port, then deliver to PC A. |
+
+Notice that the far server endpoint stays the same across these rows. On the outward trip the router changes the **source**; on the return trip it changes the **destination**. PC B's mapping uses `:41002`, so its reply goes to PC B even though both PCs chose local source port `53000`. In this simplified example, assume the mapping remains active for both replies.
+
 ## Guided practice
 
 For each address, write **private-use** or **not in the three RFC 1918 ranges**: `10.9.8.7`, `172.20.4.1`, `172.32.4.1`, `192.168.50.2`, `192.0.2.1`. Then draw one arrow for an outbound request and one for its reply, placing the NAT mapping at the edge router.
@@ -92,11 +105,11 @@ For each address, write **private-use** or **not in the three RFC 1918 ranges**:
 
 ## Independent assignment
 
-Use the fictional PC A and PC B scenario. Make a four-column table: **stage**, **source**, **destination**, **router action**. Trace PC A's outbound request and reply, then explain how PC B can use the same local source port without receiving PC A's reply. End with two sentences: what NAT does, and what it does **not** do for security. This can be completed on paper. Do not publish your real home IP, router credentials, or connection table.
+Use the fictional PC A and PC B scenario. Copy the four-column headings **stage**, **source**, **destination**, **router action**. Using the same fictional server `203.0.113.80:443`, make a new four-row trace for **PC B**, starting at `10.2.0.30:53000` and using its saved outward mapping `198.51.100.5:41002`. Mark exactly which field changes at the router on each trip. Then explain how PC B can use the same local source port without receiving PC A's reply. End with two sentences: what NAT does, and what it does **not** do for security. This can be completed on paper. Do not publish your real home IP, router credentials, or connection table.
 
 ## Supporting and bonus reading
 
-Read [IANA's private-use IP address page](https://www.iana.org/help/private-addresses) to confirm the three ranges. The linked **Cisco: What is NAT?** page is a short supporting explanation of translation and PAT. The linked **IANA IPv4 special-purpose registry** is optional advanced reading if you want to see why not every non-private address is globally usable. CyberPath's worked journey above contains everything assessed.
+Read [IANA's private-use IP address page](https://www.iana.org/help/private-addresses) to confirm the three ranges. In the linked **Cisco: What is NAT?** page, read the opening definition and “How does NAT work?” for translation and PAT; its provider and platform sections are optional. The linked **IANA IPv4 special-purpose registry** is optional advanced reading if you want to see why not every non-private address is globally usable. CyberPath's worked journey above contains everything assessed.
 
 ## Knowledge check
 

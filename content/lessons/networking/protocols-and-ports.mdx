@@ -20,7 +20,9 @@ Transport:   TCP or another transport used by that HTTP version
 Network:     IP source and destination addresses
 ```
 
-For the first worked example, use traditional HTTPS over TCP. Modern HTTP/3 can instead use QUIC over UDP; a port number by itself does not reveal which HTTP version is in use. You will study TLS and HTTPS in more detail in a later chapter.
+**TCP** first sets up a connection, then presents an ordered stream of bytes to the application. If data is lost, TCP has mechanisms to retransmit it. **UDP** sends separate messages called *datagrams* without setting up a TCP connection or promising delivery or order. An application using UDP can add its own recovery rules when needed. This does not make every UDP application unreliable: it means UDP itself offers different guarantees.
+
+For example, a conventional short DNS question can fit in one UDP datagram. If its answer does not arrive, the client can retry or use another supported method. A traditional HTTPS page load uses TCP so the web exchange gets an ordered stream. This is a **protocol choice for these examples**, not a rule that DNS is always UDP or that all web traffic is TCP. Modern HTTP/3 uses QUIC over UDP and supplies its own reliability and security features. A port number by itself does not reveal which HTTP version is in use. You will study TLS and HTTPS in more detail in a later chapter.
 
 ## 2. Read both ends of a connection
 
@@ -34,6 +36,8 @@ Suppose a fictional laptop opens a secure web service. Its connection may look l
 `192.0.2.40` is a documentation-only address. The laptop's operating system chose source port `51514` for this conversation. The server is listening on destination port `443`, a common HTTPS convention. The reply reverses the direction: its source is `192.0.2.40:443` and its destination is `192.168.1.25:51514` before any edge NAT translation is considered.
 
 The **same number on TCP and UDP denotes different transport endpoints**. A service may use a nonstandard port, so `443` is a strong convention, not proof that the traffic is safe HTTPS. Conversely, an unexpected port does not prove malicious activity.
+
+The two ends can be written as a five-part identity: **transport, source IP, source port, destination IP, destination port**. In the TCP example above, those parts are `TCP`, `192.168.1.25`, `51514`, `192.0.2.40`, and `443`. The source port helps the laptop match a reply to this conversation; the destination port helps the server select a listener. The next request can use another source port. A router performing NAT may change the outward source IP and port, as you saw in the previous lesson.
 
 ## 3. Learn common ports by task
 
@@ -65,6 +69,19 @@ Browser source port <- HTTPS source port 443      <- web response
 
 This order matters. DNS translates the **name** to an address; it does not deliver the webpage itself. The web service handles the HTTP request; port 443 does not perform DNS or encryption by itself.
 
+### Work the two conversations
+
+Assume the laptop is `192.168.1.25`, its configured DNS resolver is `192.168.1.1`, and the fictional site resolves to `192.0.2.40`. The laptop chooses two different temporary source ports:
+
+| Stage | Transport | Source | Destination | What it asks or returns |
+| --- | --- | --- | --- | --- |
+| Name question | UDP | `192.168.1.25:53010` | `192.168.1.1:53` | “What address goes with `academy.example`?” |
+| Name answer | UDP | `192.168.1.1:53` | `192.168.1.25:53010` | “Use `192.0.2.40` in this fictional example.” |
+| Web connection | TCP | `192.168.1.25:53011` | `192.0.2.40:443` | Set up the connection, then send a protected HTTP request. |
+| Web response | TCP | `192.0.2.40:443` | `192.168.1.25:53011` | Return the response on that conversation. |
+
+The first reply goes to `:53010`, the second to `:53011`. DNS answered a **name question**; the web server answered a **page request**. The table shows endpoint identities before any edge NAT translation and simplifies the TCP/TLS message sequence. The addresses and name are documentation examples, not reachable exercise targets.
+
 ## 5. Do not confuse a port with a security decision
 
 An **open or listening port** means a process is prepared to receive traffic at a particular local endpoint, but reachability also depends on binding, routing, network policy, and firewalls. A service can listen only on loopback, for example, and not be reachable from another machine. A firewall rule can block incoming traffic to a service that is listening. A port number does not authenticate the server, encrypt traffic, or prove that an application has no vulnerabilities.
@@ -88,11 +105,11 @@ C. laptop:53012 -> admin-host:22 (TCP)
 
 ## Independent assignment
 
-Draw the fictional page-load journey from section 4 with a laptop, DNS resolver, edge router, and web server. Label one DNS request and one HTTPS/TCP request with source and destination ports. Add two sentences explaining what changes when the reply travels back. Then give one reason why observing `TCP 443` is insufficient to conclude that a website is trustworthy. This can be done on paper using fictional names and addresses only.
+Draw the fictional page-load journey from section 4 with a laptop, DNS resolver, edge router, and web server. Use the worked table as a model, but choose your own two temporary source ports. Label one DNS request and one HTTPS/TCP request with source and destination ports. Add two sentences explaining what changes when each reply travels back and which message contains the page. Then explain why the example DNS request uses UDP while the example HTTPS request uses TCP, and give one reason why observing `TCP 443` is insufficient to conclude that a website is trustworthy. This can be done on paper using fictional names and addresses only.
 
 ## Supporting and bonus reading
 
-The linked **Cloudflare: What is a computer port?** page is a short supporting explanation of why ports distinguish services. The linked **MDN Overview of HTTP** gives a beginner description of browser requests and server responses. The linked **IANA service-name and port registry** is optional reference reading for exact assignments; it is a large registry, not a lesson to memorize. CyberPath's table and journey contain everything assessed here.
+The linked **Cloudflare: What is a computer port?** page is a short supporting explanation of why ports distinguish services. In the linked **MDN Overview of HTTP**, read the opening client/server explanation; its later connection and proxy detail is optional. The linked **IANA service-name and port registry** is optional reference reading for assigned port ranges; it is a large registry, not a lesson to memorize. CyberPath's table and journey contain everything assessed here.
 
 ## Knowledge check
 

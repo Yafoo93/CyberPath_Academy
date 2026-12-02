@@ -50,11 +50,27 @@ Action: report to the designated response contact with the event time and source
 
 The responder can examine related records under the organization's rules. They should preserve a reliable timeline of what was checked, who did it, and when. They also need to limit access to logs because account names, addresses, and activity can be private. Do not copy real logs into a classroom assignment or public issue.
 
+### Follow the school case step by step
+
+Imagine the support desk receives the fictional alert at 09:06 UTC. A useful first response is **not** a guess about an attacker. It is a record of the alert, the three portal events above, the source system, and who received the report. The desk sends that record to the designated response lead through the school's established channel. A learner or trainee does not inspect learner B's result.
+
+| Stage | Authorized team's question | Example decision in this fictional case |
+| --- | --- | --- |
+| Analysis | Do the portal and identity records refer to the same session, and are their clocks comparable? | Check related records within approved access; keep an unknown marked unknown. |
+| Containment | Is there evidence of continuing unauthorized access that warrants restricting a session? | The response lead weighs the risk of leaving access open against disrupting learner A's legitimate course work. |
+| Eradication | Was a weakness or unauthorized foothold actually found? | Fix a confirmed cause if found; do not claim that a denied request alone requires a patch. |
+| Recovery | Can authorized learners use the site while cross-user reads remain denied? | Check both normal access and the access boundary before returning to routine operation. |
+| Review | What should change after the case? | Record an owner and due date for any reporting, logging, or access-test improvement. |
+
+These are decision points, not instructions for a trainee to alter a real system. If the extra records still show only an accidental old link and a denied request, the lead can document that conclusion **within the available evidence**. “No evidence of a successful read in these logs” is narrower than “no data was ever exposed.”
+
 ## 4. Contain harm without destroying context
 
 **Containment** limits ongoing harm while the team learns more. If an account appears compromised, an authorized team might revoke a session, require a credential reset, or temporarily restrict access. The choice depends on evidence and service impact. Abruptly wiping a device or deleting logs may destroy useful information. A responder should follow the plan and document the reason for each action.
 
 Containment is not the same as **eradication**. Eradication removes the cause or remaining unauthorized access after scope is understood. For example, a team may fix an overly broad authorization rule and revoke an unauthorized session. A patch that closes a software flaw can be part of eradication, but only if that flaw is actually relevant to the incident.
+
+In this case, the denied cross-user request suggests the access rule worked for that request. It does not by itself justify changing the rule, erasing the account, or announcing a breach. If later authorized review confirms an unrelated session was stolen, revoking that session could be containment; finding and removing the cause of the unauthorized access would be a separate eradication task. The response lead records which evidence supports each step.
 
 ## 5. Recover and watch
 
@@ -88,11 +104,11 @@ Fictional school case: the alert above is followed by a confirmed report that le
 
 ## Independent assignment
 
-Write a one-page **fictional** incident note with sections for observed facts, hypotheses, unknowns, escalation, containment options, recovery checks, and two improvements. Use invented names and timestamps. Do not investigate another person's account, wipe a device, scan a real system, or upload private logs.
+Write a one-page **fictional** incident note with sections for observed facts, hypotheses, unknowns, escalation, containment options, recovery checks, and two improvements. For each proposed action, name the role that would decide it and the evidence needed first. Finish with a one-sentence conclusion limited to the fictional evidence you supplied. Use invented names and timestamps. Do not investigate another person's account, wipe a device, scan a real system, or upload private logs.
 
 ## Supporting and bonus reading
 
-The linked **NIST SP 800-61 Rev. 3** is the current incident response guidance. Read its overview of response in risk management; the formal document is more advanced than this lesson. The linked **CISA federal incident and vulnerability response playbooks** are optional bonus reading for a detailed organizational example. CyberPath's fictional case contains everything assessed.
+The linked **NIST SP 800-61 Rev. 3** is current incident response guidance. Read the publication page's short abstract about response within risk management; the full document is advanced. The linked **CISA federal incident and vulnerability response playbooks** are optional bonus reading for a detailed federal example. They describe an earlier NIST revision's phases, so use them as a historical workflow example rather than the current framework. CyberPath's fictional case contains everything assessed.
 
 ## Knowledge check
 

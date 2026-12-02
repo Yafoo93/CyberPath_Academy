@@ -31,6 +31,19 @@ Request → authenticate identity → check action + resource + policy → allow
 
 Multifactor authentication (MFA) adds another independent proof to a human sign-in. It reduces risk from a stolen password, but it does not repair a permission rule that grants too much access. An access review and MFA solve different problems.
 
+### Trace one request all the way through
+
+Ada signs in and asks to **read** `learner-report-7`. The service checks that the request belongs to Ada's authenticated account, then checks whether her assigned teacher role allows **read** on **that report**. If report 7 is assigned to Ada, it allows the read. A second request from the same signed-in Ada to **delete** the report is denied because her task needs read access only. Bo's successful sign-in also cannot authorize a read of report 7; his event-photo task grants a different action on a different resource.
+
+| Request | Identity verified? | Action and resource allowed? | Result |
+| --- | --- | --- | --- |
+| Ada reads assigned report 7 | Yes | Yes: read on assigned report 7 | Allow |
+| Ada deletes report 7 | Yes | No: delete was not granted | Deny |
+| Bo reads report 7 | Yes | No: event-photo role does not cover learner reports | Deny |
+| Photo app uploads to event-photo area | Yes, as the app identity | Yes: upload to that area | Allow |
+
+If Ada requests an **unassigned** learner report, the service must check that report separately and deny it. “Teacher” is not a blanket right to read every private record. The precise way a real provider and application combine their rules varies, but the identity, action, resource, and condition must all be checked.
+
 ## 3. Roles and least privilege
 
 A **permission** names an allowed action, such as read or upload. A **role** groups permissions for a job or service task. A role may apply to one object, a bucket, a project, or a much wider scope. Its friendly name does not guarantee that it is narrow. Always examine its actions and scope.
@@ -57,6 +70,8 @@ At the start of a task, record who approved access and what work needs it. Durin
 
 **Example:** A contractor needs to upload photos for a one-day event. Give the contractor a limited upload role for the event area, with a clear end date. Do not reuse a teacher account or leave the grant active indefinitely.
 
+At the event's end, an authorized owner removes or expires the contractor's upload grant, reviews any app key or credential issued for the task, and checks that the former identity can no longer upload. If the service uses sessions or temporary credentials, the team follows that service's process for ending or waiting out remaining access; deleting one visible role entry is not proof that every active credential has stopped working. Record who approved the removal and the result of the check. For a retired photo app, disable its workload identity and verify that its old task cannot write to the event area.
+
 ## Guided practice: decide three requests
 
 Copy the fictional permission map above. For each request, write *allow* or *deny* and explain which identity, action, and resource mattered:
@@ -64,19 +79,21 @@ Copy the fictional permission map above. For each request, write *allow* or *den
 1. Ada signs in and reads her assigned report.
 2. Bo signs in and reads the same private report.
 3. The photo app uploads an event image, then asks to delete a learner report.
+4. Ada tries to delete her assigned report. What changes from her successful read request?
+5. After Bo's event role ends, what should the owner remove and check?
 
-**Check your reasoning:** Allow Ada's assigned read; deny Bo's report read; allow the app's photo upload and deny its report deletion. Successful sign-in alone never grants unrelated permissions.
+**Check your reasoning:** Allow Ada's assigned read; deny Bo's report read; allow the app's photo upload and deny its report deletion. Ada's delete is denied because read permission does not include delete. At task end, remove or expire Bo's event grant, address any remaining session or credential according to the service, and verify he cannot perform the old upload task. Successful sign-in alone never grants unrelated permissions.
 
 ## Assignment: a small access plan
 
-For the fictional school, make a table for a teacher, event volunteer, photo app, and emergency administrator. Give each a task, allowed actions, resource scope, and end or review date. Mark which human accounts should use MFA. Explain why the photo app should not use a teacher's password. Use invented names and no real credentials.
+For the fictional school, make a table for a teacher, event volunteer, photo app, and emergency administrator. Give each a task, allowed actions, resource scope, and end or review date. Mark which human accounts should use MFA. Explain why the photo app should not use a teacher's password. Add a removal check for the volunteer and a separate review rule for emergency administrator access. Use invented names and no real credentials.
 
 You are ready for the chapter exam when you can explain every allow or deny decision using identity, action, resource, and scope. The ten-question exam needs 80% to pass. Complete this lesson after passing it; the current Cloud Skills final then draws from all three chapters.
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Microsoft Learn: Describe identities in Zero Trust](https://learn.microsoft.com/en-us/training/modules/zero-trust-identities/) is a short beginner module on identity and access management. The lesson above contains everything assessed here.
-- **Bonus:** [AWS IAM: Prepare for least-privilege permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html) shows how one provider applies narrow permissions. Its account setup steps are not required for this chapter.
+- **Supporting, optional:** [Microsoft Learn: Describe identities in Zero Trust](https://learn.microsoft.com/en-us/training/modules/zero-trust-identities/) is a short beginner module. Read its “Identities in Zero Trust” and “Identity and access management” units; Microsoft's assessment is not required. The lesson above contains everything assessed here.
+- **Bonus:** [AWS IAM: Prepare for least-privilege permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html) shows how one provider describes narrow permissions. Read its opening explanation; the account setup steps are not required for this chapter.
 
 ## Knowledge check
 

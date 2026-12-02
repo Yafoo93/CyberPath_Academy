@@ -291,7 +291,7 @@ export default function ToolSetupPage() {
           </li>
           <li>
             Visit the official{" "}
-            <a href="https://wiki.wireshark.org/SampleCaptures" target="_blank" rel="noopener noreferrer">
+            <a href="https://wiki.wireshark.org/samplecaptures" target="_blank" rel="noopener noreferrer">
               Wireshark SampleCaptures page (opens in a new tab)
             </a>
             , find the <strong>HyperText Transport Protocol (HTTP)</strong>

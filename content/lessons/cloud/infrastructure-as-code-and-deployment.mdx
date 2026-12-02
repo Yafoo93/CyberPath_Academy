@@ -46,17 +46,35 @@ Proposed change: school_photos.public_read
 
 For school photos, public reading might be intended for selected event images, but changing the entire storage area could expose photos that were meant to stay private. The reviewer should ask who requested the change, what exact items need public access, and whether a narrower design works. Do not approve a plan merely because the tool produced it.
 
+### Read the proposed change before deciding
+
+The school's request is: “Let visitors see **approved event previews**.” The plan instead proposes `public_read = true` for the **whole** `school_photos` area. A newcomer can review it in this order:
+
+| Question | Finding in this fictional plan |
+| --- | --- |
+| Which resource changes? | The entire `school_photos` storage area. |
+| What changes? | Reading moves from private to public. |
+| Does it match the request? | No. The request names approved previews, not every stored original or future image. |
+| What should happen next? | Stop this proposed apply; ask for a design that exposes only the approved previews, then preview and review that revised change. |
+| What would verify success? | An invented public visitor can fetch an approved preview, while that visitor cannot fetch a private original or learner report. |
+
+This is a **plan review on paper**, not a live permission test. A reviewer also checks whether the plan proposes deletion or replacement, whether the school has a recovery route, and who is authorized to approve the change. The tool's “plan complete” message means it calculated a proposal; it does not approve the proposal.
+
 ## 4. Version control and secrets
 
 Store IaC files in version control so changes have a history and can be reviewed. A useful review asks: What resource is affected? What permissions change? Does the change create or delete data? What could it cost? How will we verify it and recover if it goes wrong?
 
 Do **not** put real passwords, API keys, private evidence, or learner records in a repository or a sample plan. Use the organization's approved secrets mechanism for credentials. A configuration file can still be sensitive if it reveals architecture or private identifiers, so share it only with the intended reviewers.
 
+Some IaC tools also keep a **state record** of the resources they manage. That record may contain sensitive configuration values or identifiers even when the source file uses placeholders. The school protects the state record and any saved plan under its approved access rules; it does not commit them to a public repository. A reviewed configuration file, state record, and real resource are three different things to compare.
+
 ## 5. Drift and verification
 
 **Drift** happens when actual cloud resources differ from the reviewed configuration, perhaps because someone changed a setting manually. A later plan may reveal the mismatch. Before accepting the proposed correction, the team should learn why the manual change happened and whether the file or real resource is the right state.
 
 After an approved apply, verify the outcome: Can the photo app upload only where intended? Is the storage area private? Does the preview function work? Are costs and logs within expectations? An “apply succeeded” message does not answer all of these questions.
+
+Imagine an administrator manually changed the preview area's access after the last approved deployment. A fresh plan now proposes changing it back. Before applying, the team asks **why** the manual change occurred: was it an emergency fix, a mistake, or a new requirement that never reached the file? If the file is still the intended state, an authorized correction may restore it. If the requirement changed, update and review the file first. After either path, check the actual access behavior and record the result. Drift is a difference to investigate, not a command to overwrite reality blindly.
 
 ## Guided exercise: review a fictional plan
 
@@ -70,19 +88,20 @@ Write a short review of the following proposed changes:
 ```
 
 For each line, mark **reasonable to investigate** or **stop and correct**. Explain which identity, action, and resource matter. Then add one verification step and one cost question.
+Explain whether line 4 matches the narrower request to publish only approved event previews.
 
-**Check your reasoning:** Lines 1 and 2 might fit the photo task if their settings are correct. Lines 3 and 4 are excessive or dangerous for that task. Verify that previews are produced while private reports remain inaccessible to the function and public. Ask what compute requests and storage will cost. Do not run this plan.
+**Check your reasoning:** Lines 1 and 2 might fit the photo task if their settings are correct. Lines 3 and 4 are excessive or dangerous for that task. Making learner-report storage public does not match the approved-preview request at all. Verify that previews are produced while private reports remain inaccessible to the function and public. Ask what compute requests and storage will cost. Do not run this plan.
 
 ## Assignment: deployment checklist
 
-For the same fictional photo-preview feature, write six numbered steps: define need, write desired state, preview, review, apply only with authorization, and verify. Add a line for how you would detect drift and a line for where credentials belong. Use invented names and no real account details.
+For the same fictional photo-preview feature, write six numbered steps: define need, write desired state, preview, review, apply only with authorization, and verify. Add a line for how you would detect drift, a line for how you would investigate its cause, and a line for where credentials and state records belong. State one check that proves a public visitor can see only an approved preview. Use invented names and no real account details.
 
 You have finished when you can explain the difference between a file, a plan, an apply, and the real result. Take the ten-question chapter exam, pass with at least 80%, and mark the lesson complete before the current Cloud Skills final opens.
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [HashiCorp: What is Infrastructure as Code with Terraform?](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code) gives a short explanation of configuration, plan, and apply. Read the explanation; the interactive terminal is optional and unnecessary for this lesson.
-- **Bonus:** [Microsoft Learn: Fundamentals of Bicep](https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/) shows another IaC approach. It is Azure-specific and longer than this chapter requires.
+- **Supporting, optional:** [HashiCorp: What is Infrastructure as Code with Terraform?](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code) gives a short explanation of configuration, plan, apply, and state. Read those conceptual sections; the interactive terminal and later deployment tutorials are unnecessary for this lesson.
+- **Bonus:** [Microsoft Learn: Fundamentals of Bicep](https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/) shows another IaC approach. Read the learning-path introduction if curious; its Azure setup and exercises are not required.
 
 ## Knowledge check
 

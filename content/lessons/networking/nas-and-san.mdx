@@ -31,6 +31,8 @@ Teacher laptop ---- LAN ----/
 
 Common file-sharing approaches include NFS and SMB, depending on the systems and environment. A NAS may use several disks internally, but “NAS” describes how clients receive **files**, not a promise about a particular number of disks. A network outage can make the share unavailable even if the data remains on the NAS. A permission mistake can expose a folder to the wrong people. Ask who can read, write, and administer each share.
 
+Follow one read request: a student's laptop asks the shared-folder service for `worksheets/week1.pdf`. The NAS checks the student's access, finds that named file in **its own filesystem**, reads the needed data from its disks, and sends the file contents back. The student does not choose disk blocks or manage the NAS filesystem. If the share is unreachable, the laptop cannot read that copy at that moment even if every NAS disk still works.
+
 ## 3. SAN presents storage blocks to servers
 
 A **SAN** is a storage network that commonly provides **block-level storage** to servers. Instead of asking a NAS for `worksheets/week1.pdf`, a server sees a remote storage volume that behaves more like a disk. The server then manages a filesystem or application data on that volume. SAN designs can use technologies such as Fibre Channel or iSCSI; those details are optional at this stage.
@@ -41,6 +43,8 @@ Student -> school app -> application server -> SAN volume
 ```
 
 The student usually does not mount a SAN volume directly. The application server uses the storage and presents the app or files to users. Two servers should not write to one ordinary filesystem volume without a design that safely coordinates them; shared block access is an advanced responsibility, not an automatic feature.
+
+Follow the database example: the application server receives a remote block volume, creates or uses a filesystem on that volume, and lets its database software store records there. A student asks the **school app** for a result; the app and server decide which records to read. The SAN supplies storage blocks to the server. It does not know that those blocks contain a student's result, and it does not grant the student direct file access.
 
 ## 4. Compare the boundary that matters
 
@@ -59,6 +63,8 @@ These are typical designs, not rigid product rules. A system can combine technol
 
 **Case B: application database.** A school application server needs a storage volume for its database. A SAN-style block volume may fit an environment that already operates such storage. The server's filesystem and database software decide how data is organized. The SAN does not by itself make the database safe, correctly backed up, or available to every student.
 
+This is a **possible** design, not a requirement that every database needs a SAN. A small application may use a local disk or a managed database service instead. Choose the storage approach only after identifying who needs file access, who operates the server, and the recovery requirements.
+
 The right answer in a real organization also depends on scale, cost, expertise, performance, and recovery requirements. You are not expected to choose a vendor or build a SAN in this lesson.
 
 ## 6. Separate three safety questions
@@ -74,6 +80,8 @@ Redundancy -> keep service running through some failures
 Backup     -> recover a previous usable copy
 Permissions -> limit who can act on the data
 ```
+
+For example, a teacher deletes `week1.pdf` by mistake at 14:00. Mirrored disks may both record that deletion. A protected backup made at 12:00 could contain a usable earlier copy, but the school must know how to restore it and check that the restored file is the one needed. A backup does not decide whether students should have read or write permission after restoration.
 
 ## Guided practice
 
@@ -91,11 +99,11 @@ For each description, choose **local storage**, **NAS-style file access**, or **
 
 ## Independent assignment
 
-Draw the two fictional school cases from section 5. Label where a **file name** is requested and where a **block volume** is supplied. For each case, write one access-control question, one availability question, and one backup-and-restore question. Then explain in two sentences why redundant disks do not replace backup. The paper route is complete; do not connect to a real school share or submit private files.
+Draw the two fictional school cases from section 5. In Case A, start the arrow at the student's laptop, label the requested **file name**, and show where the filesystem is managed. In Case B, start at the student, pass through the school app, label the **block volume** supplied to the server, and show where its filesystem is managed. For each case, write one access-control question, one availability question, and one backup-and-restore question. Then explain in two sentences why redundant disks do not replace backup. The paper route is complete; do not connect to a real school share or submit private files.
 
 ## Supporting and bonus reading
 
-The linked **Red Hat: What is network-attached storage?** page gives a beginner-friendly file-level NAS explanation and briefly contrasts SAN block storage. The linked **IBM: SAN vs. NAS** page is optional bonus reading for a side-by-side comparison; its enterprise examples go beyond this lesson. The linked **Ubuntu: Network File System** page is optional if you want to see one way Linux shares files; do not follow its configuration commands for this chapter. CyberPath's cases contain everything assessed here.
+In the linked **Red Hat: What is network-attached storage?** page, read the **Overview** and **Comparing storage types** sections for the file-versus-block distinction; its protocol analogies and product details are outside this lesson. The linked **IBM: SAN vs. NAS** page is optional bonus reading for its definitions and comparison table; its enterprise examples go beyond this lesson. In the optional **Ubuntu: Network File System** page, read only the opening NFS description to see one way Linux shares files; do not follow its installation or configuration commands for this chapter. CyberPath's cases contain everything assessed here.
 
 ## Knowledge check
 

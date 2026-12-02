@@ -34,6 +34,16 @@ From Cryptography Basics, a **cryptographic hash** is a fixed-length digest of d
 
 A **chain-of-custody record** tracks who controlled evidence, when it moved, and why. For a fictional file, it might say: “09:30 UTC, response lead collected `portal-log.txt`; 09:35 UTC, analyst received a working copy for timeline review.” The purpose is accountability and traceability, not an automatic guarantee that every conclusion is correct.
 
+Here is what the authorized team's **fictional paper record** could contain. The digest label `H1` stands for a full recorded hash value; it is not a real hash to calculate or submit.
+
+| Time (UTC) | Person and action | Item | Integrity note |
+| --- | --- | --- | --- |
+| 09:30 | Response lead records the source and makes a preserved master | `portal-log.txt` master | Record its hash as `H1` after collection. |
+| 09:35 | Response lead provides an analysis copy to the analyst | `portal-log.txt` working copy | Compare the copy's hash with `H1` before analysis. |
+| 10:10 | Analyst records a timeline note and returns the copy | Working copy and separate note | Record any transformation; do not silently edit the master. |
+
+If the two hashes match, the compared file contents match to the assurance provided by the chosen cryptographic hash. This does not prove the log was accurate before collection. If they differ, the team must investigate the difference before claiming the copy is unchanged. The custody entries explain who handled each item and why; they do not replace the content check.
+
 ### Make a prediction
 
 If two copies have matching hashes, have you proved that the timestamps inside their log lines are accurate?
@@ -45,18 +55,18 @@ If two copies have matching hashes, have you proved that the timestamps inside t
 
 ## 4. Build a timeline with uncertainty
 
-Here is a **fictional** case. The portal clock is known to be two minutes fast. The help-desk clock uses UTC and is synchronized.
+Here is a **fictional** case. The portal clock was measured as approximately two minutes fast, with a possible error of 30 seconds in either direction. The help-desk clock uses UTC and is synchronized for this exercise.
 
 ```text
 Portal log: 10:06 UTC  learner-A session requests learner-B result → denied
 Help desk:  10:05 UTC  learner-A reports clicking an old class link
 ```
 
-Adjust the portal time: `10:06 - 00:02 = about 10:04 UTC`. The denied request may have preceded the help-desk report by about one minute. But the phrase “two minutes fast” may itself be an estimate, and the logs do not show every action. A careful note records both original and adjusted times, the offset source, and the remaining uncertainty.
+Adjust the portal time: `10:06 - 00:02 = about 10:04 UTC`. Because the fast offset could be between 1 minute 30 seconds and 2 minutes 30 seconds, the real event time could be from **10:03:30 to 10:04:30 UTC**. That range is before the synchronized 10:05 help-desk entry, assuming both records and the measured offset are reliable. The logs still do not show who initiated the request or every possible action. A careful note records the displayed time, adjusted range, offset source, and those limits.
 
 ```text
 Observed: portal recorded a denied request at displayed 10:06 UTC.
-Adjusted estimate: about 10:04 UTC, based on a +2 minute clock offset.
+Adjusted estimate: 10:03:30–10:04:30 UTC, based on a measured +2 minute offset ±30 seconds.
 Unknown: who initiated the request and whether relevant events are missing.
 ```
 
@@ -76,19 +86,20 @@ Use the fictional two-line case above:
 2. Which statement is observed, and which would be an inference?
 3. What does a matching hash of two log copies support? What does it not support?
 4. What should a custody note record when the working copy changes hands?
+5. If the working copy's hash differs from `H1`, what should the analyst avoid claiming?
 
 <details>
   <summary>Show one possible answer</summary>
-  <p>The portal displays 10:06 UTC; with a +2 minute offset, the estimated event time is about 10:04 UTC. The denied request is observed in a log; the reason for it is an inference. Matching hashes support matching file contents, not clock accuracy or motive. The custody note records the people, times, source, transfer, and purpose.</p>
+  <p>The portal displays 10:06 UTC; with a +2 minute offset and 30-second uncertainty, the event estimate is 10:03:30–10:04:30 UTC. The denied request is observed in a log; the reason for it is an inference. Matching hashes support matching file contents, not clock accuracy or motive. The custody note records the people, times, source, transfer, and purpose. If the hashes differ, do not claim the copy is unchanged; investigate and record the difference.</p>
 </details>
 
 ## Independent assignment
 
-Write a one-page **fictional** evidence note with a question, scope, two source records, original and adjusted times, one possible hypothesis, two unknowns, and a custody entry. Use the invented case above or make up your own. Do not copy real logs, image a device, or inspect someone else's account.
+Write a one-page **fictional** evidence note with a question, scope, two source records, original and adjusted times, one possible hypothesis, two unknowns, and a custody entry. Include what a matching copy hash would support and one claim it would not support. Use the invented case above or make up your own. Do not copy real logs, image a device, or inspect someone else's account.
 
 ## Supporting and bonus reading
 
-The linked **NIST digital forensics glossary** gives a formal definition emphasizing proper authority, preservation, analysis, and reporting. Read that definition for comparison with this lesson. The linked **NIST SP 800-86** is optional advanced reading about integrating forensics into incident response; it is an older detailed guide and not a step-by-step requirement here. The fictional case contains everything assessed.
+The linked **NIST digital forensics glossary** gives formal definitions emphasizing proper authority, preservation, analysis, and reporting. Read its definition section for comparison with this lesson. The linked **NIST SP 800-86** publication page is optional advanced reading about integrating forensics into incident response; it is an older detailed guide and not a step-by-step requirement here. The fictional case contains everything assessed.
 
 ## Knowledge check
 

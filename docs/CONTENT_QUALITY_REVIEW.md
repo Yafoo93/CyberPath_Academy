@@ -111,4 +111,136 @@ Reviewed on 2026-11-29 against the TCP questions in the original Networking Foun
 
 Reviewed on 2026-11-29 against its ten original chapter questions. The lesson now asks three separate questions about one wireless laptop—local scope, attachment method, and logical group—and follows a student broadcast and a cross-VLAN IP packet as different decisions. It keeps the independent exercise on paper. The exact Cloudflare LAN and WAN pages and Cisco VLAN configuration guide were opened on 2026-11-29; Cisco's definition is used only for optional background, not its switch commands.
 
-The remaining 29 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Private Addresses and NAT
+
+Reviewed on 2026-12-02 against the original Networking Foundations chapter questions. The lesson now defines source and destination ports, follows all four packet stages from PC A to a fictional HTTPS server and back, and identifies which packet field the router rewrites in each direction. The independent assignment applies the same model to PC B, whose distinct outward port prevents replies from being mixed up. All addresses and ports in the exercise are invented; no router access is needed.
+
+The exact IANA private-use address page, Cisco NAT overview, and IANA special-purpose address registry were opened on 2026-12-02. Cisco reading is scoped to its definition and basic NAT/PAT explanation; the registry remains optional advanced reading. No exam questions changed.
+
+## Reviewed lesson: Protocols and Ports
+
+Reviewed on 2026-12-02 against its original ten chapter questions and the UDP detail highlighted by the CDAC comparison. The lesson now explains TCP's ordered stream and UDP's datagrams through a conventional DNS-versus-HTTPS choice, spells out the five endpoint fields, and follows separate DNS and web request/reply pairs in a four-row table. The independent paper assignment asks learners to choose their own source ports and identify which reply contains the page. The example explicitly allows DNS over TCP and HTTP/3 over QUIC/UDP.
+
+The exact Cloudflare computer-port page, MDN HTTP overview, and IANA service-name and port registry were opened on 2026-12-02. MDN reading is scoped to its opening client/server explanation; the IANA registry remains optional reference material. No exam questions changed.
+
+## Reviewed lesson: TLS and HTTPS
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The handshake diagram now shows both endpoints deriving matching session keys, without implying a completed key or the server's private key is sent across the network. A fictional certificate check changes the hostname and expiry one at a time, and a mixed-content example explains why a browser may block or upgrade an HTTP subresource. The independent assignment asks learners to label the name, date, and trust-chain checks.
+
+The exact MDN Transport Layer Security and Cloudflare TLS handshake pages were opened on 2026-12-02. MDN's introductory, handshake, server-authentication, and mixed-content sections support the lesson. Cloudflare's TLS 1.3 section is optional; its historical RSA walkthrough is explicitly outside the exam. No exam questions changed.
+
+## Reviewed lesson: Network Time Synchronization
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The fictional log comparison now gives the laptop a possible two-minute fast-or-slow offset, converts its local timestamp to UTC, and derives a `09:59`–`10:03` possible event window. That window crosses the server's `10:02` event, so learners can see why event order is unknown. Guided practice repeats the calculation, and the reading guidance now points to the short Ubuntu introduction and the optional read-only chrony status example.
+
+The exact Ubuntu time-synchronization and chrony pages were opened on 2026-12-02. The former had redirected; its direct documentation URL is now seeded. No exam questions changed.
+
+## Reviewed lesson: Network Storage: NAS and SAN
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now traces a student's named-file request to a NAS and a student's app request through a server to a SAN block volume. It explains that a database does not inherently require a SAN, and uses an accidental deletion at 14:00 to separate mirrored disks, a protected 12:00 backup, and access permissions. The independent assignment labels the filesystem owner in each path.
+
+The exact Red Hat NAS and IBM SAN-versus-NAS pages were opened on 2026-12-02. Red Hat reading is scoped to its overview and storage-type comparison because other sections contain distracting analogies. Ubuntu's NFS page redirected; its direct URL was opened and seeded, and reading is restricted to its opening description. No exam questions changed.
+
+## Reviewed lesson: Guided Packet Observation
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now tells first-time Wireshark users how to distinguish the downloaded `.cap` file from the sample webpage, where to enter and clear the `http` display filter, and what to check if no rows appear. It keeps the original five-row paper capture as a complete alternative when installation or download is unavailable. No claim is made about exact packet numbers or the sample's full contents.
+
+The exact Wireshark Open Capture Files and Filtering Packets While Viewing guide sections were opened on 2026-12-02. The sample index was opened at its working lowercase URL and lists `http.cap` as a simple HTTP request and response; the binary itself could not be inspected with the web reader. The seed, setup guide, and slice note now point to the direct guide and sample-index pages. No exam questions changed.
+
+## Reviewed lesson: Security Goals, Threats, and Risk
+
+Reviewed on 2026-12-02 against its ten original chapter questions and the CDAC comparison. The lesson now distinguishes information security, cybersecurity, and privacy through paper records, a school web app, and data-retention decisions. A browser-to-app-to-storage journey connects these labels to the asset and CIA goals. The clinic practice and library assignment ask learners to notice a privacy question as well as a digital-system risk.
+
+NIST's information-security glossary and Cybersecurity Basics page were opened on 2026-12-02. The older CISA PDF appeared in official search results but could not be opened directly; it remains optional with its earlier review date, and the lesson does not depend on it. No exam questions changed.
+
+## Reviewed lesson: Defense in Depth and Zero Trust
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now shows sign-in and record-specific authorization on the request path, with logging and recovery as separate supporting actions. A worked exposed-password case follows what each control can still do and what cannot be undone after information is disclosed. The independent assignment asks learners to label those roles and the remaining harm.
+
+The exact Cloudflare zero-trust explanation and NIST defense-in-depth glossary were opened on 2026-12-02. Cloudflare's introduction and core principles are scoped as supporting reading; the formal NIST definition remains optional. No exam questions changed.
+
+## Reviewed lesson: Identity and Access
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now explains the role and risk of a browser session cookie, compares two requests by the same signed-in learner against different record owners, and follows a departing mentor through role removal and session invalidation. The independent assignment asks for both permitted and denied requests by one account, plus an access-removal decision. No real account or password is needed.
+
+The exact Cloudflare access-control page was opened on 2026-12-02 and supports the authentication-versus-authorization distinction. The CISA MFA PDF appeared in official search results but could not be opened directly; it remains optional with its earlier review date. No exam questions changed.
+
+## Reviewed lesson: Cryptography Basics
+
+Reviewed on 2026-12-02 against its ten original chapter questions and the CDAC comparison. The lesson now distinguishes a digital signature from encryption, traces a gateway-to-gateway IPsec protected path, and works an OpenPGP note encrypted for Ben and signed by Ada. It identifies which public and private keys belong to each job, where tunnel protection ends, and why key identity matters. The guided practice, paper assignment, and knowledge checks apply these concepts without requiring installation or real secrets.
+
+The exact Cloudflare encryption and IPsec explanations, NIST hash glossary, and GNU Privacy Handbook were opened on 2026-12-02. The handbook is optional and scoped to its conceptual encryption and signature sections because its command samples and key sizes are historical. No exam questions changed; the new examples are checked in the lesson's guided and independent work.
+
+## Reviewed lesson: Common Attacks and Malware
+
+Reviewed on 2026-12-02 against its ten original chapter questions and the CDAC comparison. The lesson now walks a beginner through an unexpected sign-in message, independent verification, and reporting. A second branch distinguishes a clicked link from an entered password or approved MFA prompt. A three-step personal protection routine covers preparation, suspicious requests, and honest incident reporting. The independent assignment asks for an observed-versus-inferred decision after a click. No exam questions changed.
+
+The exact Cloudflare DDoS introduction was opened on 2026-12-02. CISA's phishing tip sheet appeared in official search results with its contents, but the PDF could not be opened directly in the reader; it retains its earlier review date. The original lesson stands without either resource.
+
+## Reviewed lesson: Vulnerability Management Basics
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now follows an advisory through the product, version, and feature checks for a public site and an isolated practice VM. A worked ticket explains the priority decision and what remains unknown. A completion note distinguishes a fix check from a service check and makes clear that an update is not proof that no incident occurred. The independent assignment asks learners to draft both checks. No exam questions changed.
+
+The exact NIST patch-management publication page was opened on 2026-12-02. The CISA healthcare PDF's vulnerability-management sequence appeared in official search results, but the PDF could not be opened directly in the reader; its earlier review date remains. The lesson limits its reading request to that section and does not depend on the external resources.
+
+## Reviewed lesson: Security Detection and Monitoring
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now applies a specific failed-sign-in rule to fictional events, explains how the same match can be a false positive and what the rule could miss, and contrasts alert-only IDS behavior with IPS blocking. A worked triage note names observed events, source, time zone, uncertainty, and an authorized next check. The independent assignment asks learners to name the rule and triggering lines before making a note. No exam questions changed.
+
+The exact Microsoft SIEM introduction and Cisco IDS/IPS profile guide were opened on 2026-12-02. Reading is scoped to their introductory definitions and main functions, avoiding vendor setup steps. Both seeded review dates were updated.
+
+## Reviewed lesson: Incident Response Basics
+
+Reviewed on 2026-12-02 against its ten original chapter questions. A worked decision trail now starts with the support desk's alert record, then shows what the authorized team asks during analysis, containment, eradication, recovery, and review. The lesson distinguishes a denied access request from evidence that a rule needs changing and limits the case conclusion to the logs available. The independent note now requires a decision owner and supporting evidence for each proposed action. No exam questions changed.
+
+The exact NIST SP 800-61 Rev. 3 publication page was opened on 2026-12-02 and its seeded review date updated. The CISA federal playbooks appeared in official search results but the PDF could not be opened directly; its earlier review date remains. The lesson labels the CISA playbooks as an optional historical example because they use the earlier NIST revision's phases.
+
+## Reviewed lesson: Digital Forensics Basics
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now gives a three-step fictional custody record with a preserved master, working copy, and hash comparison. It states what matching or differing hashes support without treating hashes as proof of log truth. The portal clock offset now has an explicit 30-second uncertainty and the adjusted event window is calculated as 10:03:30–10:04:30 UTC. Guided and independent work use those limits; no real collection is requested. No exam questions changed.
+
+The exact NIST digital-forensics glossary and SP 800-86 publication pages were opened on 2026-12-02. Reading is scoped to the glossary definitions and the optional older guide's publication overview. Both seeded review dates were updated.
+
+## Reviewed lesson: Threat Intelligence and ATT&CK Basics
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now gives a real, conditional mapping to MITRE Create Account (T1136) under Persistence. A worked table compares the reported domain with the fictional local records, separates observed account creation from an unproven adversarial goal, and identifies the authorized approval check that would help. Guided and independent work reinforce that mapping is a hypothesis, not attribution. No exam questions changed.
+
+The exact MITRE Get Started, Enterprise Matrix, and Create Account pages were opened on 2026-12-02. The new T1136 page is optional, and all three seeded resources have that review date.
+
+## Reviewed lesson: Security Frameworks and Ethics
+
+Reviewed on 2026-12-02 against its ten original chapter questions and the CDAC comparison. The lesson now works through a tutor's written authorization for an invented local app, contrasts vulnerability assessment with a more active penetration test, and specifies the additional objectives, methods, stopping conditions, and contact needed for the latter. A possible result-access finding models observation, uncertainty, requested validation, server-side remediation, and a regression check without real user data. The independent assignment now requires these boundaries. No exam questions changed.
+
+The exact NIST CSF FAQ and CIS Controls list were opened on 2026-12-02. Reading is scoped to the Framework Components answers and the optional CIS introduction. Both seeded review dates were updated.
+
+## Reviewed lesson: Cloud Services and Shared Responsibility
+
+Reviewed on 2026-12-02 against its ten original chapter questions. A worked PaaS club-form map now assigns platform, code, access, deployment-account, and recovery decisions to the provider or school. A public-cloud example separates deployment from service models. The paper checks cover ongoing cost, minimum data, access, and recovery without creating a cloud account. Guided and independent work use the same boundary. No exam questions changed.
+
+The exact Microsoft Learn beginner module and AWS cloud-model comparison were opened on 2026-12-02. Reading is scoped to the relevant units and model descriptions; sign-up and vendor module assessments are not required. Both seeded review dates were updated.
+
+## Reviewed lesson: Cloud Storage and Data Protection
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The lesson now separates storage shape from privacy by showing that a private report can use object or file storage. A staff request and departure trace the access decision. A 14:00 deletion with three current replicas and a protected 12:00 version shows why redundancy does not guarantee recovery, what edits might be lost, and why permissions must be rechecked after restoration. Guided and independent work use the same case. No exam questions changed.
+
+The exact Google Cloud storage overview and Microsoft Learn Azure storage module were opened on 2026-12-02. Reading is scoped to storage types and the optional redundancy/storage-service units. Both seeded review dates were updated.
+
+## Reviewed lesson: Cloud Identity and Access
+
+Reviewed on 2026-12-02 against its ten original chapter questions. A request table now compares Ada's allowed read with her denied delete, Bo's denied report read, and the photo app's allowed upload. It explains that a teacher role still needs a report-specific check. A contractor departure example removes the grant, addresses remaining sessions or credentials according to the service, and verifies that the old task fails. Guided and independent work apply the same rules. No exam questions changed.
+
+The exact Microsoft Learn identity module and AWS least-privilege page were opened on 2026-12-02. Reading is scoped to introductory identity units and AWS's opening explanation; no account setup is required. Both seeded review dates were updated.
+
+## Reviewed lesson: Cloud Compute and Serverless
+
+Reviewed on 2026-12-02 against its ten original chapter questions. The photo-preview example now follows an upload through storage, a limited workload identity, function execution, output, and failure or duplicate-event handling. A compact choice guide compares a short event job, a continuously available portal, and a legacy program that needs a custom guest OS. Guided and independent work use the same decision questions without requiring deployment. No exam questions changed.
+
+The exact Microsoft Learn compute module and Google Cloud serverless introduction were opened on 2026-12-02. Reading is scoped to the relevant units and opening concepts; account creation and vendor assessments are not required. Both seeded review dates were updated.
+
+## Reviewed lesson: Infrastructure as Code and Deployment Flow
+
+Reviewed on 2026-12-02 against its ten original chapter questions. A worked plan review now compares a request for approved public previews with a proposed public-read change to an entire storage area. It names the resource, permission, narrower design, and post-change access checks. The lesson distinguishes configuration, tool state, and actual resources, and shows why a drift correction needs an explanation before apply. Guided and independent work use those decisions without requiring a cloud account. No exam questions changed.
+
+The exact HashiCorp IaC introduction and Microsoft Bicep learning-path overview were opened on 2026-12-02. Reading is scoped to conceptual sections; interactive terminals, vendor setup, and deployment tutorials are not required. Both seeded review dates were updated.
+
+The remaining 7 lessons still need this deeper newcomer review. The overall teaching-template item remains open.

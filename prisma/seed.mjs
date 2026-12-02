@@ -247,8 +247,9 @@ const courses = [
       mdxPath: "content/lessons/security/security-goals-and-risk.mdx",
       requiresExam: true,
       resources: [
-        { key: "cisa-information-security", title: "CISA: Introduction to Information Security", url: "https://www.cisa.gov/sites/default/files/publications/infosecuritybasics.pdf", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        { key: "nist-cybersecurity-basics", title: "NIST: Cybersecurity Basics", url: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics", kind: "BONUS_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        { key: "nist-information-security-glossary", title: "NIST: Information security definition", url: "https://csrc.nist.gov/glossary/term/information_security", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        { key: "cisa-information-security", title: "CISA: Introduction to Information Security", url: "https://www.cisa.gov/sites/default/files/publications/infosecuritybasics.pdf", kind: "BONUS_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        { key: "nist-cybersecurity-basics", title: "NIST: Cybersecurity Basics", url: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics", kind: "BONUS_READING", lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       ],
     }],
   },
@@ -264,8 +265,8 @@ const courses = [
       mdxPath: "content/lessons/cloud/cloud-services-and-shared-responsibility.mdx",
       requiresExam: true,
       resources: [
-        { key: "microsoft-describe-cloud", title: "Microsoft Learn: Describe cloud computing", url: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        { key: "aws-cloud-types", title: "AWS: Types of cloud computing", url: "https://aws.amazon.com/types-of-cloud-computing/", kind: "BONUS_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        { key: "microsoft-describe-cloud", title: "Microsoft Learn: Describe cloud computing", url: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        { key: "aws-cloud-types", title: "AWS: Types of cloud computing", url: "https://aws.amazon.com/types-of-cloud-computing/", kind: "BONUS_READING", lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       ],
     }],
   },
@@ -1143,8 +1144,8 @@ try {
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: natLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: natLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: natLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const portsChapter = await tx.chapter.upsert({
@@ -1170,8 +1171,8 @@ try {
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: portsLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: portsLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: portsLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const tlsChapter = await tx.chapter.upsert({
@@ -1196,8 +1197,8 @@ try {
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: tlsLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: tlsLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: tlsLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const timeChapter = await tx.chapter.upsert({
@@ -1217,13 +1218,13 @@ try {
         create: { targetLessonId: timeLesson.id, requiredLessonId: tlsLesson.id },
       });
       for (const resource of [
-        { key: "ubuntu-time-intro", title: "Ubuntu: About time synchronization", url: "https://ubuntu.com/server/docs/about-time-synchronisation/", kind: "SUPPORTING_READING" },
+        { key: "ubuntu-time-intro", title: "Ubuntu: About time synchronization", url: "https://ubuntu.com/server/docs/explanation/networking/about-time-synchronisation/", kind: "SUPPORTING_READING" },
         { key: "ubuntu-chrony-status", title: "Ubuntu: Synchronize time using chrony", url: "https://ubuntu.com/server/docs/how-to/networking/chrony-client/", kind: "BONUS_READING" },
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: timeLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: timeLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: timeLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const storageChapter = await tx.chapter.upsert({
@@ -1245,12 +1246,12 @@ try {
       for (const resource of [
         { key: "redhat-nas", title: "Red Hat: What is network-attached storage?", url: "https://www.redhat.com/en/topics/data-storage/network-attached-storage", kind: "SUPPORTING_READING" },
         { key: "ibm-san-nas", title: "IBM: SAN vs. NAS", url: "https://www.ibm.com/think/topics/san-vs-nas", kind: "BONUS_READING" },
-        { key: "ubuntu-nfs", title: "Ubuntu: Network File System", url: "https://ubuntu.com/server/docs/network-file-system-nfs/", kind: "BONUS_READING" },
+        { key: "ubuntu-nfs", title: "Ubuntu: Network File System", url: "https://ubuntu.com/server/docs/how-to/networking/install-nfs/", kind: "BONUS_READING" },
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: storageLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: storageLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: storageLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const packetChapter = await tx.chapter.upsert({
@@ -1276,13 +1277,13 @@ try {
       });
       for (const resource of [
         { key: "wireshark-open-capture", title: "Wireshark: Open Capture Files", url: "https://www.wireshark.org/docs/wsug_html_chunked/ChIOOpenSection", kind: "SUPPORTING_READING" },
-        { key: "wireshark-display-filters", title: "Wireshark User's Guide: Filtering Packets While Viewing", url: "https://www.wireshark.org/docs/wsug_html/", kind: "SUPPORTING_READING" },
-        { key: "wireshark-http-sample", title: "Wireshark SampleCaptures: HTTP", url: "https://wiki.wireshark.org/SampleCaptures", kind: "BONUS_READING" },
+        { key: "wireshark-display-filters", title: "Wireshark User's Guide: Filtering Packets While Viewing", url: "https://www.wireshark.org/docs/wsug_html_chunked/ChWorkDisplayFilterSection", kind: "SUPPORTING_READING" },
+        { key: "wireshark-http-sample", title: "Wireshark SampleCaptures: HTTP", url: "https://wiki.wireshark.org/samplecaptures", kind: "BONUS_READING" },
       ]) {
         await tx.resource.upsert({
           where: { lessonId_key: { lessonId: packetLesson.id, key: resource.key } },
-          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-          create: { lessonId: packetLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+          update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+          create: { lessonId: packetLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
         });
       }
       const defenseChapter = await tx.chapter.upsert({
@@ -1306,8 +1307,8 @@ try {
         { key: "nist-defense-in-depth", title: "NIST: Defense in depth glossary", url: "https://csrc.nist.gov/glossary/term/defense_in_depth", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: defenseLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: defenseLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: defenseLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const identityChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "identity-and-access" } },
@@ -1326,12 +1327,12 @@ try {
         create: { targetLessonId: identityLesson.id, requiredLessonId: defenseLesson.id },
       });
       for (const resource of [
-        { key: "cloudflare-access-control", title: "Cloudflare: What is access control?", url: "https://www.cloudflare.com/learning/access-management/what-is-access-control/", kind: "SUPPORTING_READING" },
-        { key: "cisa-mfa-tip-sheet", title: "CISA: MFA tip sheet", url: "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-MFA-Tip-Sheet.pdf", kind: "BONUS_READING" },
+        { key: "cloudflare-access-control", title: "Cloudflare: What is access control?", url: "https://www.cloudflare.com/learning/access-management/what-is-access-control/", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        { key: "cisa-mfa-tip-sheet", title: "CISA: MFA tip sheet", url: "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-MFA-Tip-Sheet.pdf", kind: "BONUS_READING", lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: identityLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: identityLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: resource.lastReviewedAt },
+        create: { lessonId: identityLesson.id, ...resource },
       });
       const cryptoChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "cryptography-basics" } },
@@ -1352,10 +1353,12 @@ try {
       for (const resource of [
         { key: "cloudflare-encryption", title: "Cloudflare: What is encryption?", url: "https://www.cloudflare.com/learning/ssl/what-is-encryption/", kind: "SUPPORTING_READING" },
         { key: "nist-cryptographic-hash", title: "NIST: Cryptographic hash function glossary", url: "https://csrc.nist.gov/glossary/term/cryptographic_hash_function", kind: "BONUS_READING" },
+        { key: "cloudflare-ipsec", title: "Cloudflare: What is IPsec?", url: "https://www.cloudflare.com/en-gb/learning/network-layer/what-is-ipsec/", kind: "SUPPORTING_READING" },
+        { key: "gnu-privacy-handbook", title: "GnuPG: GNU Privacy Handbook", url: "https://gnupg.org/gph/en/manual.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cryptoLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: cryptoLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: cryptoLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const attacksChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "common-attacks-and-malware" } },
@@ -1374,12 +1377,12 @@ try {
         create: { targetLessonId: attacksLesson.id, requiredLessonId: cryptoLesson.id },
       });
       for (const resource of [
-        { key: "cisa-phishing-tip-sheet", title: "CISA: Avoid phishing scams", url: "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-Phishing-Tip-Sheet.pdf", kind: "SUPPORTING_READING" },
-        { key: "cloudflare-ddos", title: "Cloudflare: What is a DDoS attack?", url: "https://developers.cloudflare.com/learning-paths/prevent-ddos-attacks/concepts/ddos-attacks/", kind: "BONUS_READING" },
+        { key: "cisa-phishing-tip-sheet", title: "CISA: Avoid phishing scams", url: "https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-Phishing-Tip-Sheet.pdf", kind: "SUPPORTING_READING", lastReviewedAt: "2026-11-27T00:00:00.000Z" },
+        { key: "cloudflare-ddos", title: "Cloudflare: What is a DDoS attack?", url: "https://developers.cloudflare.com/learning-paths/prevent-ddos-attacks/concepts/ddos-attacks/", kind: "BONUS_READING", lastReviewedAt: "2026-12-02T00:00:00.000Z" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: attacksLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: attacksLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date(resource.lastReviewedAt) },
+        create: { lessonId: attacksLesson.id, ...resource, lastReviewedAt: new Date(resource.lastReviewedAt) },
       });
       const vulnerabilityChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "vulnerability-management-basics" } },
@@ -1398,12 +1401,12 @@ try {
         create: { targetLessonId: vulnerabilityLesson.id, requiredLessonId: attacksLesson.id },
       });
       for (const resource of [
-        { key: "cisa-vulnerability-guide", title: "CISA: Healthcare vulnerability mitigation guide", url: "https://www.cisa.gov/sites/default/files/2023-11/HPH-Sector-Mitigation-Guide-TLP-CLEAR_508c.pdf", kind: "SUPPORTING_READING" },
-        { key: "nist-patch-planning", title: "NIST: Enterprise patch management planning", url: "https://csrc.nist.gov/pubs/sp/800/40/r4/final", kind: "BONUS_READING" },
+        { key: "cisa-vulnerability-guide", title: "CISA: Healthcare vulnerability mitigation guide", url: "https://www.cisa.gov/sites/default/files/2023-11/HPH-Sector-Mitigation-Guide-TLP-CLEAR_508c.pdf", kind: "SUPPORTING_READING", lastReviewedAt: "2026-11-27T00:00:00.000Z" },
+        { key: "nist-patch-planning", title: "NIST: Enterprise patch management planning", url: "https://csrc.nist.gov/pubs/sp/800/40/r4/final", kind: "BONUS_READING", lastReviewedAt: "2026-12-02T00:00:00.000Z" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: vulnerabilityLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: vulnerabilityLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date(resource.lastReviewedAt) },
+        create: { lessonId: vulnerabilityLesson.id, ...resource, lastReviewedAt: new Date(resource.lastReviewedAt) },
       });
       const detectionChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "security-detection-and-monitoring" } },
@@ -1426,8 +1429,8 @@ try {
         { key: "cisco-ids-ips", title: "Cisco: Network intrusion IDS/IPS profile", url: "https://www.cisco.com/c/en/us/td/docs/security/cdo/multicloud-defense/user-guide/cisco-multicloud-defense-userguide/g-security-profiles/c-network-intrusion-ids-ips.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: detectionLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: detectionLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: detectionLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const incidentChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "incident-response-basics" } },
@@ -1446,12 +1449,12 @@ try {
         create: { targetLessonId: incidentLesson.id, requiredLessonId: detectionLesson.id },
       });
       for (const resource of [
-        { key: "nist-incident-response-rev3", title: "NIST: Incident Response Recommendations, SP 800-61 Rev. 3", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", kind: "SUPPORTING_READING" },
-        { key: "cisa-incident-playbooks", title: "CISA: Federal incident and vulnerability response playbooks", url: "https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf", kind: "BONUS_READING" },
+        { key: "nist-incident-response-rev3", title: "NIST: Incident Response Recommendations, SP 800-61 Rev. 3", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", kind: "SUPPORTING_READING", lastReviewedAt: "2026-12-02T00:00:00.000Z" },
+        { key: "cisa-incident-playbooks", title: "CISA: Federal incident and vulnerability response playbooks", url: "https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf", kind: "BONUS_READING", lastReviewedAt: "2026-11-27T00:00:00.000Z" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: incidentLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: incidentLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date(resource.lastReviewedAt) },
+        create: { lessonId: incidentLesson.id, ...resource, lastReviewedAt: new Date(resource.lastReviewedAt) },
       });
       const forensicsChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "digital-forensics-basics" } },
@@ -1474,8 +1477,8 @@ try {
         { key: "nist-forensics-guide", title: "NIST: Guide to Integrating Forensic Techniques into Incident Response", url: "https://www.nist.gov/publications/guide-integrating-forensic-techniques-incident-response", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: forensicsLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: forensicsLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: forensicsLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const intelligenceChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "threat-intelligence-and-attack-basics" } },
@@ -1495,11 +1498,12 @@ try {
       });
       for (const resource of [
         { key: "mitre-attack-get-started", title: "MITRE ATT&CK: Get Started", url: "https://attack.mitre.org/resources/", kind: "SUPPORTING_READING" },
+        { key: "mitre-attack-create-account", title: "MITRE ATT&CK: Create Account (T1136)", url: "https://attack.mitre.org/techniques/T1136/", kind: "BONUS_READING" },
         { key: "mitre-attack-enterprise-matrix", title: "MITRE ATT&CK: Enterprise Matrix", url: "https://attack.mitre.org/matrices/enterprise/", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: intelligenceLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: intelligenceLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: intelligenceLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const frameworksChapter = await tx.chapter.upsert({
         where: { moduleId_slug: { moduleId: moduleIds.get("security-skills-and-knowledge"), slug: "security-frameworks-and-ethics" } },
@@ -1732,8 +1736,8 @@ try {
         { key: "microsoft-bicep-fundamentals", title: "Microsoft Learn: Fundamentals of Bicep", url: "https://learn.microsoft.com/en-us/training/paths/fundamentals-bicep/", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cloudIacLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: cloudIacLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: cloudIacLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: cloudComputeLesson.id, requiredLessonId: cloudIdentityLesson.id } },
@@ -1745,8 +1749,8 @@ try {
         { key: "google-serverless-intro", title: "Google Cloud: What is serverless computing?", url: "https://cloud.google.com/discover/what-is-serverless-computing", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cloudComputeLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: cloudComputeLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: cloudComputeLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: cloudIdentityLesson.id, requiredLessonId: cloudStorageLesson.id } },
@@ -1758,8 +1762,8 @@ try {
         { key: "aws-least-privilege", title: "AWS IAM: Prepare for least-privilege permissions", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started-reduce-permissions.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cloudIdentityLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: cloudIdentityLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: cloudIdentityLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: cloudStorageLesson.id, requiredLessonId: lessonIds.get("cloud-services-and-shared-responsibility") } },
@@ -1771,8 +1775,8 @@ try {
         { key: "microsoft-storage-services", title: "Microsoft Learn: Describe Azure storage services", url: "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cloudStorageLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: cloudStorageLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: cloudStorageLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: lessonIds.get("cloud-services-and-shared-responsibility"), requiredLessonId: frameworksLesson.id } },
@@ -1789,8 +1793,8 @@ try {
         { key: "cis-controls-list", title: "CIS: Critical Security Controls list", url: "https://www.cisecurity.org/controls/cis-controls-list", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: frameworksLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
-        create: { lessonId: frameworksLesson.id, ...resource, lastReviewedAt: new Date("2026-11-27T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
+        create: { lessonId: frameworksLesson.id, ...resource, lastReviewedAt: new Date("2026-12-02T00:00:00.000Z") },
       });
       const routingLab = await tx.lab.upsert({
         where: { slug: "two-lan-routing" },

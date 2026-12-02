@@ -43,11 +43,22 @@ Always-on possible     Web requests possible    Event/schedule trigger
 
 These are common patterns, not a universal ranking. First describe the task, then choose a service.
 
+### Follow one upload through a function
+
+1. A fictional staff member uploads `event-42.jpg` to the school's private event-photo area. Storage records the original; an upload event tells the preview function which item changed.
+2. The provider starts the function. The function's **workload identity** may read that event photo and write a preview to the preview area. It should not read learner reports or delete the original.
+3. The school's code checks the input, creates `event-42-preview.jpg`, and records whether it succeeded. The provider operates the function runtime; the school owns the code and its permission design.
+4. If the run fails, the school needs a way to notice and retry it under the service's documented behavior. If the same event arrives twice, writing the preview under the same predictable identifier can avoid creating two different preview records. The function should still check that repeating the operation is safe for the chosen storage service.
+
+This is a **paper design**, not a promise about a particular provider's event delivery. Some products retry automatically and some have different limits or failure destinations. Before a real deployment, the school would check that product's event, retry, runtime, and billing rules.
+
 ## 5. Capacity, availability, and cost
 
 **Scaling** means adjusting capacity as demand changes. A VM might need more instances or a larger size. A managed platform or function may offer automatic scaling, but the school should still know service limits and set suitable usage and cost controls. More capacity does not repair broken code or an access mistake.
 
 Availability asks whether the program continues when one component fails. The school needs to know how a failed preview job is noticed and retried, and whether duplicate events could create duplicate previews. A provider's managed service helps with infrastructure work, but the school's application behavior still needs planning.
+
+For the school, the starting decision is: a short job triggered by each upload makes a managed function worth evaluating. A continuously running web portal makes a managed application platform a plausible fit. A legacy program requiring a particular OS configuration points toward a VM. The deciding questions are **trigger**, **runtime need**, **who maintains the OS**, **failure handling**, **permissions**, and **cost**. A real product choice also checks its published limits and charges; this lesson requires no deployment.
 
 ## Guided exercise: choose for three tasks
 
@@ -56,19 +67,20 @@ On paper, choose a starting compute option for each fictional task and name one 
 1. The school needs a legacy program that requires a particular guest OS configuration.
 2. The school deploys a web portal it wrote and wants the provider to manage the underlying OS.
 3. The school creates a thumbnail whenever an event photo is uploaded.
+4. The upload event is delivered twice. What should the preview design check before producing a second result?
 
-**Check your reasoning:** A VM fits task 1, a managed application platform fits task 2, and an event-driven function is worth evaluating for task 3. In every case, the school still protects its code, data, and access. A different choice can be reasonable if you explain its requirements and tradeoffs.
+**Check your reasoning:** A VM fits task 1, a managed application platform fits task 2, and an event-driven function is worth evaluating for task 3. The school should make the repeated preview operation safe and avoid accidental duplicate records. In every case, the school still protects its code, data, and access. A different choice can be reasonable if you explain its requirements and tradeoffs.
 
 ## Assignment: a deployment decision card
 
-For the photo-preview task, draw a four-row decision card: trigger, compute choice, who maintains the runtime, and what can fail. Add a fifth row for one cost question and a sixth for the function or application's minimum storage permission. Use invented data only. Do not deploy anything.
+For the photo-preview task, draw a decision card with rows for trigger, compute choice, who maintains the runtime, a failure signal and retry plan, duplicate-event behavior, one cost question, and the function or application's minimum storage permission. Explain why the chosen option fits this short job. Use invented data only. Do not deploy anything.
 
 You are done when you can explain why “serverless” does not mean “no servers” or “no customer responsibilities.” Then take the ten-question chapter exam. Pass at 80% and mark the lesson complete before the current Cloud Skills final opens.
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Microsoft Learn: Describe Azure compute services](https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/) compares VMs, managed application hosting, and functions in a beginner module. Focus on the compute options; vendor setup is not required.
-- **Bonus:** [Google Cloud: What is serverless computing?](https://cloud.google.com/discover/what-is-serverless-computing) explains provider-managed execution and event-driven use cases. Treat product examples as optional.
+- **Supporting, optional:** [Microsoft Learn: Describe Azure compute services](https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/) compares VMs, application hosting, and functions in a beginner module. Read those three units; Azure sign-up and the module assessment are not required.
+- **Bonus:** [Google Cloud: What is serverless computing?](https://cloud.google.com/discover/what-is-serverless-computing) explains provider-managed execution and event-driven use cases. Read its opening definition and “How does serverless computing work?” section; product and pricing examples are optional.
 
 ## Knowledge check
 

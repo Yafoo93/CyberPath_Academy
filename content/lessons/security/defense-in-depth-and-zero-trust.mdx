@@ -19,14 +19,14 @@ Our asset is the set of private learner results. The school wants to preserve co
 **Defense in depth** means arranging different controls so that one failure does not leave the asset without protection. Think of protecting a bicycle: a lock helps prevent theft, a place to park it in view helps people notice trouble, and a record of its serial number can help after a loss. Those measures do different jobs. More copies of the same weak lock are less useful than controls that address distinct failure points.
 
 ```text
-Private learner result
-    ↑ server checks whether this learner may read this result (prevent)
-    ↑ sign-in checks who is making the request (prevent)
-    ↑ access log flags unusual requests (detect)
-    ↑ tested backup and response plan help restore service (recover)
+Request -> sign-in check -> result-specific access check -> private learner result
+                prevent              prevent
+
+Access log + review -> notice unusual requests                 detect
+Tested backup + response plan -> restore after damage          recover
 ```
 
-Read the diagram from the asset upward: sign-in identifies a person, a result-specific rule decides what they can read, monitoring helps notice misuse, and recovery helps after damage. A backup does **not** stop someone reading a private result. A log does **not** automatically block a request. Name each control's job honestly.
+Follow the top line from left to right: sign-in identifies the requester, then the result-specific rule decides what that requester may read. The bottom lines are **separate supporting actions**, not steps every request must pass through. Monitoring helps notice misuse, and recovery helps after damage. A backup does **not** stop someone reading a private result. A log does **not** automatically block a request. Name each control's job honestly.
 
 ### Try a prediction
 
@@ -42,6 +42,8 @@ If the sign-in page works but the server never checks which learner owns a resul
 A **preventive** control tries to stop an unwanted action. Examples include a result-specific authorization rule or encrypting a lost laptop's stored data. A **detective** control helps discover an event: an access log reviewed for unusual reading, for example. A **recovery** control helps restore normal operation: a tested backup and a written response procedure. Some controls contribute to more than one job, but the labels make the plan clearer.
 
 For the shared account risk, first give each staff member an individual account and the access needed for their role. Then record and review unusual result access. Finally, plan how to revoke a compromised account and correct any altered results. A backup is useful for loss or corruption but does not erase a privacy breach that already happened.
+
+Work through one failure: a staff password is exposed, and someone signs in with it. A **result-specific authorization rule** can still limit which records that account may read. A reviewed access log may reveal unusual requests, but only after someone or something checks it. Revoking the account can stop future use; checking affected records and restoring a clean copy may help with unauthorized changes. None of these actions can make already disclosed information secret again. This is why the plan needs both prevention and a response to harm that has already occurred.
 
 ## 4. Understand what zero trust asks
 
@@ -85,11 +87,11 @@ A fictional community library has member borrowing records. Volunteers should re
 
 ## Independent assignment
 
-Draw a three-layer plan for a **fictional** club's member list. Label what each layer prevents, detects, or helps recover from. Include a request by a signed-in member for another member's private details and explain the server's decision in two sentences. Use only invented names and records; do not inspect a real system.
+Draw a plan for a **fictional** club's member list with one sign-in check, one record-specific permission check, one reviewed log, and one recovery measure. Label which controls prevent, detect, or help recover; a recovery measure does not have to lie on the path of each request. Include a request by a signed-in member for another member's private details and explain the server's decision in two sentences. State one harm the recovery measure cannot undo. Use only invented names and records; do not inspect a real system.
 
 ## Supporting and bonus reading
 
-Read the linked **Cloudflare: What is zero trust security?** introduction for a second beginner explanation of why network location alone is insufficient. The linked **NIST defense-in-depth glossary** is optional bonus reading for the formal definition. This original lesson contains all material assessed in the chapter exam.
+Read the linked **Cloudflare: What is zero trust security?** introduction and core principles for a second beginner explanation of why network location alone is insufficient. The linked **NIST defense-in-depth glossary** is optional bonus reading for the formal definition. This original lesson contains all material assessed in the chapter exam.
 
 ## Knowledge check
 

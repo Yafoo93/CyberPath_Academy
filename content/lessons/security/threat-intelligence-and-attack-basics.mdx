@@ -53,7 +53,9 @@ Technique: how might they pursue it?      Example: misuse account changes
 Observation: what did our records show?   Example: new account created
 ```
 
-This is a teaching example, not an exact ATT&CK technique label. To use the real matrix, start at the linked MITRE “Get Started” page, read the tactic/technique definitions, and then explore the Enterprise Matrix as optional reading. ATT&CK does **not** prove who performed a particular action, that every technique happened, or that a matching event is malicious. The matrix is updated over time; avoid memorizing a fixed number of columns or techniques.
+The small diagram is a teaching model, not an exact technique label. A real, relevant example is MITRE's **Create Account (T1136)** under the **Persistence** tactic. In an adversarial case, someone with access might create a second account to keep access. “Persistence” names the possible goal; “Create Account” names the method; a new-account log entry is only the observation. A school administrator creating an approved helper account would produce a similar observation without satisfying the adversarial explanation.
+
+To use the real matrix, start at the linked MITRE “Get Started” page, read the tactic/technique definitions, and then explore the Enterprise Matrix as optional reading. ATT&CK does **not** prove who performed a particular action, that every technique happened, or that a matching event is malicious. The matrix is updated over time; avoid memorizing a fixed number of columns or techniques.
 
 ## 5. Walk through a fictional report
 
@@ -68,6 +70,16 @@ Fictional local records:
 ```
 
 These records show account creation and sign-in. They do not show a domain request, whether admin-1 was authorized to create helper-7, or who controlled admin-1 at 09:00. A cautious analyst checks the change request, admin account activity, approved role assignments, and relevant authorized logs. If the action lacks a legitimate explanation, escalate through the incident response process.
+
+Work the comparison in order:
+
+| Question | What these records support | What remains open |
+| --- | --- | --- |
+| Did the reported domain appear locally? | These three lines contain no domain entry. | The relevant network or DNS logs may be missing or outside the shown time window. |
+| Was an account created? | `admin-1` created `helper-7` at 09:04 UTC. | Whether the creation was approved and what permissions `helper-7` received. |
+| Does T1136 describe a possible method? | Account creation resembles the method if it was used to maintain unauthorized access. | Whether there was an adversary or a persistence goal at all. |
+
+The next useful action is an authorized check of the account-creation approval and role record. A domain search, if authorized and supported by retained logs, is a separate check. Neither action requires visiting the domain.
 
 Do not label the event “the same attacker” merely because it resembles the report. Many actors can use the same method, and a legitimate administrator can create an account. **Attribution**—identifying an actor—requires much more evidence and often remains uncertain.
 
@@ -85,19 +97,20 @@ Use the fictional report and records above:
 2. State one fact established by the local records and two unknowns.
 3. Which defensive log or approval record would you request through an authorized process?
 4. Write one sentence using “may” or “could” that accurately describes the relationship between report and local records.
+5. If you tentatively map the account creation to T1136, which part is observed and which part is still hypothetical?
 
 <details>
   <summary>Show one possible answer</summary>
-  <p>The domain is an indicator; account creation after a sign-in is a behavior. The local records show admin-1 created helper-7. We do not know whether the creation was approved or who controlled admin-1. An authorized reviewer could check the approved change request and account audit records. The local sequence may resemble the report's behavior, but the available records do not establish compromise or attribution.</p>
+  <p>The domain is an indicator; account creation after a sign-in is a behavior. The local records show admin-1 created helper-7. We do not know whether the creation was approved or who controlled admin-1. An authorized reviewer could check the approved change request and account audit records. The local sequence may resemble the report's behavior, but the available records do not establish compromise or attribution. Account creation is observed; an adversary's persistence goal is hypothetical.</p>
 </details>
 
 ## Independent assignment
 
-Write a one-page **fictional** threat-intelligence note with a source and date, one indicator, one behavior, an asset relevance check, two evidence limits, and one authorized defensive follow-up. Use invented domains and accounts only. Do not browse indicators, scan a live target, or upload private logs.
+Write a one-page **fictional** threat-intelligence note with a source and date, one indicator, one behavior, an asset relevance check, two evidence limits, and one authorized defensive follow-up. If you add an ATT&CK mapping, label the observed action separately from the possible tactic and explain what evidence would be needed to support the mapping. Use invented domains and accounts only. Do not browse indicators, scan a live target, or upload private logs.
 
 ## Supporting and bonus reading
 
-The linked **MITRE ATT&CK Get Started** page explains tactics as “why” and techniques as “how.” Read its Key Concepts section. The linked **Enterprise Matrix** is optional bonus exploration; its size and detail are not required for this exam. The original fictional case contains everything assessed.
+The linked **MITRE ATT&CK Get Started** page explains tactics as “why” and techniques as “how.” Read its Key Concepts section. The linked **Create Account (T1136)** page is optional for the specific example above; read its short description and tactic label. The **Enterprise Matrix** is optional bonus exploration; its size and detail are not required for this exam. The original fictional case contains everything assessed.
 
 ## Knowledge check
 

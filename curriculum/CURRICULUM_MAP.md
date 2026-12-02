@@ -9,7 +9,7 @@
 6. Programming for Security: Python, Bash, PowerShell, JavaScript. The three Python chapters can be studied alongside Networking after the current Operating Systems final. Bash, PowerShell, and JavaScript open after the current Cloud Skills final. Go and C++ are optional enrichment unless a later pathway explicitly needs them; they do not block the six-chapter course final.
 
 ## Intermediate
-Offensive Security; Defensive Security/SOC; Digital Forensics & Incident Response; Application Security. Include safe authorized labs and evidence-handling standards.
+Offensive Security; Defensive Security/SOC; Digital Forensics & Incident Response; Application Security; Mobile Security and Android Fundamentals. Include safe authorized labs and evidence-handling standards. The mobile pathway begins with Android architecture, permissions, storage, updates, and a local emulator before ADB or app testing. See [the CDAC outline coverage audit](../docs/CDAC_OUTLINE_COVERAGE.md) for the specific beginner lesson additions and later lab targets.
 
 ## Advanced
 Advanced Penetration Testing; Detection Engineering and Threat Hunting; Advanced DFIR; Cloud Security/DevSecOps; Malware Analysis; AI/LLM Security and Research.

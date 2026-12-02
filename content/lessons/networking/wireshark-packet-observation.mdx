@@ -32,10 +32,10 @@ Selecting a row in the packet list changes the details and bytes views. A row's 
 
 Follow these steps if you have Wireshark installed:
 
-1. From the [official Wireshark SampleCaptures page](https://wiki.wireshark.org/SampleCaptures), find the **HyperText Transport Protocol (HTTP)** section and download `http.cap` to a practice folder. The setup guide also links directly to that file. Do not open unrelated captures from the large sample list.
-2. Open Wireshark. Choose **File → Open**, select `http.cap`, and confirm that packet rows appear. **Do not click Start Capture** for this lesson.
+1. From the [official Wireshark SampleCaptures page](https://wiki.wireshark.org/samplecaptures), find the **HyperText Transport Protocol (HTTP)** section and download `http.cap` to a practice folder. The setup guide also links directly to that file. Do not open unrelated captures from the large sample list. If the file is unavailable, use section 6's paper capture instead.
+2. Open Wireshark. Choose **File → Open**, select `http.cap`, and confirm that packet rows appear. If the file does not open, check that you selected the downloaded `.cap` file rather than the webpage, then use the paper route if needed. **Do not click Start Capture** for this lesson.
 3. Look at the packet list's source, destination, protocol, and Info columns. Select a row marked HTTP. In Packet Details, expand Internet Protocol and Transmission Control Protocol to find addresses and ports, then expand Hypertext Transfer Protocol to inspect the request or response fields present.
-4. In the **display filter** bar, type `http` and apply it. The visible list narrows to packets Wireshark decodes as HTTP. Clear the filter and confirm the earlier rows appear again.
+4. In the **display filter** bar above the packet list, type `http` and press Enter or the apply button. The visible list narrows to packets Wireshark decodes as HTTP. Use the Clear button to remove the filter and confirm the earlier rows appear again. If no row is shown, clear the filter and check the file and decoded Protocol column before drawing a conclusion.
 5. Find an HTTP request, then a response. Read the request method and target if shown; read the response status if shown. Record what you can actually see, not a packet number copied from someone else's screen.
 
 A **display filter** changes the rows shown from an existing file; it does not delete packets. A **capture filter** decides which packets are recorded during live capture. We use only a display filter here. The official user guide explains the filter bar and how to clear it.
@@ -92,7 +92,7 @@ Complete a two-row observation table for **request** and **response** with sourc
 
 ## Supporting and bonus reading
 
-The linked **Wireshark User's Guide: Open Capture Files** and **Filtering Packets While Viewing** sections explain the two exact UI actions used here. The linked **Wireshark SampleCaptures: HTTP** page provides the optional `http.cap` practice file. The paper capture above contains everything assessed, so external viewing or installation is not a completion requirement.
+The linked **Wireshark User's Guide: Open Capture Files** and **Filtering Packets While Viewing** sections explain the two exact UI actions used here. On the linked **Wireshark SampleCaptures: HTTP** page, go directly to **HyperText Transport Protocol (HTTP)** and select `http.cap`; the rest of the large index is optional. The paper capture above contains everything assessed, so external viewing or installation is not a completion requirement.
 
 ## Knowledge check
 

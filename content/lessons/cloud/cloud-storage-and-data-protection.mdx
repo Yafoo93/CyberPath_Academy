@@ -28,6 +28,8 @@ The diagram shows three ways to organize storage, not three security levels. Any
 
 These are patterns, not rigid product labels. A cloud provider may offer several types, and an application may use more than one. First ask how the application needs to read and write data.
 
+The **private learner report** could also be an object if the school's app stores and fetches each whole PDF by an identifier. It could be a file if staff need a shared folder and familiar paths. The word “private” tells you its access requirement, not its storage shape. The website VM disk needs block-like storage because the operating system expects a disk it can format and update in smaller pieces.
+
 ## 3. Trace an access decision
 
 Suppose a private learner report is stored in an object bucket. A staff member signs in, the service identifies the account, and a permission rule decides whether that identity may read the report. **Authentication** answers who it is; **authorization** answers whether that identity may perform this action on this item.
@@ -41,6 +43,8 @@ Staff identity → sign in → request report → permission check → allow or 
 The school should give the two authorized staff members read access to the needed report, not make the whole bucket public or hand out a permanent full-access key. Public *cloud* means the provider offers services to many customers; it does not mean every stored file is public. Conversely, an accidental public setting can expose a file even when the school intended it to be private.
 
 **Practical rule:** Start with private access, grant the smallest useful permission, review who still needs it, and remove access when the role ends. Check the actual service's access documentation before any real deployment.
+
+Work one request: staff member Mina signs in and asks the school app for `learner-report.pdf`. The app or storage service checks Mina's identity against a rule for that report, then allows or denies the read. If Mina leaves the school, the school removes her role or permission and checks that the old account can no longer fetch the report. Encrypting the stored PDF does not replace this decision: an allowed reader usually receives usable content.
 
 ## 4. Protect data in several different ways
 
@@ -59,22 +63,28 @@ The school should give the two authorized staff members read access to the neede
 | One storage device fails | Redundancy | Another copy may keep data available |
 | A needed file is deleted | Tested backup or version restore | Replicas may carry the deletion |
 
+### A deletion at 14:00: which copy helps?
+
+Suppose a fictional staff member accidentally deletes `learner-report.pdf` at **14:00**. The provider keeps three current replicas. The deletion may reach all three, so “three copies” alone does not identify a recoverable report. The school also has a protected **12:00 version** retained under its recovery plan. An authorized owner can request that earlier version, check that it is the intended report, restore it to the right location, and confirm that only the two approved staff members can read it.
+
+The 12:00 version may omit changes made between noon and 14:00. A sensible recovery note records the version time, what may be missing, who approved the restore, and whether the access rule still works. If the school's retention rule requires deletion after a stated period, the team also needs to know when older versions and backups expire. A backup is useful only if its contents and restore process have been checked for the actual service.
+
 ## Guided exercise: classify and protect
 
-On paper, make three rows: `public-event-photo.jpg`, `learner-report.pdf`, and `website-vm-disk`. For each, write (1) object, file, or block as a reasonable first choice, (2) who should be allowed to read it, and (3) one recovery action after accidental deletion. Then explain why the public event photo and private report should not automatically share the same access rule.
+On paper, make three rows: `public-event-photo.jpg`, `learner-report.pdf`, and `website-vm-disk`. For each, write (1) object, file, or block as a reasonable first choice, (2) who should be allowed to read it, and (3) one recovery action after accidental deletion. Then explain why the public event photo and private report should not automatically share the same access rule. For the report, state what a 12:00 restore after a 14:00 deletion might lose.
 
-**Check your reasoning:** An object is a good choice for the photo; a shared file system can fit staff reports, though an object could also fit if the application uses it; block suits the VM disk. The private report should be limited to authorized staff. Each important item needs a realistic restore or recreation plan. There may be more than one valid storage choice when the use case is explained.
+**Check your reasoning:** An object is a good choice for the photo; a shared file system can fit staff reports, though an object could also fit if the application uses it; block suits the VM disk. The private report should be limited to authorized staff. Each important item needs a realistic restore or recreation plan. A noon version could recover the report but omit edits made before the 14:00 deletion. There may be more than one valid storage choice when the use case is explained.
 
 ## Assignment: fictional storage plan
 
-The school wants to store 100 public event photos and 20 private learner reports. Draw a table with columns for data, storage shape, readers, encryption, recovery, and deletion rule. Include at least one difference between redundancy and backup. Describe how a staff member's access would be removed after leaving the school. Use invented file names only.
+The school wants to store 100 public event photos and 20 private learner reports. Draw a table with columns for data, storage shape, readers, encryption, recovery, and deletion rule. Include at least one difference between redundancy and backup. Describe how a staff member's access would be removed after leaving the school and how you would check that the removal worked. For one report, give a version time and name the changes a restore might omit. Use invented file names only.
 
 You have finished when another learner can tell why each permission and recovery choice exists. Take the ten-question chapter exam, then mark the lesson complete. The current Cloud Skills final draws questions from both cloud chapters.
 
 ## Supporting and bonus reading
 
 - **Supporting, optional:** [Google Cloud: What is cloud storage?](https://cloud.google.com/learn/what-is-cloud-storage) explains object, file, and block storage in everyday language. Focus on the “Types of Cloud Storage” section; vendor product examples are optional.
-- **Bonus:** [Microsoft Learn: Describe Azure storage services](https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/) introduces storage types and redundancy in more detail. It includes Azure-specific terms that are not required for this exam.
+- **Bonus:** [Microsoft Learn: Describe Azure storage services](https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/) introduces storage types and redundancy in more detail. Read its short storage-redundancy and storage-services units if curious; Azure sign-up, migration tools, and its module assessment are not required.
 
 ## Knowledge check
 

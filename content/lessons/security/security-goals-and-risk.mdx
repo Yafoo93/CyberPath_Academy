@@ -8,13 +8,21 @@ This chapter starts with everyday examples. You do not need to install a tool, s
 
 ## Learning goals
 
-By the end, you can name an asset; distinguish confidentiality, integrity, and availability; separate a threat from a vulnerability; explain risk in plain language; and choose a control while acknowledging what it does not solve.
+By the end, you can name an asset; distinguish cybersecurity, information security, and privacy in a simple case; distinguish confidentiality, integrity, and availability; separate a threat from a vulnerability; explain risk in plain language; and choose a control while acknowledging what it does not solve.
 
 ## 1. Start with the asset
 
 An **asset** is something valuable that you want to protect. It can be information (student records), a service (the course app), a device (the server), or even a person's ability to work. The first question in a security discussion is often: *What would we lose if this failed?*
 
 For the school, student records are an information asset. The course app is a service asset. The people who need the app are also affected by security decisions. A school might value the privacy of records, the correctness of grades, and timely access to lessons.
+
+### Three related words
+
+**Information security** protects information and the systems that handle it, whether a record is in a paper folder, on a laptop, or in an app. **Cybersecurity** focuses on protecting digital devices, software, networks, and the information they handle. The two overlap: protecting the school app and its digital results is both. Locking a cabinet of paper results is an information-security task without a network step. People use these terms with different boundaries in different organizations; the useful habit is to name the asset and protection goal.
+
+**Privacy** asks how information about people is collected, used, shared, kept, and deleted. A school could secure its app against outsiders yet still collect more student details than it needs. That would raise a privacy concern even if no attacker entered the system. Legal requirements depend on location and context; this lesson does not ask you to name a specific law.
+
+Follow the familiar Internet journey: a learner's browser sends a request across a network to the school app, and the app reads a result from storage before replying. The network connection, app permissions, and stored record all need protection. The **result itself** is the information asset; the devices and app are parts of the digital system that handle it. Ask separately whether the school should collect and retain that result for its stated purpose.
 
 ## 2. Give the asset three goals
 
@@ -91,19 +99,20 @@ Use this fictional scenario: a small clinic stores appointment times on a laptop
 2. Name one threat and one vulnerability. Keep them separate.
 3. Describe one confidentiality risk and one availability risk.
 4. Suggest one control for each risk, then state one limit of each control.
+5. If the clinic app protects the schedule but keeps patient details it no longer needs, which additional concern should staff review?
 
 <details>
   <summary>Show one possible answer</summary>
-  <p>The appointment schedule is the asset; staff and patients depend on it. Theft is a threat. The missing screen lock and backup are separate vulnerabilities. Theft could expose appointments, so encryption and a strong unlock method can reduce unauthorized reading, though they do not replace the laptop. Device loss could prevent staff from seeing the schedule, so a tested backup and recovery plan can reduce downtime, though recovery may still take time.</p>
+  <p>The appointment schedule is the asset; staff and patients depend on it. Theft is a threat. The missing screen lock and backup are separate vulnerabilities. Theft could expose appointments, so encryption and a strong unlock method can reduce unauthorized reading, though they do not replace the laptop. Device loss could prevent staff from seeing the schedule, so a tested backup and recovery plan can reduce downtime, though recovery may still take time. Keeping unneeded patient details is also a privacy question about retention and purpose.</p>
 </details>
 
 ## Independent assignment
 
-Create a five-row risk note for a **fictional** community library: asset, security goal, threat, vulnerability, and one control with its limit. Explain in two sentences why you would handle that risk before or after a second risk you invent. Do not use real patron records, real system details, or a live library website. This is a paper exercise; no tool setup is required.
+Create a five-row risk note for a **fictional** community library: asset, security goal, threat, vulnerability, and one control with its limit. Explain in two sentences why you would handle that risk before or after a second risk you invent. Add one sentence distinguishing a digital-system security concern from a question about which patron information the library should keep. Do not use real patron records, real system details, or a live library website. This is a paper exercise; no tool setup is required.
 
 ## Supporting and bonus reading
 
-The linked **CISA Introduction to Information Security** is supporting reading. Read its “Basic Security Concepts” section for another explanation of confidentiality, integrity, and availability. The linked **NIST Cybersecurity Basics** is optional bonus reading for the larger idea that cyber threats are organizational risks. The lesson and chapter exam stand on their own.
+The linked **NIST: Information security definition** is short supporting reading for the protection goals behind the CIA triad. The linked **CISA Introduction to Information Security** is optional bonus reading; if the PDF opens for you, its “Basic Security Concepts” section offers another explanation of confidentiality, integrity, and availability. It could not be opened directly during this review, so you do not need it for the lesson. The linked **NIST Cybersecurity Basics** is optional bonus reading for the larger idea that cyber threats are organizational risks. The lesson and chapter exam stand on their own.
 
 ## Knowledge check
 

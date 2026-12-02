@@ -49,6 +49,20 @@ Suppose a school needs a web form for club registration.
 
 The provider's share generally increases from IaaS to SaaS. The customer's responsibility for its own data and access decisions remains.
 
+### Work through the club form on PaaS
+
+The school chooses a managed application platform for its **fictional** club registration form. It writes the form code and deploys it; the provider runs the underlying platform. Draw the boundary by asking who can make each decision:
+
+| Task | Who normally acts in this PaaS example? | Why it matters |
+| --- | --- | --- |
+| Maintain the physical servers and underlying platform OS | Provider | The school does not administer those machines. |
+| Fix a bug in the school's form code | School | The provider cannot decide whether the school's form authorizes each viewer correctly. |
+| Choose which staff can read responses | School | A managed platform does not know the school's privacy rules. |
+| Protect the platform account and deployment settings | School, using provider controls | An exposed administrator account or unsafe setting can expose the app. |
+| Provide and operate available recovery features | Provider | The school must still choose a suitable backup or export plan and test recovery of its records. |
+
+Suppose the school accidentally allows every signed-in staff member to view all club responses. The provider may have secured its physical machines and platform while the school's access rule is still wrong. The school must correct and check that rule. The exact split for backups, patching, and account controls depends on the chosen service, so the real provider documentation is the final reference.
+
 ## 4. Deployment models describe *where and for whom*
 
 **Public cloud** means a provider offers infrastructure to multiple customers. Customers are logically separated; public does not mean your private files are automatically public.
@@ -59,6 +73,8 @@ The provider's share generally increases from IaaS to SaaS. The customer's respo
 
 Service model and deployment model answer different questions. A hosted application can be SaaS in a public cloud; a VM can be IaaS in a private environment.
 
+To keep the questions separate, describe the fictional club form as **PaaS** because the school deploys code to a managed platform. If that platform is offered from shared provider infrastructure, its deployment model is **public cloud**. “PaaS” says who operates the platform; “public” says how the infrastructure is offered. Neither label says who may read a particular club response.
+
 ## 5. Shared responsibility is the security boundary
 
 The provider protects the parts it operates, such as physical facilities and underlying hardware. The customer protects the parts it controls, such as its data, account permissions, application code, or guest operating system depending on the service. The exact boundary changes by product and contract.
@@ -66,6 +82,8 @@ The provider protects the parts it operates, such as physical facilities and und
 Consider a rented IaaS VM: if the provider secures the building but the customer leaves a weak administrator password or skips guest OS updates, the VM can still be exposed. Consider SaaS: the provider runs the app, but the school can still give the wrong person access to a learner record. Neither example means a breach has happened; it identifies a decision the customer must manage.
 
 **Before using any cloud service, ask:** What data will go there? Who gets access? Who patches each layer? Where is the data stored? What will it cost? How will we recover or leave the service?
+
+For the club form, a paper cost check could list the resources that might keep running after registration closes, any stored responses, and who will confirm they are no longer needed. A paper data check could name the minimum fields to collect, the staff role allowed to view them, and a way to test restoring records. You can make both decisions without opening an account or creating billable resources.
 
 ## Guided practice: choose a model
 
@@ -75,19 +93,20 @@ Use paper or a local text file. Do not create a paid cloud resource.
 2. A developer wants to deploy original code without administering a guest OS. Write the model and one customer responsibility.
 3. An administrator wants full control of a rented VM's guest OS. Write the model and who applies guest OS updates.
 4. The school keeps a local database but hosts a website in a public cloud. Name the deployment model and one connection or data-flow question to investigate.
+5. For the PaaS club form, who fixes a bug in the school's code, and who operates the underlying platform OS?
 
-**Check your reasoning:** The answers are SaaS and account/data access; PaaS and code/access/data; IaaS and customer-managed guest updates; hybrid and, for example, how the website authenticates to the local database. Other specific, well-reasoned customer responsibilities are acceptable.
+**Check your reasoning:** The answers are SaaS and account/data access; PaaS and code/access/data; IaaS and customer-managed guest updates; hybrid and, for example, how the website authenticates to the local database; and the school fixes its code while the provider operates the underlying platform OS. Other specific, well-reasoned customer responsibilities are acceptable.
 
 ## Assignment: a one-page responsibility map
 
-For the fictional school, choose **one** of the three service models for a club registration form. Draw a two-column table headed “Provider” and “School.” Put at least three concrete responsibilities in the correct columns. Explain your choice in two sentences, then name one cost check and one data-protection check. Use invented names and data only.
+For the fictional school, choose **one** of the three service models for a club registration form. Draw a two-column table headed “Provider” and “School.” Put at least three concrete responsibilities in the correct columns. Explain your choice in two sentences, then name one cost check, one data-protection check, and one recovery check. If a responsibility depends on the provider's product, mark it “confirm in service documentation” rather than guessing. Use invented names and data only.
 
 You have finished when you can explain every row without the model names as hints. Then take the ten-question chapter exam. The course final opens after the chapter exam is passed and the lesson is marked complete.
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Microsoft Learn: Describe cloud computing](https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/) gives short beginner units on shared responsibility, deployment models, and consumption. The lesson above contains everything needed for the exam.
-- **Bonus:** [AWS: Types of cloud computing](https://aws.amazon.com/types-of-cloud-computing/) compares IaaS, PaaS, and SaaS in more detail. Product names are examples; focus on who operates each layer.
+- **Supporting, optional:** [Microsoft Learn: Describe cloud computing](https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/) gives short beginner units on shared responsibility, deployment models, and consumption. Read those units; an Azure sign-up and Microsoft's module assessment are unnecessary for this chapter. The lesson above contains everything needed for the CyberPath exam.
+- **Bonus:** [AWS: Types of cloud computing](https://aws.amazon.com/types-of-cloud-computing/) compares IaaS, PaaS, and SaaS in more detail. Read the model descriptions; product names are examples, and no AWS account is required.
 
 ## Knowledge check
 

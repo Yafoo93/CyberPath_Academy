@@ -590,6 +590,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 
 ### Content quality
 
+- [ ] Complete the deeper newcomer review of all 50 current lessons (43 reviewed; 7 remaining). Individual completed reviews are checked below; the overall teaching-template item stays open until all 50 are reviewed.
 - [x] Run a structural review of all 50 current MDX lessons for learning goals, guided practice, independent work, and knowledge checks; document the deeper newcomer review in [CONTENT_QUALITY_REVIEW.md](CONTENT_QUALITY_REVIEW.md).
 - [x] Review Hardware and Troubleshooting as a newcomer; expand the component journey, define new network terms, add platform-specific system-info steps and a paper alternative, and verify exact supporting guides.
 - [x] Review Wireless Connections as a newcomer; clarify Wi-Fi, Bluetooth, and NFC journeys, add a stepwise troubleshooting flow, and recheck exact supporting links.
@@ -612,6 +613,30 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review DNS and DHCP as a newcomer; trace a lease from offer to acknowledgement, decode fictional DNS records, and add a paper assignment route.
 - [x] Review The TCP Handshake as a newcomer; work through a fictional address-and-port pair, the three replies, and the limits of each observation.
 - [x] Review LANs, WANs, WLANs, and VLANs as a newcomer; separate scope, attachment, and segmentation with a worked broadcast-versus-route example.
+- [x] Review Private Addresses and NAT as a newcomer; trace source and destination fields through outbound PAT and the return trip, then apply the model to a second device.
+- [x] Review Protocols and Ports as a newcomer; compare TCP and UDP through a DNS-and-web page journey with complete endpoint labels and a paper assignment.
+- [x] Review TLS and HTTPS as a newcomer; clarify session-key derivation, work through hostname/date/trust checks, and scope older handshake reading.
+- [x] Review Network Time Synchronization as a newcomer; correct the uncertain timeline, show fast/slow clock bounds, and use the direct Ubuntu reading URL.
+- [x] Review Network Storage: NAS and SAN as a newcomer; trace file and block requests, distinguish recovery from redundancy, and update the direct NFS reading URL.
+- [x] Review Guided Packet Observation as a newcomer; clarify saved-file and display-filter steps, preserve a complete paper route, and use exact Wireshark guide links.
+- [x] Review Security Goals, Threats, and Risk as a newcomer; connect CIA to assets and add the cybersecurity, information-security, and privacy distinction.
+- [x] Review Defense in Depth and Zero Trust as a newcomer; separate the request path from detection/recovery and trace a failed sign-in layer through other controls.
+- [x] Review Identity and Access as a newcomer; explain session cookies, compare two record-specific decisions, and show access removal after a mentor leaves.
+- [x] Review Cryptography Basics as a newcomer; distinguish hashes, signatures, and encryption and add IPsec and OpenPGP worked examples from the CDAC comparison.
+- [x] Review Common Attacks and Malware as a newcomer; walk through suspicious-message decisions, distinguish a click from credential disclosure, and add a personal protection routine.
+- [x] Review Vulnerability Management Basics as a newcomer; match an advisory to product, version, and feature, prioritize two assets, and model a verifiable completion note.
+- [x] Review Security Detection and Monitoring as a newcomer; show an alert rule firing, compare IDS and IPS outcomes, and model a cautious triage note.
+- [x] Review Incident Response Basics as a newcomer; trace an alert through authorized decisions, distinguish containment from eradication, and limit conclusions to available evidence.
+- [x] Review Digital Forensics Basics as a newcomer; model custody and hash checks and calculate a clock-adjusted time window with explicit uncertainty.
+- [x] Review Threat Intelligence and ATT&CK Basics as a newcomer; map fictional account creation to a possible tactic and technique while separating observation from attribution.
+- [x] Review Security Frameworks and Ethics as a newcomer; distinguish assessment from penetration testing, model written scope, and write a cautious possible-finding report.
+- [x] Review Cloud Services and Shared Responsibility as a newcomer; work a PaaS responsibility map, separate service from deployment models, and add cost, data, and recovery checks.
+- [x] Review Cloud Storage and Data Protection as a newcomer; distinguish storage shape from privacy, trace report access, and work a version restore with possible data loss.
+- [x] Review Cloud Identity and Access as a newcomer; compare read and delete decisions for the same identity and model access removal with a verification check.
+- [x] Review Cloud Compute and Serverless as a newcomer; trace an upload-triggered function, constrain its permissions, and plan for failure and duplicate events.
+- [x] Review Infrastructure as Code and Deployment Flow as a newcomer; work a public-read plan review, distinguish state from configuration, and investigate drift before correction.
+- [x] Compare the user-provided CDAC Noida outline against published lessons and planned pathways; record covered, partial, and missing areas in [CDAC_OUTLINE_COVERAGE.md](CDAC_OUTLINE_COVERAGE.md).
+- [ ] Fold the audit's partial beginner objectives into their existing networking, Linux, security, and cryptography lessons during newcomer review; assess any new required objectives with versioned questions.
 - [ ] Apply the teaching template to every lesson.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.
@@ -634,6 +659,8 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [ ] Add Defensive Security and SOC.
 - [ ] Add Digital Forensics and Incident Response.
 - [ ] Add Application Security.
+- [ ] Add Mobile Security and Android Fundamentals, starting with safe emulator setup, permissions, storage, updates, and a synthetic app before ADB practice.
+- [ ] Cover the audit's authorized scanning, Windows protocol case studies, phishing defense, and remediation goals within the relevant offensive, defensive, and web security pathways.
 - [ ] Require authorization and rules of engagement in all testing labs.
 - [ ] Use synthetic or purpose-built training targets only.
 

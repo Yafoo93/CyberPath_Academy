@@ -55,14 +55,15 @@ Do not run `timedatectl set-time`, install a daemon, or edit time-server configu
 
 ## 5. Work a two-host timeline
 
-Fictional incident: a web server logs a failed login at `10:02 UTC`. A laptop logs a browser request at `15:31 UTC+05:30`. Convert the laptop time: `15:31 - 05:30 = 10:01 UTC`. If both clocks are accurate, the browser request preceded the failed login by one minute. But the laptop status says its clock may be two minutes fast. Its event could have happened near `09:59 UTC` instead. You can say the records are **consistent with** a request before the failure, but you should record the clock uncertainty before claiming exact order or cause.
+Fictional incident: a web server logs a failed login at `10:02 UTC`. A laptop logs a browser request at `15:31 UTC+05:30`. Convert the laptop time: `15:31 - 05:30 = 10:01 UTC`. If both clocks are accurate, the browser request preceded the failed login by one minute. But suppose the laptop clock could be **up to two minutes fast or two minutes slow**. The real request could have happened anywhere from `09:59 UTC` to `10:03 UTC`, assuming the server clock is accurate. That range crosses `10:02`, so the records alone cannot establish which event happened first or whether one caused the other.
 
 ```text
-Web server: 10:02 UTC                 (clock status known)
-Laptop:    15:31 UTC+05:30 = 10:01 UTC (clock possibly +2 minutes)
+Web server: 10:02 UTC                 (assumed accurate for this exercise)
+Laptop:    15:31 UTC+05:30 = 10:01 UTC (clock within +/- 2 minutes)
+Possible laptop event time: 09:59–10:03 UTC
 ```
 
-Now imagine a third system recorded `10:00 UTC` but has no synchronization status. Place it on a draft timeline with a question mark. Do not silently treat its time as authoritative. Gather time-source and offset information, and note the time zone of every record.
+Why those endpoints? If the laptop clock was two minutes **fast**, its `10:01` display happened at `09:59` real UTC. If it was two minutes **slow**, its `10:01` display happened at `10:03` real UTC. Now imagine a third system recorded `10:00 UTC` but has no synchronization status. Place it on a draft timeline with a question mark. Do not silently treat its time as authoritative. Gather time-source and offset information, and note the time zone of every record.
 
 ## 6. Know the security boundary
 
@@ -72,11 +73,12 @@ Ordinary NTP is a time synchronization protocol, not a blanket guarantee that th
 
 1. Are `08:00 UTC` and `13:30 UTC+05:30` the same instant?
 2. A machine is seven minutes fast. Is changing its displayed time zone a fix?
-3. What does a single `System clock synchronized: yes` report tell you, and what does it not prove?
+3. The laptop shows `10:01 UTC`, but its clock could be two minutes fast or slow. What is the possible real-time range, and can you order it against a trusted `10:02 UTC` record?
+4. What does a single `System clock synchronized: yes` report tell you, and what does it not prove?
 
 <details>
   <summary>Show the reasoning</summary>
-  <p>1: yes. 2: no; a time zone changes display, while the clock offset remains. 3: it reports the local system's current synchronization state; it does not prove every historical event or another device's clock was accurate.</p>
+  <p>1: yes. 2: no; a time zone changes display, while the clock offset remains. 3: the event could be between 09:59 and 10:03 UTC, so its order relative to 10:02 is unknown. 4: it reports the local system's current synchronization state; it does not prove every historical event or another device's clock was accurate.</p>
 </details>
 
 ## Independent assignment
@@ -85,7 +87,7 @@ Make a table for the fictional three-system case with columns **system**, **reco
 
 ## Supporting and bonus reading
 
-The linked **Ubuntu: About time synchronization** page explains NTP's purpose and why client software must account for network delay. Read its overview and “How time synchronization works.” The linked **Ubuntu: Synchronize time using chrony** page is optional bonus reading for status examples. It also contains configuration steps, which are **not** part of this lesson. CyberPath's original timeline contains everything assessed.
+The linked **Ubuntu: About time synchronization** page explains NTP's purpose and why client software must account for network delay. Read its short opening explanation; its later implementation details are optional. The linked **Ubuntu: Synchronize time using chrony** page is optional bonus reading for the `timedatectl status` example. It also contains configuration steps, which are **not** part of this lesson. CyberPath's original timeline contains everything assessed.
 
 ## Knowledge check
 

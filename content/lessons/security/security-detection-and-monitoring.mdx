@@ -28,6 +28,8 @@ A **detection rule** looks for a pattern worth attention. For example, several f
 
 A **false positive** is an alert on benign activity. A **false negative** is harmful activity that the rule misses. Tuning a rule to reduce noisy alerts can increase missed events if done carelessly. Good monitoring requires suitable data, relevant rules, and human review.
 
+For a paper example, imagine a rule that alerts after **two failed sign-ins for one account within three minutes**. The `10:00` and `10:01` entries above meet that rule, so the system can raise an alert at `10:01`. The `10:02` success is another event, not proof that the earlier failures were hostile. If the learner confirms they mistyped twice and then signed in, the alert was a false positive for suspected abuse. If an unauthorized sign-in happens with no failed attempts, this particular rule may miss it: that is a possible false negative. The rule can only use events it receives; it does not know a person's intent.
+
 ### Make a prediction
 
 If no alert appears after a suspicious event, have you proved that no harm occurred?
@@ -47,6 +49,8 @@ Traffic → IPS inspects → allow or block based on policy
 ```
 
 The diagram shows the main distinction: a detection alert does not itself block the traffic; a prevention action can. A false positive in an IPS can interrupt legitimate traffic, so changes to blocking rules need testing and monitoring. Neither tool alone replaces secure configuration, access control, or backups.
+
+For example, if a fictional rule matches an ordinary learner request, an IDS might record and alert while the request continues. An IPS configured to block the same match could stop that request. The rule's match is evidence of a pattern, not proof that the learner attacked anything. The team must check the alert and the effect of the block before changing the rule.
 
 ## 4. SIEM: connect records from many places
 
@@ -74,6 +78,14 @@ Consider these invented events. All times are UTC and the clocks are synchronize
 
 The denied result read merits investigation because learner A should not access learner B's private result. But the log does not prove malicious intent; a copied link, browser mistake, or probing could explain it. A careful note says **what happened** (“the server denied a cross-user read”) and **what remains unknown** (“why the request was made”). Review related events and follow the organization's response process. Do not open another learner's result to “check” it.
 
+### Write the first triage note
+
+Suppose the fictional rule in section 2 fires on the `09:00` and `09:01` failures. Read the timeline in order: failures, success, own-page access, then a denied cross-user request. A beginner's first note can be short:
+
+> At 09:00 and 09:01 UTC, the portal recorded two failed sign-ins for learner-A. At 09:03 it recorded a success, and at 09:05 it denied a request for learner-B's result. The failed-sign-in rule fired. The requester and reason for the denied request are unknown. Ask the authorized reviewer to check relevant account and session records under the response process.
+
+The note names the rule, source, time zone, observed sequence, and uncertainty. It does **not** label the account compromised or assume the success came from the same person who caused the failures. An authorized reviewer may compare the portal and identity logs, confirm that clocks and account identifiers line up, and decide whether to escalate. A student completing this exercise needs only the fictional lines on this page.
+
 ## 6. Preserve context and privacy
 
 Record the time zone, source system, rule that fired, and uncertainty. Limit access to real logs because they can contain account identifiers, addresses, and sensitive activity. For training, use fictional or properly sanitized data. Avoid uploading raw workplace logs, private captures, session tokens, or passwords. A later incident response chapter will cover escalation and evidence handling in more depth.
@@ -94,11 +106,11 @@ Using the fictional timeline above:
 
 ## Independent assignment
 
-Write a five-line **fictional** log timeline for a community library. Include one alert that turns out to be benign and one event that deserves further review. For each, state what is observed, what is inferred, and what remains unknown. Use invented identifiers only; do not export real logs.
+Write a five-line **fictional** log timeline for a community library. State a simple alert rule and point to the exact lines that trigger it. Include one alert that turns out to be benign and one event that deserves further review. For each, state what is observed, what is inferred, and what remains unknown. Finish with a two-sentence triage note naming the time zone and the next authorized context to check. Use invented identifiers only; do not export real logs.
 
 ## Supporting and bonus reading
 
-The linked **Microsoft: What is SIEM?** page gives a beginner explanation of central log collection and correlation. Read its definition and main functions. The linked **Cisco IDS/IPS profile guide** is optional bonus reading for the detection versus blocking distinction. The original timeline contains everything assessed in this chapter.
+The linked **Microsoft: What is SIEM?** page gives a beginner explanation of central log collection and correlation. Read its introduction and key components; the product and trends sections are optional. The linked **Cisco IDS/IPS profile guide** is optional bonus reading: read only the short introduction defining IDS and IPS, not the product setup steps. The original timeline contains everything assessed in this chapter.
 
 ## Knowledge check
 
