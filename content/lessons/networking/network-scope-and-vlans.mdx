@@ -8,7 +8,7 @@ This lesson uses a fictional school. No device installation or network configura
 
 ## Learning goals
 
-Explain LAN, WAN, WLAN, and VLAN in plain language; distinguish a network's geographic scope from its connection method and logical segmentation; trace a packet between two LANs; and explain why a VLAN boundary alone does not grant or deny every kind of access.
+Explain LAN, WAN, WLAN, and VLAN in plain language; distinguish scope, connection method, logical segmentation, and topology; sketch common physical layouts; trace a local ARP request and reply; trace a packet between two LANs; and explain why a VLAN boundary alone does not grant or deny every kind of access.
 
 ## 1. Begin with a local network
 
@@ -23,7 +23,42 @@ PC A ---- switch ---- printer
 
 Try a prediction: If the school loses its Internet connection, can PC A still reach the printer? **Possibly yes**, if the local switch, addressing, and printer are still working. A LAN does not require the Internet to exist. “Local” describes the network's scope, not a promise that every local service works.
 
-## 2. A WAN connects separated LANs
+## 2. The shape of the connections is a topology
+
+A **topology** is a map of how devices or links are arranged. A **physical topology** shows actual cables, radios, ports, and devices. A **logical topology** shows how traffic is grouped or can travel, even when the same hardware carries several groups. A topology alone does not prove an application is reachable: addressing, routes, and access rules also matter.
+
+Room A's drawing above is a **star**: each endpoint has its own link to a central switch. If PC A's cable breaks, PC B may still reach the printer; if the switch fails, all three lose that switch path.
+
+Compare four simple shapes. These are models for reading diagrams, not instructions to build all four in Packet Tracer.
+
+```text
+Star:       A -- switch -- B       Bus:   A --+-- B --+-- C
+                  |                        shared medium
+                  C
+
+Ring:       A -- B                Mesh:  A ----- B
+            |    |                       | \   / |
+            D -- C                       |  \ /  |
+                                         D ----- C
+```
+
+- **Bus:** devices share one main communication medium. A break in the shared path can affect several devices. This is a historical model for some wired networks; a modern switched classroom LAN is normally cabled differently.
+- **Ring:** each device connects to two neighbors, making a loop. Depending on the technology, a broken link may interrupt the ring or traffic may take another direction. The word *ring* alone does not promise failover.
+- **Mesh:** devices have multiple possible links. A full mesh connects every pair; a partial mesh connects only some pairs. Extra links can provide alternate paths if forwarding or routing uses them.
+
+Now draw the same physical switch with two student ports and one staff port. Physically, all three devices form a star around the switch. Logically, the student and staff **VLANs** form separate Layer 2 groups. One physical shape can carry more than one logical network.
+
+## 3. Find a neighbor's hardware address with ARP
+
+Suppose Student PC is `192.168.10.20/24` and its gateway is `192.168.10.1`. The PC knows the gateway's **IP address**, but an Ethernet frame on the local LAN needs the gateway interface's **MAC address**. On a typical IPv4 Ethernet LAN, Address Resolution Protocol (**ARP**) helps the PC find that local address.
+
+1. The PC checks whether it already has a usable IP-to-MAC entry in its ARP cache. Assume it does not.
+2. It sends a local broadcast ARP request: “Who has `192.168.10.1`? Tell `192.168.10.20`.” The switch forwards this broadcast within the student VLAN. It does not send the broadcast across an ordinary router to another subnet.
+3. The gateway interface that owns `192.168.10.1` replies with its MAC address. The PC can then send an Ethernet frame to that MAC while the IP packet inside still names its **final destination**, which may be on another network.
+
+If the destination were another PC on the **same** subnet, the sender would instead resolve that neighbor's MAC. ARP answers “Which local MAC should receive this IPv4 frame?” It does not resolve website names, choose an Internet route, or prove that a reply is trustworthy. This example assumes an ordinary IPv4 Ethernet setup; IPv6 uses a different neighbor-discovery mechanism.
+
+## 4. A WAN connects separated LANs
 
 A **wide area network (WAN)** connects networks over a larger area, often through a provider's infrastructure. Suppose the school has a second campus. Each campus has its own LAN; routers and a WAN connection carry traffic between them.
 
@@ -35,7 +70,7 @@ When PC A sends to a Campus B address outside its local subnet, it sends the pac
 
 The earlier two-LAN lab used one router to move traffic between two local networks. That was an exercise in **routing between LANs**; adding a WAN link would extend the same idea across a wider distance.
 
-## 3. WLAN describes a wireless local connection
+## 5. WLAN describes a wireless local connection
 
 A **wireless LAN (WLAN)** is local network access using radio, usually Wi-Fi. In Room A, a laptop can connect through an access point while a desktop uses an Ethernet cable. Both may belong to the same local network, depending on how the school configured it.
 
@@ -47,7 +82,7 @@ The access point provides wireless access to a network; it is not automatically 
 
 Ask three separate questions about the same laptop: **Where is this network?** It is part of the school's local area. **How does the laptop attach?** Through a wireless LAN connection. **Which logical group is it in?** The answer depends on the configured VLAN or other segmentation; Wi-Fi by itself does not answer it. One device can therefore be described with several of these terms at once.
 
-## 4. A VLAN divides a switched network logically
+## 6. A VLAN divides a switched network logically
 
 The school wants students and staff to share physical switch hardware but belong to separate groups. A **virtual LAN (VLAN)** is a logical grouping of switch ports or connected devices into separate Layer 2 broadcast domains. A broadcast from a device in the student VLAN is not normally forwarded to ports in the staff VLAN. The groups can use the same physical switch while behaving like separate local networks.
 
@@ -63,7 +98,7 @@ Do not confuse a **VLAN** with an **IP subnet**. A VLAN separates Layer 2 traffi
 
 Imagine Student PC broadcasts a local discovery frame. The switch keeps that broadcast inside the student VLAN rather than sending it to staff ports. Now imagine Student PC sends an IP packet to a staff printer's different subnet. It needs a gateway and an allowed route. These are two different decisions: **which local frames stay together?** and **which IP packets may cross to another network?**.
 
-## 5. Work through one packet journey
+## 7. Work through one packet journey
 
 Imagine Student PC has `192.168.10.20/24` and Staff Printer has `192.168.20.40/24`. The school puts students in VLAN 10 and staff in VLAN 20. Student PC wants to print:
 
@@ -74,7 +109,7 @@ Imagine Student PC has `192.168.10.20/24` and Staff Printer has `192.168.20.40/2
 
 The two different failure reasons matter. “Different VLANs” explains why ordinary Layer 2 forwarding does not connect the devices directly; it does **not** prove what the router will permit. Likewise, matching IP subnets on a diagram do not prove the physical or VLAN configuration is correct.
 
-## 6. Read a network diagram without guessing
+## 8. Read a network diagram without guessing
 
 When a diagram says “Campus A WLAN,” ask whether it means Wi-Fi access inside a campus LAN or a separate network. Ask where the access point connects, where the router sits, what the IP subnets are, and whether there are VLANs or access rules. A diagram can be incomplete. Draw the missing boundary as a question, not as a fact.
 
@@ -94,14 +129,19 @@ Label each statement with the best term, then explain your choice:
 3. Student and staff ports on one switch belong to different broadcast groups.
 4. Three desktops and a printer exchange traffic within one classroom.
 
+Then use the four sketches above: name the star's central device, the bus's shared part, C's two ring neighbors, and an alternate path from A to C in the mesh.
+
+Finally, if Student PC needs to send to another subnet and knows gateway IP `192.168.10.1` but not its MAC, predict who broadcasts, who replies, and which IP remains the packet's final destination.
+
 <details>
   <summary>Show the reasoning</summary>
   <p>1 is WAN because it joins separated local networks. 2 is WLAN because the local access is wireless. 3 is VLAN because one switch is logically divided into separate Layer 2 groups. 4 is LAN because the devices share a limited local network. A diagram can have several labels at once: a WLAN can be part of a LAN, and a campus LAN can connect to a WAN.</p>
+  <p>The switch is central to the star; the main line is shared in the bus; C neighbors B and D in the ring; and A can reach C directly or through B or D in the mesh if forwarding permits it. The student PC broadcasts the ARP request inside its VLAN. The gateway interface replies with its local MAC. The IP packet still names the remote destination, not the gateway, as its final destination.</p>
 </details>
 
 ## Independent assignment
 
-Draw two fictional campuses. Put one switch, a wired PC, and a printer in Campus A; put an access point and a wireless laptop in Campus B. Add a router at each campus and a WAN link between them. Now divide Campus A's switch into a student VLAN and a staff VLAN. Mark the default gateway used by the student PC and draw its possible path to a staff printer. Under the diagram, explain **one thing the VLAN boundary blocks by itself** and **one thing that depends on routing or policy**. Use fictional addresses only. The diagram may be on paper; no device changes or screenshot are required.
+Draw two fictional campuses. Put one switch, a wired PC, and a printer in Campus A; put an access point and a wireless laptop in Campus B. Add a router at each campus and a WAN link between them. Now divide Campus A's switch into a student VLAN and a staff VLAN. Mark the default gateway used by the student PC and draw its possible path to a staff printer. Label Campus A's **physical topology**, then draw its **logical VLAN groups** separately. Add an ARP request and reply for the student PC to learn its gateway MAC before the remote packet leaves Campus A. Under the diagram, explain **one thing the VLAN boundary blocks by itself** and **one thing that depends on routing or policy**. Use fictional addresses only. The diagram may be on paper; no device changes or screenshot are required.
 
 ## Supporting and bonus reading
 

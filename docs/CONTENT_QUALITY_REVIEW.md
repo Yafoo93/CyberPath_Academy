@@ -243,4 +243,42 @@ Reviewed on 2026-12-02 against its ten original chapter questions. A worked plan
 
 The exact HashiCorp IaC introduction and Microsoft Bicep learning-path overview were opened on 2026-12-02. Reading is scoped to conceptual sections; interactive terminals, vendor setup, and deployment tutorials are not required. Both seeded review dates were updated.
 
-The remaining 7 lessons still need this deeper newcomer review. The overall teaching-template item remains open.
+## Reviewed lesson: Cloud Providers, Regions, and Service Choices
+
+Reviewed on 2026-12-03 against its ten original chapter questions. A worked Zone 1 failure shows that a second website instance needs routing and available registration data to keep serving learners. The region decision now proceeds from data-location and interruption requirements to service availability, zone design, cost, and recovery. The exact Microsoft Learn, AWS, and Google Cloud region pages were opened on 2026-12-03; their seeded review dates were updated. No exam questions changed.
+
+## Reviewed lesson: Python Foundations for Security
+
+Reviewed on 2026-12-03 against its ten original chapter questions. The loop now traces each value and explains the difference between printing intermediate counts and one final total. Python's official tutorial was checked and explicitly scoped because it assumes prior programming knowledge. The optional Automate the Boring Stuff chapter was updated to its verified third edition. No exam questions changed.
+
+## Reviewed lesson: Python Files, Functions, and Safe Parsing
+
+Reviewed on 2026-12-03 against its ten original chapter questions. Both examples now remove line endings with `rstrip("\r\n")` while preserving spaces, so the prose and code agree that `DENY ` is invalid under exact matching. Missing-file and UTF-8 handling remain explicit. The exact Python file I/O and exceptions pages were opened; their seeded review dates were updated. No exam questions changed.
+
+## Reviewed lesson: Python Dictionaries and JSON
+
+Reviewed on 2026-12-03 against its ten original chapter questions. A three-gate table now separates malformed JSON, a valid but wrong top-level shape, and an invalid event status. The assignment asks learners to name the field that the program has not validated. The exact Python dictionaries and `json` reference pages were opened; their seeded review dates were updated. No exam questions changed.
+
+## Reviewed lesson: Bash Scripting for Security
+
+Reviewed on 2026-12-03 against its ten original chapter questions. A four-line trace now shows each `case` branch and both counters. The lesson also explains why Windows line endings can affect exact matches inside a Linux VM without instructing learners to modify real logs. The exact Ubuntu Wiki and GNU Bash manual pages were opened; Ubuntu reading is scoped to scripting concepts because its wider command examples are unnecessary. Seeded review dates were updated. No exam questions changed.
+
+## Reviewed lesson: PowerShell Scripting for Security
+
+Reviewed on 2026-12-03 against its ten original chapter questions. A branch-by-branch paper trace makes the no-policy-change route complete, and the assignment now checks predicted counts after a lowercase label. The exact Microsoft Learn getting-started and execution-policy pages were opened; seeded review dates were updated. No exam questions changed.
+
+## Reviewed lesson: JavaScript Data and Safe Output
+
+Reviewed on 2026-12-03 against its ten original chapter questions. The lesson now explains why the summary prints once after the loop and what `textContent` visibly does to a markup-looking string on a blank page. The paper assignment includes the same prediction. The exact MDN JavaScript fundamentals and `eval()` pages were opened; seeded review dates were updated. No exam questions changed.
+
+All 50 current lessons have completed the deeper newcomer review. The structural teaching-template item is complete. The [CDAC coverage audit](CDAC_OUTLINE_COVERAGE.md) still lists specific beginner additions and later pathways; those follow-up objectives remain open on the development checklist.
+
+## CDAC beginner follow-up: network topology
+
+On 2026-12-03, the existing network scope lesson gained original star, bus, ring, and mesh sketches, a physical-versus-logical VLAN example, guided reasoning, and a paper assignment. A new topology question is in chapter exam version 2, with the original ten questions retained for version 1. The Networking Foundations final advances to version 9 and keeps its eight-lesson balance; historical final question versions remain linked separately. The other partial beginner objectives in the CDAC audit remain open.
+
+The next CDAC follow-up added a complete local ARP request/reply to Network Scope and a worked DNS-versus-traditional-HTTPS transport choice to Protocols and Ports. New questions advance the respective chapter exams to versions 3 and 2. Networking final version 10 includes the current banks while the earlier versions retain their original question sets. The remaining CDAC beginner gaps stay open.
+
+The Wireless Connections CDAC follow-up adds original WPA2/WPA3, guest-network, and public-hotspot decisions with a paper exercise. Two new questions advance its chapter exam to version 2 and the Fundamental IT Skills final to version 5. The historical final question versions retain the earlier wireless bank. Other partial beginner gaps remain open.
+
+The Basic Linux Hardening CDAC follow-up adds an original inbound packet-rule table, two packet traces, and a firewall-versus-NAT distinction without requiring a live configuration change. Two new questions advance its chapter exam to version 2 and Operating Systems final to version 12. The final's earlier hardening question version remains linked for historical attempts.

@@ -8,7 +8,7 @@ This lesson follows a fictional student opening a course page. It needs no insta
 
 ## Learning goals
 
-Distinguish application protocols from TCP and UDP; explain source and destination ports; recognize common service-port conventions; trace a DNS lookup followed by a web request; and explain why a port number alone cannot identify or secure an application.
+Distinguish application protocols from TCP and UDP; choose a transport for a worked DNS and traditional HTTPS example; explain source and destination ports; recognize common service-port conventions; trace a DNS lookup followed by a web request; and explain why a port number alone cannot identify or secure an application.
 
 ## 1. Separate three jobs
 
@@ -23,6 +23,8 @@ Network:     IP source and destination addresses
 **TCP** first sets up a connection, then presents an ordered stream of bytes to the application. If data is lost, TCP has mechanisms to retransmit it. **UDP** sends separate messages called *datagrams* without setting up a TCP connection or promising delivery or order. An application using UDP can add its own recovery rules when needed. This does not make every UDP application unreliable: it means UDP itself offers different guarantees.
 
 For example, a conventional short DNS question can fit in one UDP datagram. If its answer does not arrive, the client can retry or use another supported method. A traditional HTTPS page load uses TCP so the web exchange gets an ordered stream. This is a **protocol choice for these examples**, not a rule that DNS is always UDP or that all web traffic is TCP. Modern HTTP/3 uses QUIC over UDP and supplies its own reliability and security features. A port number by itself does not reveal which HTTP version is in use. You will study TLS and HTTPS in more detail in a later chapter.
+
+Work a choice for our fictional school: a laptop sends a short name question to its resolver, then downloads a traditional HTTPS page. For the name question, the client can send a UDP datagram and retry if no answer arrives; it does not need TCP's ordered stream for this small example. For the traditional page load, use TCP because the application expects an ordered stream and TCP handles lost data. If the school instead used HTTP/3, QUIC would run over UDP and provide reliability above UDP. The **application's needs and protocol design**, rather than a belief that one transport is always better, explain the choice.
 
 ## 2. Read both ends of a connection
 
@@ -118,3 +120,4 @@ The linked **Cloudflare: What is a computer port?** page is a short supporting e
 3. Why might a DNS request use port 53 before a browser requests a page on port 443?
 4. Can DNS use TCP as well as UDP?
 5. Why does seeing port 443 not prove that traffic is safe?
+6. Why can the example name question use UDP while the traditional page request uses TCP? What changes with HTTP/3?

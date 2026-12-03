@@ -14,6 +14,7 @@ By the end, you should be able to:
 2. Explain why a working wireless link does not necessarily mean internet access.
 3. Choose the appropriate technology for a familiar task and give a reason.
 4. Check a connection problem without exposing a password or changing shared equipment.
+5. Explain what WPA2/WPA3 protect, why a guest network helps, and how to choose a public Wi-Fi connection safely.
 
 ## 1. Start with the job, not the radio
 
@@ -46,6 +47,26 @@ The SSID is a label, not the Wi-Fi password. A password is one way to prove you 
 Now change only the final destination: the phone sends a page to a printer on the same home network. The first step still matters, but the path may stay local. This is why printing can work during an internet outage.
 
 **Try predicting:** Your phone can print over home Wi-Fi, but no websites open. Which part of the diagram could still work? The phone-to-access-point link and local printer path could work while the internet path fails.
+
+### Protect the Wi-Fi link and separate guests
+
+**WPA2** and **WPA3** are Wi-Fi security standards used to protect the wireless connection between a client and an access point. On a home network, a strong, unique Wi-Fi passphrase and a current WPA2-AES or WPA3-Personal configuration are sensible choices when the devices support them. WPA3-Personal improves protection against offline password guessing compared with WPA2-Personal. An older device may need WPA2; the router's available modes and device support determine what you can use. An “open” network has no ordinary Wi-Fi password protection on the radio link. A Wi-Fi password protects access to that network, but does **not** prove that a website is trustworthy or replace HTTPS.
+
+Imagine a school lets visitors use the internet. The staff printer and shared files are on the staff network. A **guest Wi-Fi network** gives visitors a separate place to connect. The administrator should configure rules that permit the needed internet access while restricting guest access to staff devices. Merely naming an SSID “Guest” does not prove isolation: the access point, router, and firewall configuration determine whether traffic can cross. Some guest networks also isolate guests from each other, but that is a setting to verify, not an automatic promise.
+
+```text
+Visitor phone -- guest Wi-Fi -- access point -- allowed internet path
+                                                X staff printer/files
+Staff laptop  -- staff Wi-Fi -- access point -- staff printer/files
+```
+
+This is a policy sketch, not a setup instruction for a real router. If a visitor cannot print to the staff printer, that may be the intended result; if they can, the guest policy needs review by the network owner.
+
+### Choose a public Wi-Fi connection deliberately
+
+At a cafe, two networks might appear as `Cafe-Guest` and `Cafe_Free_5G`. Their names alone do not establish which belongs to the cafe. Ask staff for the correct network name or use your own mobile data when uncertain. Avoid joining a lookalike network; turn off automatic joining for unfamiliar networks. Use HTTPS for sensitive browsing and check the site's address before entering credentials. Keep the device updated and avoid sharing local files with strangers on a public network. A VPN can add protection for some traffic, but it does not make a fake website safe or erase the need to verify the network and site.
+
+**Worked decision:** A learner needs to check a course page and sees an unverified open network. They can use mobile data or confirm the cafe's network name with staff, then open the course page over HTTPS. They should not treat a login portal or a familiar-looking SSID as proof that the network is safe. No real public hotspot is required for this lesson.
 
 ## 3. Bluetooth connects nearby devices
 
@@ -102,10 +123,12 @@ Draw three boxes labelled **phone or laptop**, **nearby device or access point**
 1. Phone sends audio to paired headphones.
 2. Laptop joins home Wi-Fi and opens a local printer page.
 3. Phone reads an NFC tag that contains a website address, then opens the site.
+4. A visitor joins a school's guest Wi-Fi but cannot reach a staff printer. Is that necessarily a fault?
+5. A cafe shows two similar network names. What should you verify before joining, and what protection does HTTPS add afterward?
 
 <details>
   <summary>Show a sample answer</summary>
-  <p>1. Bluetooth connects phone and headphones; another network is not needed for locally stored audio. 2. Wi-Fi connects laptop to the access point; internet is not necessary for a local printer. 3. NFC reads the tag; opening its website needs a separate network path such as Wi-Fi or mobile data.</p>
+  <p>1. Bluetooth connects phone and headphones; another network is not needed for locally stored audio. 2. Wi-Fi connects laptop to the access point; internet is not necessary for a local printer. 3. NFC reads the tag; opening its website needs a separate network path such as Wi-Fi or mobile data. 4. Guest separation may intentionally block staff devices; confirm the network's policy rather than assuming a broken radio link. 5. Confirm the intended SSID with staff or use mobile data. HTTPS protects the connection to the site when properly validated; it does not authenticate the Wi-Fi network itself.</p>
 </details>
 
 ## Independent assignment
@@ -113,6 +136,8 @@ Draw three boxes labelled **phone or laptop**, **nearby device or access point**
 Without changing any settings, look at the connection controls on your own device. Record which of Wi-Fi, Bluetooth, and NFC it supports and name one everyday use for each supported feature. If you have access to a Bluetooth accessory you own, you may inspect its paired/connected status; pairing it is optional. If you lack a device, use the examples in this lesson.
 
 For each example, write three short answers: **What connects to what?** **Is internet access needed for the stated task?** **What is the first safe check if it fails?** For a phone playing a downloaded song through Bluetooth headphones, the answers are phone-to-headphones, no internet needed, and check headset power or connection status. Keep network names, device identifiers, and credentials out of anything you submit.
+
+Add a paper choice for the school visitor: draw a guest phone, staff printer, access point, and internet path. Mark which path should be allowed and which should be restricted. State what WPA2 or WPA3 protects on the radio link and one thing it does not prove about the website. Do not change a real network.
 
 ## Supporting resources
 
@@ -125,5 +150,8 @@ Read the focused resources linked below this lesson after the main explanation. 
 3. An NFC tag holds a website address. Which connection reads the tag, and which connection might open the site?
 4. Why should you verify the device name or code when pairing?
 5. What would you check first if a wireless connection fails: shared router settings or the observed symptom and device status? Why?
+6. What does WPA2 or WPA3 protect, and why does a Wi-Fi password not replace HTTPS?
+7. Why might a guest phone reach the internet but not a staff printer?
+8. How would you choose between two similar public Wi-Fi names?
 
 You are ready for the chapter exam when you can answer these in your own words. If a question is unclear, revisit the numbered section before taking the exam.

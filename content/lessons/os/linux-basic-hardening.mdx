@@ -8,7 +8,7 @@ This lesson teaches you to make a small, reasoned hardening plan. It does **not*
 
 ## Learning goals
 
-Explain defense in depth and least privilege; identify unnecessary services and exposure; plan updates, protected access, backups, and monitoring; separate an observation from a change; and describe how to verify a change without losing access.
+Explain defense in depth and least privilege; identify unnecessary services and exposure; read a simple firewall packet rule and distinguish it from NAT; plan updates, protected access, backups, and monitoring; separate an observation from a change; and describe how to verify a change without losing access.
 
 ## 1. Understand the machine before changing it
 
@@ -65,6 +65,22 @@ An **attack surface** is the set of reachable services and functions an attacker
 
 Keep three questions separate: **Is the service running?** **Is it listening on a network address?** **Can a particular source reach that address through the network and its filters?** A `systemctl` list answers only the first. For this lesson, the other two are planning questions, not instructions to scan a real machine.
 
+### Read one firewall rule before proposing a change
+
+A **firewall** checks traffic against a policy and decides whether to allow or deny it. The location matters: a host firewall on the server and a network firewall before it may see different addresses and directions. In a simple rule, read **direction, source, destination, protocol and port, then action**. An inbound rule describes traffic arriving at the protected server; an outbound rule describes traffic leaving it.
+
+Our fictional server has `192.0.2.10` as a documentation-only address. The owner maintains it from `198.51.100.20`. Interpret these *paper rules*, assuming they are evaluated before a later default deny rule:
+
+| Direction | Source | Destination | Protocol and destination port | Action | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| Inbound | `198.51.100.20` | `192.0.2.10` | TCP 22 | Allow | The owner's listed address can reach the SSH listener if the route and service work. |
+| Inbound | Any source | `192.0.2.10` | TCP 443 | Allow | Learners can attempt the HTTPS service. |
+| Inbound | Any other source | `192.0.2.10` | TCP 22 | Deny | Other sources cannot initiate the listed SSH path through this filter. |
+
+For an inbound SSH packet from `203.0.113.8` to `192.0.2.10:22`, the first row does not match its **source**, the second does not match its **port**, and the third denies it. For a packet from `198.51.100.20` to port 22, the first row matches and allows it. Allowing a packet through one filter does not guarantee login success: the service must listen, the route must work, and SSH authentication must still succeed. Real firewalls can be stateful and use rule order, zones, and return-traffic behavior; this table is a reading exercise, not a configuration recipe.
+
+**NAT** has a different job. It translates addresses or ports so traffic can cross an addressing boundary, such as mapping a public address to a private web server. NAT alone is not the rule “allow only the owner to use SSH.” A deployment may use both NAT and firewall policy: translation chooses an address mapping, while filtering decides which traffic is permitted at that point. When reviewing a real design, check whether a firewall rule sees the address **before or after** translation. This lesson does not require changing either system.
+
 ## 5. Protect remote access carefully
 
 SSH gives the owner a protected remote connection, but the owner still needs to verify the **server's host key** on first connection. A matching host key on later connections helps detect a changed server identity. The owner's **private key** stays private; the corresponding public key can be installed on the server. These are different roles: host keys identify the server, while a user's key can authenticate the user.
@@ -100,14 +116,17 @@ Choose the best first response for each scenario:
 2. The owner wants to enable a firewall on a remote server reached only by SSH. What must be planned first?
 3. A backup job says “success,” but nobody has restored its data. What remains unknown?
 
+4. Use the paper firewall table: what happens to inbound TCP 22 from `203.0.113.8`? Which field stops the owner-only allow rule from matching?
+
 <details>
   <summary>Show the reasoning</summary>
   <p>For 1, identify the account, exact file and parent directories, required task, and current permissions. For 2, identify required inbound paths, confirm a recovery route, and test access before closing the current session. For 3, whether the backup contains the needed data and can actually be restored remains unknown.</p>
+  <p>For 4, the packet's source differs from the owner's listed address, so the first rule does not match; the later SSH deny applies.</p>
 </details>
 
 ## Independent assignment
 
-Use the fictional server in section 7. Write a six-row hardening table with **asset or access**, **observed fact**, **risk or uncertainty**, **proposed change**, **owner approval needed**, and **how to verify and recover**. Include at least one action for accounts, software, services, network, backups, and monitoring. Put observations before changes. You may do this entirely on paper. Do not submit real hostnames, usernames, keys, logs, or configuration files.
+Use the fictional server in section 7. Write a six-row hardening table with **asset or access**, **observed fact**, **risk or uncertainty**, **proposed change**, **owner approval needed**, and **how to verify and recover**. Include at least one action for accounts, software, services, network, backups, and monitoring. Put observations before changes. Add one paper packet from `198.51.100.20` to TCP 22 and one from `203.0.113.8` to TCP 22; show which rule each matches. In one sentence, explain why a NAT mapping would not replace the owner-only SSH rule. You may do this entirely on paper. Do not submit real hostnames, usernames, keys, logs, or configuration files.
 
 ## Supporting and bonus reading
 
@@ -120,3 +139,5 @@ Read the linked **Ubuntu Security suggestions** page, concentrating on “Keep y
 3. Why can a running service still be unreachable from the Internet?
 4. Why does a successful backup job not prove recovery is possible?
 5. What should you verify after an authorized SSH or firewall change?
+6. Which fields of a firewall rule decide whether an inbound packet matches?
+7. Why does a NAT mapping not replace an SSH access policy?

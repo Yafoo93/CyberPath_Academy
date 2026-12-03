@@ -67,6 +67,8 @@ for line in lines:
 
 The `for` loop takes each item from `lines` in order, stores it temporarily in `line`, and runs the indented statement. You should see three lines: `ALLOW`, `DENY`, `DENY`. The four spaces before `print` matter: Python uses indentation to mark which statements belong to the loop.
 
+On the first pass, `line` is `ALLOW`; on the second it is `DENY`; on the third it is `DENY` again. The list itself still has three items afterward. The loop variable changes as the program visits them; it is not a command and does not change the original labels.
+
 ## 6. Decide and count
 
 Add a counter and a condition:
@@ -94,6 +96,8 @@ Trace it on paper:
 
 If you get a different result, check the indentation and that `print(denied_count)` is aligned with `for`, not nested inside it.
 
+Try reading the table backward: the final count is 2 because exactly two items match. If `print` were indented inside the loop, you would see intermediate counts `0`, `1`, and `2` on separate lines. That is useful for debugging, but the requested program prints the final total once.
+
 ## 7. Treat outside text as data
 
 The sample list is controlled by this lesson. Real log lines can be incomplete, unexpected, sensitive, or maliciously written. Do not treat log text as Python code or paste it into a shell command. A later chapter will show safer file reading and validation. For now, change only the invented strings in your list and predict the output before running it.
@@ -110,8 +114,8 @@ Take the ten-question chapter exam after you can explain every line of the progr
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Python's official tutorial](https://docs.python.org/3/tutorial/) covers the interpreter, strings, lists, and control flow. Use its table of contents to revisit a concept after reading this lesson; it introduces more detail than this first exercise needs.
-- **Bonus:** [Automate the Boring Stuff with Python: Python Basics](https://automatetheboringstuff.com/2e/chapter1/) provides more beginner examples. The book's exercises are optional and are not copied into this course.
+- **Supporting, optional:** [Python's official tutorial](https://docs.python.org/3/tutorial/) covers the interpreter, strings, lists, and control flow. It assumes some prior programming knowledge, so use only its table of contents to find a concept after this beginner lesson; the tutorial is not required for the exam.
+- **Bonus:** [Automate the Boring Stuff with Python, 3rd edition: Python Basics](https://automatetheboringstuff.com/3e/chapter1.html) provides more beginner examples. Its extra exercises are optional and are not copied into this course.
 
 ## Knowledge check
 

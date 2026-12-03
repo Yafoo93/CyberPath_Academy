@@ -52,6 +52,12 @@ import {
   osQuestionBank,
 } from "./foundation-question-banks.mjs";
 
+const legacyNetworkScopeQuestionBank = networkScopeQuestionBank.filter((question) => !["net-scope-physical-logical-topology", "net-scope-arp-gateway-reply"].includes(question.key));
+const topologyNetworkScopeQuestionBank = networkScopeQuestionBank.filter((question) => question.key !== "net-scope-arp-gateway-reply");
+const legacyNetworkProtocolsQuestionBank = networkProtocolsQuestionBank.filter((question) => question.key !== "net-ports-tcp-udp-choice");
+const legacyWirelessQuestionBank = wirelessQuestionBank.filter((question) => !["wireless-wpa-link-limit", "wireless-guest-public-choice"].includes(question.key));
+const legacyLinuxHardeningQuestionBank = linuxHardeningQuestionBank.filter((question) => !["linux-harden-firewall-rule-match", "linux-harden-nat-vs-filter"].includes(question.key));
+
 const projectRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "..",
@@ -282,8 +288,8 @@ const courses = [
       mdxPath: "content/lessons/programming/python-foundations-for-security.mdx",
       requiresExam: true,
       resources: [
-        { key: "python-official-tutorial", title: "Python: The Python Tutorial", url: "https://docs.python.org/3/tutorial/", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        { key: "automate-python-basics", title: "Automate the Boring Stuff with Python: Python Basics", url: "https://automatetheboringstuff.com/2e/chapter1/", kind: "BONUS_READING", lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        { key: "python-official-tutorial", title: "Python: The Python Tutorial", url: "https://docs.python.org/3/tutorial/", kind: "SUPPORTING_READING", lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        { key: "automate-python-basics", title: "Automate the Boring Stuff with Python, 3rd edition: Python Basics", url: "https://automatetheboringstuff.com/3e/chapter1.html", kind: "BONUS_READING", lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       ],
     }],
   },
@@ -1627,8 +1633,8 @@ try {
         { key: "gnu-bash-conditions", title: "GNU Bash Reference Manual: Conditional Expressions", url: "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: bashProgrammingLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: bashProgrammingLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: bashProgrammingLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       const powerShellModule = await tx.module.upsert({
         where: { courseId_slug: { courseId: courseIds.get("programming-for-security"), slug: "powershell-scripting" } },
@@ -1655,8 +1661,8 @@ try {
         { key: "microsoft-powershell-policy", title: "Microsoft Learn: about_Execution_Policies", url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: powerShellLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: powerShellLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: powerShellLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       const javaScriptModule = await tx.module.upsert({
         where: { courseId_slug: { courseId: courseIds.get("programming-for-security"), slug: "javascript-foundations" } },
@@ -1683,8 +1689,8 @@ try {
         { key: "mdn-eval", title: "MDN: eval()", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: javaScriptLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: javaScriptLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: javaScriptLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: pythonJsonLesson.id, requiredLessonId: pythonFilesLesson.id } },
@@ -1696,8 +1702,8 @@ try {
         { key: "python-json-reference", title: "Python standard library: json", url: "https://docs.python.org/3/library/json.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: pythonJsonLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: pythonJsonLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: pythonJsonLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: pythonFilesLesson.id, requiredLessonId: lessonIds.get("python-foundations-for-security") } },
@@ -1709,8 +1715,8 @@ try {
         { key: "python-errors-exceptions", title: "Python tutorial: Errors and Exceptions", url: "https://docs.python.org/3/tutorial/errors.html", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: pythonFilesLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: pythonFilesLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: pythonFilesLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: cloudProvidersLesson.id, requiredLessonId: cloudIacLesson.id } },
@@ -1723,8 +1729,8 @@ try {
         { key: "google-geography-regions", title: "Google Cloud: Geography and regions", url: "https://docs.cloud.google.com/docs/geography-and-regions", kind: "BONUS_READING" },
       ]) await tx.resource.upsert({
         where: { lessonId_key: { lessonId: cloudProvidersLesson.id, key: resource.key } },
-        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
-        create: { lessonId: cloudProvidersLesson.id, ...resource, lastReviewedAt: new Date("2026-11-28T00:00:00.000Z") },
+        update: { title: resource.title, url: resource.url, kind: resource.kind, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
+        create: { lessonId: cloudProvidersLesson.id, ...resource, lastReviewedAt: new Date("2026-12-03T00:00:00.000Z") },
       });
       await tx.prerequisite.upsert({
         where: { targetLessonId_requiredLessonId: { targetLessonId: cloudIacLesson.id, requiredLessonId: cloudComputeLesson.id } },
@@ -1893,13 +1899,13 @@ try {
         });
         const finalExam = await tx.exam.upsert({
           where: { slug: `${courseSlug}-final` },
-          update: courseSlug === "fundamental-it-skills" ? { version: 4 } : courseSlug === "operating-systems" ? { version: 11, questionCount: 11 } : courseSlug === "networking-foundations" ? { version: 8 } : courseSlug === "security-skills-and-knowledge" ? { version: 11, questionCount: 11 } : courseSlug === "cloud-skills" ? { version: 6 } : courseSlug === "programming-for-security" ? { version: 6 } : {},
+          update: courseSlug === "fundamental-it-skills" ? { version: 5 } : courseSlug === "operating-systems" ? { version: 12, questionCount: 11 } : courseSlug === "networking-foundations" ? { version: 10 } : courseSlug === "security-skills-and-knowledge" ? { version: 11, questionCount: 11 } : courseSlug === "cloud-skills" ? { version: 6 } : courseSlug === "programming-for-security" ? { version: 6 } : {},
           create: {
             slug: `${courseSlug}-final`,
             title: `${courses.find((item) => item.slug === courseSlug).title} final exam`,
             scope: "COURSE",
             courseId,
-            version: courseSlug === "fundamental-it-skills" ? 4 : courseSlug === "operating-systems" ? 11 : courseSlug === "networking-foundations" ? 8 : courseSlug === "security-skills-and-knowledge" ? 11 : courseSlug === "cloud-skills" ? 6 : courseSlug === "programming-for-security" ? 6 : 1,
+            version: courseSlug === "fundamental-it-skills" ? 5 : courseSlug === "operating-systems" ? 12 : courseSlug === "networking-foundations" ? 10 : courseSlug === "security-skills-and-knowledge" ? 11 : courseSlug === "cloud-skills" ? 6 : courseSlug === "programming-for-security" ? 6 : 1,
             questionCount: courseSlug === "operating-systems" || courseSlug === "security-skills-and-knowledge" ? 11 : 10,
             passThreshold: 80,
             published: true,
@@ -1977,21 +1983,21 @@ try {
       }
       const wirelessExam = await tx.exam.upsert({
         where: { slug: "fundamental-it-skills-wireless-chapter" },
-        update: {},
+        update: { version: 2, questionCount: 12 },
         create: {
           slug: "fundamental-it-skills-wireless-chapter",
           title: "Wireless Connections chapter exam",
           scope: "CHAPTER",
           courseId: courseIds.get("fundamental-it-skills"),
           chapterId: wirelessChapter.id,
-          version: 1,
-          questionCount: 10,
+          version: 2,
+          questionCount: 12,
           passThreshold: 80,
           published: true,
         },
       });
       const itFinal = await tx.exam.findUniqueOrThrow({ where: { slug: "fundamental-it-skills-final" } });
-      for (const questionData of wirelessQuestionBank) {
+      for (const questionData of legacyWirelessQuestionBank) {
         for (const version of [1, 2]) {
           const question = await tx.question.upsert({
             where: { key_version: { key: questionData.key, version } },
@@ -2072,7 +2078,8 @@ try {
       }
       await linkQuestionBank(softwareQuestionBank, softwareLesson.id, 1, softwareExam.id);
       await linkQuestionBank(itQuestionBank, lessonIds.get("hardware-and-troubleshooting"), 3, itFinal.id);
-      await linkQuestionBank(wirelessQuestionBank, wirelessLesson.id, 3, itFinal.id);
+      await linkQuestionBank(wirelessQuestionBank, wirelessLesson.id, 2, wirelessExam.id);
+      await linkQuestionBank(legacyWirelessQuestionBank, wirelessLesson.id, 3, itFinal.id);
       await linkQuestionBank(softwareQuestionBank, softwareLesson.id, 3, itFinal.id);
       const virtualizationExam = await tx.exam.upsert({
         where: { slug: "fundamental-it-skills-virtualization-chapter" },
@@ -2091,9 +2098,13 @@ try {
       });
       await linkQuestionBank(virtualizationQuestionBank, virtualizationLesson.id, 1, virtualizationExam.id);
       await linkQuestionBank(itQuestionBank, lessonIds.get("hardware-and-troubleshooting"), 4, itFinal.id);
-      await linkQuestionBank(wirelessQuestionBank, wirelessLesson.id, 4, itFinal.id);
+      await linkQuestionBank(legacyWirelessQuestionBank, wirelessLesson.id, 4, itFinal.id);
       await linkQuestionBank(softwareQuestionBank, softwareLesson.id, 4, itFinal.id);
       await linkQuestionBank(virtualizationQuestionBank, virtualizationLesson.id, 4, itFinal.id);
+      await linkQuestionBank(itQuestionBank, lessonIds.get("hardware-and-troubleshooting"), 5, itFinal.id);
+      await linkQuestionBank(wirelessQuestionBank, wirelessLesson.id, 5, itFinal.id);
+      await linkQuestionBank(softwareQuestionBank, softwareLesson.id, 5, itFinal.id);
+      await linkQuestionBank(virtualizationQuestionBank, virtualizationLesson.id, 5, itFinal.id);
       const linuxExam = await tx.exam.upsert({
         where: { slug: "operating-systems-linux-chapter" },
         update: {},
@@ -2225,10 +2236,24 @@ try {
       await linkQuestionBank(linuxTroubleshootingQuestionBank, troubleshootingLesson.id, 10, osFinal.id);
       const hardeningExam = await tx.exam.upsert({
         where: { slug: "operating-systems-hardening-chapter" },
-        update: {},
-        create: { slug: "operating-systems-hardening-chapter", title: "Basic Linux Hardening chapter exam", scope: "CHAPTER", courseId: courseIds.get("operating-systems"), chapterId: hardeningChapter.id, version: 1, questionCount: 10, passThreshold: 80, published: true },
+        update: { version: 2, questionCount: 12 },
+        create: { slug: "operating-systems-hardening-chapter", title: "Basic Linux Hardening chapter exam", scope: "CHAPTER", courseId: courseIds.get("operating-systems"), chapterId: hardeningChapter.id, version: 2, questionCount: 12, passThreshold: 80, published: true },
       });
-      await linkQuestionBank(linuxHardeningQuestionBank, hardeningLesson.id, 1, hardeningExam.id);
+      await linkQuestionBank(legacyLinuxHardeningQuestionBank, hardeningLesson.id, 1, hardeningExam.id);
+      await linkQuestionBank(linuxHardeningQuestionBank, hardeningLesson.id, 2, hardeningExam.id);
+      for (const [bank, lessonId] of [
+        [osQuestionBank, lessonIds.get("files-and-permissions")],
+        [linuxFirstStepsQuestionBank, linuxLesson.id],
+        [linuxPermissionsQuestionBank, permissionsLesson.id],
+        [linuxProcessesQuestionBank, processesLesson.id],
+        [linuxPackagesQuestionBank, packagesLesson.id],
+        [linuxNetworkObservationQuestionBank, networkObservationLesson.id],
+        [linuxLogsQuestionBank, logsLesson.id],
+        [linuxSshQuestionBank, sshLesson.id],
+        [linuxBashQuestionBank, bashLesson.id],
+        [linuxTroubleshootingQuestionBank, troubleshootingLesson.id],
+        [legacyLinuxHardeningQuestionBank, hardeningLesson.id],
+      ]) await linkQuestionBank(bank, lessonId, 11, osFinal.id);
       for (const [bank, lessonId] of [
         [osQuestionBank, lessonIds.get("files-and-permissions")],
         [linuxFirstStepsQuestionBank, linuxLesson.id],
@@ -2241,16 +2266,18 @@ try {
         [linuxBashQuestionBank, bashLesson.id],
         [linuxTroubleshootingQuestionBank, troubleshootingLesson.id],
         [linuxHardeningQuestionBank, hardeningLesson.id],
-      ]) await linkQuestionBank(bank, lessonId, 11, osFinal.id);
+      ]) await linkQuestionBank(bank, lessonId, 12, osFinal.id);
       const scopeExam = await tx.exam.upsert({
         where: { slug: "networking-scope-chapter" },
-        update: {},
-        create: { slug: "networking-scope-chapter", title: "LANs, WANs, WLANs, and VLANs chapter exam", scope: "CHAPTER", courseId: courseIds.get("networking-foundations"), chapterId: scopeChapter.id, version: 1, questionCount: 10, passThreshold: 80, published: true },
+        update: { version: 3, questionCount: 12 },
+        create: { slug: "networking-scope-chapter", title: "LANs, WANs, WLANs, and VLANs chapter exam", scope: "CHAPTER", courseId: courseIds.get("networking-foundations"), chapterId: scopeChapter.id, version: 3, questionCount: 12, passThreshold: 80, published: true },
       });
       const networkFinal = await tx.exam.findUniqueOrThrow({ where: { slug: "networking-foundations-final" } });
-      await linkQuestionBank(networkScopeQuestionBank, scopeLesson.id, 1, scopeExam.id);
+      await linkQuestionBank(legacyNetworkScopeQuestionBank, scopeLesson.id, 1, scopeExam.id);
+      await linkQuestionBank(topologyNetworkScopeQuestionBank, scopeLesson.id, 2, scopeExam.id);
+      await linkQuestionBank(networkScopeQuestionBank, scopeLesson.id, 3, scopeExam.id);
       await linkQuestionBank(networkingQuestionBank, lessonIds.get("tcp-handshake"), 2, networkFinal.id);
-      await linkQuestionBank(networkScopeQuestionBank, scopeLesson.id, 2, networkFinal.id);
+      await linkQuestionBank(legacyNetworkScopeQuestionBank, scopeLesson.id, 2, networkFinal.id);
       const natExam = await tx.exam.upsert({
         where: { slug: "networking-nat-chapter" },
         update: {},
@@ -2258,19 +2285,20 @@ try {
       });
       await linkQuestionBank(networkNatQuestionBank, natLesson.id, 1, natExam.id);
       await linkQuestionBank(networkingQuestionBank, lessonIds.get("tcp-handshake"), 3, networkFinal.id);
-      await linkQuestionBank(networkScopeQuestionBank, scopeLesson.id, 3, networkFinal.id);
+      await linkQuestionBank(legacyNetworkScopeQuestionBank, scopeLesson.id, 3, networkFinal.id);
       await linkQuestionBank(networkNatQuestionBank, natLesson.id, 3, networkFinal.id);
       const portsExam = await tx.exam.upsert({
         where: { slug: "networking-protocols-chapter" },
-        update: {},
-        create: { slug: "networking-protocols-chapter", title: "Protocols and Ports chapter exam", scope: "CHAPTER", courseId: courseIds.get("networking-foundations"), chapterId: portsChapter.id, version: 1, questionCount: 10, passThreshold: 80, published: true },
+        update: { version: 2, questionCount: 11 },
+        create: { slug: "networking-protocols-chapter", title: "Protocols and Ports chapter exam", scope: "CHAPTER", courseId: courseIds.get("networking-foundations"), chapterId: portsChapter.id, version: 2, questionCount: 11, passThreshold: 80, published: true },
       });
-      await linkQuestionBank(networkProtocolsQuestionBank, portsLesson.id, 1, portsExam.id);
+      await linkQuestionBank(legacyNetworkProtocolsQuestionBank, portsLesson.id, 1, portsExam.id);
+      await linkQuestionBank(networkProtocolsQuestionBank, portsLesson.id, 2, portsExam.id);
       for (const [bank, lessonId] of [
         [networkingQuestionBank, lessonIds.get("tcp-handshake")],
-        [networkScopeQuestionBank, scopeLesson.id],
+        [legacyNetworkScopeQuestionBank, scopeLesson.id],
         [networkNatQuestionBank, natLesson.id],
-        [networkProtocolsQuestionBank, portsLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
       ]) await linkQuestionBank(bank, lessonId, 4, networkFinal.id);
       const tlsExam = await tx.exam.upsert({
         where: { slug: "networking-tls-chapter" },
@@ -2280,9 +2308,9 @@ try {
       await linkQuestionBank(networkTlsQuestionBank, tlsLesson.id, 1, tlsExam.id);
       for (const [bank, lessonId] of [
         [networkingQuestionBank, lessonIds.get("tcp-handshake")],
-        [networkScopeQuestionBank, scopeLesson.id],
+        [legacyNetworkScopeQuestionBank, scopeLesson.id],
         [networkNatQuestionBank, natLesson.id],
-        [networkProtocolsQuestionBank, portsLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
         [networkTlsQuestionBank, tlsLesson.id],
       ]) await linkQuestionBank(bank, lessonId, 5, networkFinal.id);
       const timeExam = await tx.exam.upsert({
@@ -2293,9 +2321,9 @@ try {
       await linkQuestionBank(networkTimeQuestionBank, timeLesson.id, 1, timeExam.id);
       for (const [bank, lessonId] of [
         [networkingQuestionBank, lessonIds.get("tcp-handshake")],
-        [networkScopeQuestionBank, scopeLesson.id],
+        [legacyNetworkScopeQuestionBank, scopeLesson.id],
         [networkNatQuestionBank, natLesson.id],
-        [networkProtocolsQuestionBank, portsLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
         [networkTlsQuestionBank, tlsLesson.id],
         [networkTimeQuestionBank, timeLesson.id],
       ]) await linkQuestionBank(bank, lessonId, 6, networkFinal.id);
@@ -2307,9 +2335,9 @@ try {
       await linkQuestionBank(networkStorageQuestionBank, storageLesson.id, 1, storageExam.id);
       for (const [bank, lessonId] of [
         [networkingQuestionBank, lessonIds.get("tcp-handshake")],
-        [networkScopeQuestionBank, scopeLesson.id],
+        [legacyNetworkScopeQuestionBank, scopeLesson.id],
         [networkNatQuestionBank, natLesson.id],
-        [networkProtocolsQuestionBank, portsLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
         [networkTlsQuestionBank, tlsLesson.id],
         [networkTimeQuestionBank, timeLesson.id],
         [networkStorageQuestionBank, storageLesson.id],
@@ -2322,6 +2350,26 @@ try {
       await linkQuestionBank(networkWiresharkQuestionBank, packetLesson.id, 1, packetExam.id);
       for (const [bank, lessonId] of [
         [networkingQuestionBank, lessonIds.get("tcp-handshake")],
+        [legacyNetworkScopeQuestionBank, scopeLesson.id],
+        [networkNatQuestionBank, natLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
+        [networkTlsQuestionBank, tlsLesson.id],
+        [networkTimeQuestionBank, timeLesson.id],
+        [networkStorageQuestionBank, storageLesson.id],
+        [networkWiresharkQuestionBank, packetLesson.id],
+      ]) await linkQuestionBank(bank, lessonId, 8, networkFinal.id);
+      for (const [bank, lessonId] of [
+        [networkingQuestionBank, lessonIds.get("tcp-handshake")],
+        [topologyNetworkScopeQuestionBank, scopeLesson.id],
+        [networkNatQuestionBank, natLesson.id],
+        [legacyNetworkProtocolsQuestionBank, portsLesson.id],
+        [networkTlsQuestionBank, tlsLesson.id],
+        [networkTimeQuestionBank, timeLesson.id],
+        [networkStorageQuestionBank, storageLesson.id],
+        [networkWiresharkQuestionBank, packetLesson.id],
+      ]) await linkQuestionBank(bank, lessonId, 9, networkFinal.id);
+      for (const [bank, lessonId] of [
+        [networkingQuestionBank, lessonIds.get("tcp-handshake")],
         [networkScopeQuestionBank, scopeLesson.id],
         [networkNatQuestionBank, natLesson.id],
         [networkProtocolsQuestionBank, portsLesson.id],
@@ -2329,7 +2377,7 @@ try {
         [networkTimeQuestionBank, timeLesson.id],
         [networkStorageQuestionBank, storageLesson.id],
         [networkWiresharkQuestionBank, packetLesson.id],
-      ]) await linkQuestionBank(bank, lessonId, 8, networkFinal.id);
+      ]) await linkQuestionBank(bank, lessonId, 10, networkFinal.id);
       const defenseExam = await tx.exam.upsert({
         where: { slug: "security-defense-chapter" },
         update: {},

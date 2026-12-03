@@ -111,19 +111,30 @@ Invalid: 1
 
 If you get another result, compare the file line by line. `deny`, `DENY ` with a trailing space, and a blank line are **invalid** under this exact-label rule. This is intentional; a real parser should define its accepted format before deciding whether to normalize input.
 
+Trace the four sample lines before editing the file:
+
+| Input line | Branch | Denied | Invalid |
+| --- | --- | ---: | ---: |
+| `ALLOW` | `ALLOW)` | 0 | 0 |
+| `DENY` | `DENY)` | 1 | 0 |
+| `UNKNOWN` | `*)` | 1 | 1 |
+| `DENY` | `DENY)` | 2 | 1 |
+
+If you created the file with a Windows editor and every apparently correct label is invalid in the Linux VM, check its line endings in your editor. A carriage-return character left at the end of each line is part of the value read by this exact-match script. Save this **invented** practice file with Unix line endings, then compare again; do not change a real log to make it fit the exercise.
+
 ## Guided practice
 
 Add one `DENY` line and one `OTHER` line to your invented file. Predict the output: `Denied: 3`, `Invalid: 2`. Run the script and check. Then restore the four-line file. Try removing the final newline with your editor only if you know how; the loop's extra condition is there to handle that case.
 
 ## Assignment
 
-Draw a small flow diagram of the script: file check, line read, three `case` branches, and final output. In two sentences, explain why `"$file"` is quoted and why the script never executes log text. Use only the invented file. You may submit a written explanation without a screenshot or file upload.
+Draw a small flow diagram of the script: file check, line read, three `case` branches, and final output. Add the expected two counters for the four sample lines. In two sentences, explain why `"$file"` is quoted and why the script never executes log text. Use only the invented file. You may submit a written explanation without a screenshot or file upload.
 
 Take the ten-question chapter exam after you can explain each command. Pass with at least 80% and mark the lesson complete before the current Programming for Security final opens.
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Ubuntu Wiki: Bash scripting for beginners](https://wiki.ubuntu.com/Bash_scripting_for_beginners) gives another beginner explanation of Bash scripts. Follow this lesson's local file names and output for the assessed exercise.
+- **Supporting, optional:** [Ubuntu Wiki: Bash scripting for beginners](https://wiki.ubuntu.com/Bash_scripting_for_beginners) gives another explanation. Read its Scripting section on variables and conditions; its wider command and administrator examples are outside this exercise. Follow this lesson's local file names and output.
 - **Bonus:** [GNU Bash Reference Manual: Conditional Expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html) defines tests such as `-f` and `-n`. It is a reference page, not required reading.
 
 ## Knowledge check

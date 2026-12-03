@@ -32,6 +32,8 @@ console.log(`Denied: ${denied}; Invalid: ${invalid}`);
 
 `const` names a value we do not reassign. `let` names counters we change. `for...of` visits each array item. `===` compares values exactly, so lowercase `deny` is different from uppercase `DENY`. `+= 1` adds one. The `else if` branch counts every label besides `ALLOW` and `DENY` as invalid. Backticks make a template string; `${denied}` and `${invalid}` insert the current numbers. The expected result is `Denied: 2; Invalid: 1`.
 
+The final `console.log` sits **after** the closing brace of the loop. It prints one summary after all four values have been checked. If it were inside the loop, you would see a running count after each item instead. The program compares strings; it does not send the labels to a website.
+
 | Line read | Denied after line | Invalid after line |
 | --- | ---: | ---: |
 | `ALLOW` | 0 | 0 |
@@ -47,6 +49,8 @@ Change only the invented array by appending `"DENY"` and `"OTHER"`. Predict `Den
 
 An event label such as `UNKNOWN` is text, not an instruction to the computer. The loop compares it; it does not execute it. `eval()` is a JavaScript function that interprets a string as code. Do not use it to process event text or other untrusted input. When a later web lesson displays a learner-controlled string on a page, it should place it into a text-only output location, such as `textContent`, so markup is shown as text rather than interpreted as HTML. On your blank tab, type `document.body.textContent = "<b>DENY</b>"`. You should see the angle brackets as text, not a bold DENY label. Refresh the tab to clear the display.
 
+Here `document.body` is the blank page's visible content area. Assigning its `textContent` replaces that area's content with **text**. The characters `<b>` are displayed literally. This small demonstration shows one safe output behavior; it does not claim that every use of `textContent` solves every web security problem. Keep the practice on a blank tab rather than a page with real account data.
+
 ```text
 invented labels -> exact comparison -> counters -> text result
                               no eval() or HTML interpretation
@@ -56,7 +60,7 @@ This distinction will matter again in the dedicated Web Application Security pat
 
 ## Assignment
 
-Explain why `DENY` and `deny` produce different results. Then trace the six-item array after adding `DENY` and `OTHER`. Write the two final counters and one sentence explaining why the event values are treated as data. You may do the whole assignment on paper.
+Explain why `DENY` and `deny` produce different results. Then trace the six-item array after adding `DENY` and `OTHER`. Write the two final counters and one sentence explaining why the event values are treated as data. Finally, predict whether `<b>DENY</b>` appears bold or literal when assigned through `textContent`. You may do the whole assignment on paper.
 
 Pass the ten-question chapter exam at 80% or higher and mark the lesson complete before the current Programming final opens.
 

@@ -590,7 +590,7 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 
 ### Content quality
 
-- [ ] Complete the deeper newcomer review of all 50 current lessons (43 reviewed; 7 remaining). Individual completed reviews are checked below; the overall teaching-template item stays open until all 50 are reviewed.
+- [x] Complete the deeper newcomer review of all 50 current lessons (50 reviewed; 0 remaining). Individual reviews are checked below; follow-up coverage and Stage 12 tasks remain listed separately.
 - [x] Run a structural review of all 50 current MDX lessons for learning goals, guided practice, independent work, and knowledge checks; document the deeper newcomer review in [CONTENT_QUALITY_REVIEW.md](CONTENT_QUALITY_REVIEW.md).
 - [x] Review Hardware and Troubleshooting as a newcomer; expand the component journey, define new network terms, add platform-specific system-info steps and a paper alternative, and verify exact supporting guides.
 - [x] Review Wireless Connections as a newcomer; clarify Wi-Fi, Bluetooth, and NFC journeys, add a stepwise troubleshooting flow, and recheck exact supporting links.
@@ -635,9 +635,21 @@ Manual acceptance steps: [PROGRESSION.md](PROGRESSION.md). The full learner flow
 - [x] Review Cloud Identity and Access as a newcomer; compare read and delete decisions for the same identity and model access removal with a verification check.
 - [x] Review Cloud Compute and Serverless as a newcomer; trace an upload-triggered function, constrain its permissions, and plan for failure and duplicate events.
 - [x] Review Infrastructure as Code and Deployment Flow as a newcomer; work a public-read plan review, distinguish state from configuration, and investigate drift before correction.
+- [x] Review Cloud Providers, Regions, and Service Choices as a newcomer; trace a zone failure through routing and database availability and sequence the region decision.
+- [x] Review Python Foundations for Security as a newcomer; trace loop values and intermediate counts and scope advanced tutorial reading.
+- [x] Review Python Files, Functions, and Safe Parsing as a newcomer; preserve spaces during exact-label validation and clarify file error behavior.
+- [x] Review Python Dictionaries and JSON as a newcomer; distinguish syntax, top-level shape, and field-value validation.
+- [x] Review Bash Scripting for Security as a newcomer; trace each branch and explain line-ending effects on exact matching.
+- [x] Review PowerShell Scripting for Security as a newcomer; add a complete paper trace and a meaningful blocked-script assignment route.
+- [x] Review JavaScript Data and Safe Output as a newcomer; clarify final versus intermediate output and the visible effect of text-only DOM output.
 - [x] Compare the user-provided CDAC Noida outline against published lessons and planned pathways; record covered, partial, and missing areas in [CDAC_OUTLINE_COVERAGE.md](CDAC_OUTLINE_COVERAGE.md).
 - [ ] Fold the audit's partial beginner objectives into their existing networking, Linux, security, and cryptography lessons during newcomer review; assess any new required objectives with versioned questions.
-- [ ] Apply the teaching template to every lesson.
+  - [x] Teach star, bus, ring, and mesh layouts and physical versus logical topology in the existing network scope lesson; add a versioned chapter question.
+  - [x] Work a local IPv4 ARP request and reply and a DNS-versus-traditional-HTTPS TCP/UDP choice; add versioned chapter questions.
+  - [x] Explain WPA2/WPA3, guest-network policy, and safer public Wi-Fi choices in Wireless Connections; add versioned chapter questions.
+  - [x] Work a safe paper firewall rule with packet direction, addresses, port, allow/deny, and NAT distinction in Basic Linux Hardening; add versioned chapter questions.
+  - [ ] Complete the remaining partial beginner objectives recorded in the CDAC coverage audit.
+- [x] Apply the teaching template to every current lesson; all 50 now have learning goals, explanation, practice, independent work, and a knowledge check.
 - [ ] Add practical work only where educationally justified.
 - [ ] Add original assessments and explanations.
 - [ ] Add Packet Tracer, Wireshark,Nmap, Linux, Windows, and scripting labs where appropriate.

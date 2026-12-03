@@ -36,10 +36,10 @@ Create a new script named `summarize_events.py` in the same folder. Start with:
 ```python
 with open("sample_events.txt", "r", encoding="utf-8") as source:
     for raw_line in source:
-        print(raw_line.strip())
+        print(raw_line.rstrip("\r\n"))
 ```
 
-`open` asks Python to open the named file. The mode `"r"` means **read**; mode `"w"` would write and could erase an existing file, so do not use it here. `encoding="utf-8"` tells Python how to interpret the text. The `with` block closes the file when the block ends, even if an error occurs while it is open. The `for` loop visits one line at a time. `strip()` removes whitespace at both ends, including the line ending, so each label prints neatly.
+`open` asks Python to open the named file. The mode `"r"` means **read**; mode `"w"` would write and could erase an existing file, so do not use it here. `encoding="utf-8"` tells Python how to interpret the text. The `with` block closes the file when the block ends, even if an error occurs while it is open. The `for` loop visits one line at a time. `rstrip("\r\n")` removes line-ending characters while keeping spaces in a label. A line containing `DENY ` with a trailing space is therefore still different from `DENY`.
 
 Run `py summarize_events.py` on Windows or `python3 summarize_events.py` on Linux/macOS. You should see the four labels on separate lines. If Python says the file was not found, check the terminal's current folder and the exact filename before changing any code.
 
@@ -71,7 +71,7 @@ def count_events(path):
 
     with open(path, "r", encoding="utf-8") as source:
         for raw_line in source:
-            status = raw_line.strip()
+            status = raw_line.rstrip("\r\n")
             if status == "DENY":
                 denied_count += 1
             elif status != "ALLOW":
@@ -91,7 +91,7 @@ else:
     print(f"Invalid: {invalid}")
 ```
 
-Read it in order. The function starts two counters at zero. It opens only the path passed to it in read mode. Each line becomes a `status` string after `strip()`. `if` counts `DENY`; `elif` counts a value that is neither `DENY` nor `ALLOW`. The function returns both counts. The caller places them in `denied` and `invalid`.
+Read it in order. The function starts two counters at zero. It opens only the path passed to it in read mode. Each line becomes a `status` string after removing its line ending. `if` counts `DENY`; `elif` counts a value that is neither `DENY` nor `ALLOW`. The function returns both counts. The caller places them in `denied` and `invalid`.
 
 The `try` block attempts the call. `except FileNotFoundError` gives a useful message if the file is missing. `except UnicodeDecodeError` explains a text-encoding problem. `else` runs only when no handled error occurred. This does not catch every possible file error; the goal is to handle two common beginner cases clearly.
 
@@ -102,7 +102,7 @@ Denied: 2
 Invalid: 1
 ```
 
-If you see different counts, compare the sample file character by character. `deny` in lowercase is deliberately invalid under this exact-label rule. Do not change the rule without deciding what alternate spellings should mean.
+If you see different counts, compare the sample file character by character. `deny` in lowercase, `DENY ` with a trailing space, and a blank line are deliberately invalid under this exact-label rule. Do not change the rule without deciding what alternate spellings should mean.
 
 ## 6. Test one safe failure
 

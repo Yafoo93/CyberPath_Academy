@@ -41,6 +41,10 @@ Region A
 
 Two zones do not automatically protect against every outage. The application, data layer, networking, and recovery plan must support the design. Multi-zone service may also cost more. A region-wide problem is a different failure scenario from a single-zone problem.
 
+### Work through one zone failure
+
+Suppose the school's fictional registration website has an instance in Zone 1 and another in Zone 2. At noon, Zone 1 becomes unavailable. Learners can continue only if traffic can reach Zone 2 **and** Zone 2 can use the registration data it needs. If the only database is in Zone 1, the two website instances do not by themselves keep registration working. The school must also test that its routing, data design, and application behavior support the switch. A failure affecting the entire region needs a separate recovery plan.
+
 ## 4. Compare equivalent *jobs*, then details
 
 All three example providers offer virtual machines, object storage, identity controls, and managed ways to run applications or functions. The names differ, and products may not match feature for feature. For an actual deployment, compare the current documentation for:
@@ -62,11 +66,13 @@ The school wants its event website available during a two-day registration perio
 
 The school could choose a different provider or compute category with good reasons. The important skill is to explain the requirements, compare real service behavior, and avoid inventing guarantees.
 
+Work the decision in order: (1) write down the allowed data location and acceptable interruption; (2) shortlist regions that meet those needs; (3) check the chosen services' current regional availability and failure behavior in provider documentation; (4) decide whether the website and its data need more than one zone; and (5) estimate cost and record a recovery check. This sequence can be done on paper before anyone opens a cloud account. A region name alone cannot answer the service, data, or recovery questions.
+
 ## Guided practice: build a category map
 
-Draw a four-row table for the school's website, photos, preview process, and access rules. For each, name the service *category*, one responsibility the school retains, and one question you would check in current provider documentation. Then draw one region containing two zones. Place two website instances in separate zones and label the additional routing or data design needed for the diagram to work.
+Draw a four-row table for the school's website, photos, preview process, and access rules. For each, name the service *category*, one responsibility the school retains, and one question you would check in current provider documentation. Then draw one region containing two zones. Place two website instances in separate zones, add the database they depend on, and label the routing or data design needed if Zone 1 fails.
 
-**Check your reasoning:** The four categories are managed app or VM, object storage, function, and identity/permission controls. The school still manages its code, data, and access decisions. A two-zone sketch needs traffic routing and a plan for data and application state; drawing two boxes alone is not resilience.
+**Check your reasoning:** The four categories are managed app or VM, object storage, function, and identity/permission controls. The school still manages its code, data, and access decisions. A two-zone sketch needs traffic routing and a plan for database availability and application state; two website boxes alone do not keep registration working.
 
 ## Assignment: a one-page provider comparison
 
@@ -76,7 +82,7 @@ When your explanation is complete, take the ten-question chapter exam. Pass with
 
 ## Supporting and bonus reading
 
-- **Supporting, optional:** [Microsoft Learn: Describe the core architectural components of Azure](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/) introduces regions and availability zones in beginner units. The lesson above contains everything assessed.
+- **Supporting, optional:** [Microsoft Learn: Describe the core architectural components of Azure](https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/) introduces regions and availability zones. Read its physical-infrastructure unit; account setup and the module assessment are unnecessary. The lesson above contains everything assessed.
 - **Bonus:** [AWS: Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html) gives another provider's explanation and diagram. Provider-specific zone details are not required for the exam.
 - **Bonus:** [Google Cloud: Geography and regions](https://docs.cloud.google.com/docs/geography-and-regions) shows how a third provider describes its regions and zones. Use it to compare the *idea*, not to memorize current counts.
 

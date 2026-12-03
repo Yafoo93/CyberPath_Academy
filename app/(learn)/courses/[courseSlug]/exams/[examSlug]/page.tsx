@@ -51,11 +51,11 @@ export default async function ExamPage({ params, searchParams }: Props) {
       })
     : [];
   const balancedCounts = exam.slug === "fundamental-it-skills-final"
-    ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : null
+    ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 || exam.version === 5 ? [3, 3, 2, 2] : null
     : exam.slug === "operating-systems-final"
-      ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : exam.version === 5 ? [2, 2, 2, 2, 2] : exam.version === 6 ? [2, 2, 2, 2, 1, 1] : exam.version === 7 ? [2, 2, 2, 1, 1, 1, 1] : exam.version === 8 ? [2, 2, 1, 1, 1, 1, 1, 1] : exam.version === 9 ? [2, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 10 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 11 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : null
+      ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : exam.version === 5 ? [2, 2, 2, 2, 2] : exam.version === 6 ? [2, 2, 2, 2, 1, 1] : exam.version === 7 ? [2, 2, 2, 1, 1, 1, 1] : exam.version === 8 ? [2, 2, 1, 1, 1, 1, 1, 1] : exam.version === 9 ? [2, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 10 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 11 || exam.version === 12 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : null
       : exam.slug === "networking-foundations-final"
-        ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : exam.version === 5 ? [2, 2, 2, 2, 2] : exam.version === 6 ? [2, 2, 2, 2, 1, 1] : exam.version === 7 ? [2, 2, 2, 1, 1, 1, 1] : exam.version === 8 ? [2, 2, 1, 1, 1, 1, 1, 1] : null
+        ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : exam.version === 5 ? [2, 2, 2, 2, 2] : exam.version === 6 ? [2, 2, 2, 2, 1, 1] : exam.version === 7 ? [2, 2, 2, 1, 1, 1, 1] : exam.version === 8 || exam.version === 9 || exam.version === 10 ? [2, 2, 1, 1, 1, 1, 1, 1] : null
       : exam.slug === "security-skills-and-knowledge-final"
         ? exam.version === 2 ? [5, 5] : exam.version === 3 ? [4, 3, 3] : exam.version === 4 ? [3, 3, 2, 2] : exam.version === 5 ? [2, 2, 2, 2, 2] : exam.version === 6 ? [2, 2, 2, 2, 1, 1] : exam.version === 7 ? [2, 2, 2, 1, 1, 1, 1] : exam.version === 8 ? [2, 2, 1, 1, 1, 1, 1, 1] : exam.version === 9 ? [2, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 10 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : exam.version === 11 ? [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] : null
       : exam.slug === "cloud-skills-final"

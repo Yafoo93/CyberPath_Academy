@@ -116,6 +116,16 @@ Invalid: 1
 
 The `UNKNOWN` event is invalid. The `source` field is included to show structured data, but this first script does not use it for a decision. Do not claim that it has validated every field.
 
+Read the validation as three gates. A file can pass the first and fail a later one:
+
+| Gate | Example that fails | Result |
+| --- | --- | --- |
+| JSON syntax | A missing comma between objects | `json.JSONDecodeError` message |
+| Top-level shape | `{"status": "DENY"}` instead of an array | `Expected a list of events` |
+| Event value | `{"status": 7}` inside a valid array | Counted as invalid, not denied |
+
+This is why “the file parsed” is not the same as “every event is usable.” The program checks the `status` field it needs, and deliberately makes no decision from `source` yet.
+
 ## 5. Predict one malformed case
 
 Make a backup copy of your invented `events.json`. In `events.json`, remove one comma between objects and run the script. You should see `events.json is not valid JSON`. Restore the original file from your copy afterward. Do not edit a real log or incident file to try this.
@@ -126,7 +136,7 @@ Add `{"status": 7, "source": "web"}` and `{"source": "vpn"}` to the invented arr
 
 ## Assignment
 
-Write a short note explaining the difference between **valid JSON** and **valid data for this program**. Include one example of syntactically valid JSON with the wrong top-level shape, and one event dictionary with an invalid `status`. Then run the invented sample and record the two counts. Keep all files local and fictional.
+Write a short note explaining the difference between **valid JSON** and **valid data for this program**. Include one example of syntactically valid JSON with the wrong top-level shape, and one event dictionary with an invalid `status`. Then run or trace the invented sample, record the two counts, and explain why the unused `source` field has not been validated. Keep all files local and fictional.
 
 Take the ten-question chapter exam after you can explain `json.load`, list and dictionary checks, `.get`, `continue`, and the four error paths. Pass with at least 80% and mark this lesson complete before the current Programming for Security final opens.
 

@@ -79,13 +79,22 @@ Invalid: 1
 
 Paper trace: start both counters at zero. `ALLOW` changes neither. First `DENY` makes denied one. `UNKNOWN` makes invalid one. Second `DENY` makes denied two. This trace is a complete no-install alternative for the learning goal.
 
+| Line | Which `switch` branch runs? | Denied afterward | Invalid afterward |
+| --- | --- | ---: | ---: |
+| `ALLOW` | `'ALLOW'` | 0 | 0 |
+| `DENY` | `'DENY'` | 1 | 0 |
+| `UNKNOWN` | `default` | 1 | 1 |
+| `DENY` | `'DENY'` | 2 | 1 |
+
+If you added a lowercase `deny` or a trailing space, the exact comparison sends that line to `default`. The script reports a count of unexpected labels; it does not interpret them as commands. If the local script is blocked by policy, use this table and the guided practice on paper without changing the policy.
+
 ## Guided practice
 
 In the invented file only, add `DENY` and `OTHER`. Predict `Denied: 3` and `Invalid: 2`, then run or trace the script. Restore the four-line sample. Temporarily rename only this practice file and observe the missing-file message.
 
 ## Assignment
 
-Explain in two sentences why a text file from a real incident should not be pasted into a script or treated as commands. Do not upload a screenshot or a real log.
+Use the invented four-line file to record the expected `Denied` and `Invalid` counts. Then change the final line on paper to `deny` and predict both new counts. Explain in two sentences why a text file from a real incident should not be pasted into a script or treated as commands. The paper route is complete if script execution is blocked. Do not upload a screenshot or a real log.
 
 Take the chapter exam after you can explain the file check, loop, exact comparison, and output. Pass at 80% or higher and mark the lesson complete before the current course final opens.
 
